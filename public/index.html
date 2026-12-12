@@ -142,7 +142,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v27</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v28</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -1263,7 +1263,7 @@ function renderForm(){
     const cntTxt=ob.length?(okn<ob.length?"faltan "+(ob.length-okn)+" *":"✓ completo"):"opcional";
     const inner=fs.map(f=>fieldHtml(f)).join("");
     const isOpen=open.size?open.has(String(gi)):gi<4;
-    return `<details class="grp" data-g="${gi}" ${isOpen?"open":""}><summary>${g.t} <span class="cnt ${ob.length&&okn<ob.length?"falta":""}">${cntTxt}</span></summary>${g.t==="Conductor"?'<div class="dict"><button class="mic dnib" id="bDni">📷 Leer el DNI con la cámara</button><input type="file" accept="image/*" id="fDni" class="hidden"><p class="hint" id="dniMsg" style="margin:6px 0 0">Haz una foto de la parte de atrás del DNI (la de las líneas con &lt;&lt;&lt;) y, si quieres, otra del anverso. La foto se lee en el propio móvil y no se guarda.</p></div>':""}<div class="dict"><button class="mic" data-g="${gi}">🎤 Dictar estos datos</button><div class="dictbox hidden" data-g="${gi}"><textarea rows="3" placeholder="Ej.: ${esc(DICT_HINT[gi]||"")}"></textarea><div class="row"><button class="btn" data-ap="${gi}">Aplicar</button><button class="btn sec" data-cn="${gi}">Cancelar</button></div></div></div><div class="fields">${inner}</div></details>`;
+    return `<details class="grp" data-g="${gi}" ${isOpen?"open":""}><summary>${g.t} <span class="cnt ${ob.length&&okn<ob.length?"falta":""}">${cntTxt}</span></summary>${g.t==="Conductor"?'<div class="dict"><div style="display:flex;gap:8px"><button class="mic dnib" id="bDniCam" style="flex:2">📷 '+(dniCaras===1?"Foto de la otra cara":"Foto del DNI")+'</button><button class="mic dnib" id="bDniGal" style="flex:1">🖼️ Galería</button></div><input type="file" accept="image/*" capture="environment" id="fDniCam" class="hidden"><input type="file" accept="image/*" multiple id="fDniGal" class="hidden"><p class="hint" id="dniMsg" style="margin:6px 0 0">'+(dniMsgTxt||"Haz foto de las dos caras del DNI, una detrás de otra. Desde la galería puedes elegir las dos a la vez. Las fotos se leen en el propio móvil y no se guardan.")+'</p></div>':""}<div class="dict"><button class="mic" data-g="${gi}">🎤 Dictar estos datos</button><div class="dictbox hidden" data-g="${gi}"><textarea rows="3" placeholder="Ej.: ${esc(DICT_HINT[gi]||"")}"></textarea><div class="row"><button class="btn" data-ap="${gi}">Aplicar</button><button class="btn sec" data-cn="${gi}">Cancelar</button></div></div></div><div class="fields">${inner}</div></details>`;
   }).join("");
   $("#form").innerHTML=html;
   bindForm();
@@ -1289,7 +1289,7 @@ function fieldHtml(f){
 }
 function bindForm(){
   bindSg();
-  const bd=document.getElementById("bDni");if(bd){bd.addEventListener("click",e=>{e.preventDefault();$("#fDni").click();});$("#fDni").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)leerDni(f);});}
+  const bdc=document.getElementById("bDniCam");if(bdc){bdc.addEventListener("click",e=>{e.preventDefault();$("#fDniCam").click();});$("#bDniGal").addEventListener("click",e=>{e.preventDefault();$("#fDniGal").click();});["#fDniCam","#fDniGal"].forEach(id=>$(id).addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)leerDni(fs);}));}
   $$("#form [data-anx]").forEach(cb=>cb.addEventListener("change",()=>{const cur=new Set(anexosSel());cb.checked?cur.add(cb.dataset.anx):cur.delete(cb.dataset.anx);d.anexosSel=ANEXOS.map(x=>x[0]).filter(k=>cur.has(k));cb.parentElement.classList.toggle("on",cb.checked);changed(false);}));
   $$("#form .mic").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const box=b.nextElementSibling;box.classList.remove("hidden");b.classList.add("hidden");const ta=box.querySelector("textarea");ta.focus();}));
   $$("#form [data-cn]").forEach(b=>b.addEventListener("click",()=>{const box=b.closest(".dictbox");box.classList.add("hidden");box.previousElementSibling.classList.remove("hidden");}));
@@ -2526,7 +2526,7 @@ function cargarCaso(rec){
   try{sessionStorage.setItem("diligenciador_cur",curId);}catch(e){}
   $("#novBlocks").innerHTML="";syncChips();renderForm();renderOut();renderActas();show("ates");
 }
-function casoNuevo(){
+function casoNuevo(){dniCaras=0;dniMsgTxt="";for(const k in dniSrc)delete dniSrc[k];
   d=defaults();autoSet=new Set();edited=new Set();excl=new Set();novEdit={};ov={};$("#relato").value="";$("#found").innerHTML="";curId=null;
   st={delito:st.delito,sub384:"nunca",supuesto:"control",situacion:"investigado"};
   try{sessionStorage.removeItem("diligenciador_cur");}catch(e){}
@@ -2844,15 +2844,15 @@ const LETRA_DNI="TRWAGMYFPDXBNJZSQVHLCKE";
 function dniValido(n){const m=n.match(/^([XYZ]?)(\d{7,8})([A-Z])$/);if(!m)return false;const num=parseInt(({X:"0",Y:"1",Z:"2"}[m[1]]||"")+m[2],10);return LETRA_DNI[num%23]===m[3];}
 const DIG=s=>s.replace(/[OQD]/g,"0").replace(/[IL|]/g,"1").replace(/Z/g,"2").replace(/S/g,"5").replace(/B/g,"8").replace(/G/g,"6");
 function leerDniTexto(txt){
-  const r={};const lines=txt.split(/\n/).map(l=>l.trim()).filter(Boolean);
+  const r={_mrz:new Set()};const lines=txt.split(/\n/).map(l=>l.trim()).filter(Boolean);
   const U=lines.map(l=>l.toUpperCase());
   // --- zona MRZ (parte trasera) ---
   const mrz=U.map(l=>l.replace(/\s+/g,"").replace(/[«‹(\[{]/g,"<")).filter(l=>/[A-Z0-9<]{20,}/.test(l)&&(l.match(/</g)||[]).length>=2);
   let l2=null;
   for(const l of mrz){const m=l.match(/([0-9OIZSBGQD]{6})[0-9OIZSBGQD]([MF<])([0-9OIZSBGQD]{6})[0-9OIZSBGQD]([A-Z]{3})/);if(m){l2=m;break;}}
-  if(l2){let b=DIG(l2[1]);const ck=DIG(l2[0].charAt(6));if(mrzCk(b)!==+ck){const alt=corrigeMrz(b,+ck);if(alt)b=alt;}let yy=+b.slice(0,2);const cy=new Date().getFullYear()%100;r.fnac=(yy>cy?"19":"20")+b.slice(0,2)+"-"+b.slice(2,4)+"-"+b.slice(4,6);if(!parseFecha(b.slice(4,6)+"/"+b.slice(2,4)+"/"+(yy>cy?"19":"20")+b.slice(0,2)))delete r.fnac;}
+  if(l2){let b=DIG(l2[1]);const ck=DIG(l2[0].charAt(6));if(mrzCk(b)!==+ck){const alt=corrigeMrz(b,+ck);if(alt)b=alt;}let yy=+b.slice(0,2);const cy=new Date().getFullYear()%100;r.fnac=(yy>cy?"19":"20")+b.slice(0,2)+"-"+b.slice(2,4)+"-"+b.slice(4,6);r._mrz.add("fnac");if(!parseFecha(b.slice(4,6)+"/"+b.slice(2,4)+"/"+(yy>cy?"19":"20")+b.slice(0,2)))delete r.fnac;}
   const nl=mrz.map(l=>l.replace(/[0-9]/g,c=>({"0":"O","1":"I","5":"S","8":"B"}[c]||c))).find(l=>/^[A-Z]+(<[A-Z]+)*<<[A-Z]+(<[A-Z]+)*<*$/.test(l.replace(/K{2,}$/,m=>"<".repeat(m.length))));
-  if(nl){const [ap,no]=nl.replace(/<+$/,"").split("<<");r.nombre=cap(((no||"").replace(/</g," ")+" "+ap.replace(/</g," ")).trim());}
+  if(nl){const [ap,no]=nl.replace(/<+$/,"").split("<<");r.nombre=cap(((no||"").replace(/</g," ")+" "+ap.replace(/</g," ")).trim());r._mrz.add("nombre");}
   // --- número de DNI/NIE (cualquier cara) ---
   const all=U.join(" ").replace(/\s+/g," ");let mm;const cand=[];
   const reD=/\b([XYZ]?)\s?(\d{7,8})\s?-?\s?([A-Z])\b/g;while((mm=reD.exec(all)))cand.push(mm[1]+mm[2]+mm[3]);
@@ -2862,7 +2862,7 @@ function leerDniTexto(txt){
       m=opt.match(/^([XYZ])([0-9OIZSBGQD]{7})/);if(m){const n=DIG(m[2]);cand.unshift(m[1]+n+LETRA_DNI[parseInt(({X:"0",Y:"1",Z:"2"})[m[1]]+n,10)%23]);}}
     const m=l.match(/(\d{8}[A-Z])</)||l.match(/([XYZ]\d{7}[A-Z])</);if(m)cand.push(m[1]);});
   const okd=cand.find(dniValido)||cand.find(c=>/^\d{8}[A-Z]$/.test(c));
-  if(okd){r.dni=okd;r.docTipo=/^[XYZ]/.test(okd)?"NIE":"DNI";}
+  if(okd){r.dni=okd;r.docTipo=/^[XYZ]/.test(okd)?"NIE":"DNI";if(mrz.length&&dniValido(okd))r._mrz.add("dni");}
   // --- campos rotulados ---
   const LBL=/(LUGAR DE NACIMIENTO|HIJO|HIJA|DOMICILIO|APELLIDOS|NOMBRE|SEXO|NACIONALIDAD|FECHA|VALIDEZ|DOCUMENTO|EQUIPO|IDESP|<<)/;
   const tras=(re,max)=>{const i=U.findIndex(l=>re.test(l));if(i<0)return [];const out=[];for(let k=i+1;k<U.length&&out.length<max;k++){if(LBL.test(U[k]))break;const v=lines[k].replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9ºª.,\/ -]/g,"").trim();if(v.length>=2)out.push(v);}return out;};
@@ -2873,21 +2873,33 @@ function leerDniTexto(txt){
   if(!r.fnac){const m=all.match(/NACIMIENTO[^0-9]{0,15}(\d{2})\s?[\/.\s]\s?(\d{2})\s?[\/.\s]\s?(\d{4})/);if(m)r.fnac=m[3]+"-"+m[2]+"-"+m[1];}
   return r;
 }
-async function leerDni(file){
-  const msg=$("#dniMsg");const say=t=>{if(msg)msg.textContent=t;};
+let dniCaras=0,dniMsgTxt="";const dniSrc={};
+async function leerDni(files){
+  const msg=$("#dniMsg");const say=t=>{dniMsgTxt=t;const m=$("#dniMsg");if(m)m.textContent=t;};
+  const nombres={nombre:"nombre",dni:"documento",fnac:"fecha de nacimiento",lugarNac:"lugar de nacimiento",padres:"padres",domicilio:"domicilio"};
   try{
     say("Preparando el lector (la primera vez tarda unos segundos)…");
-    const w=await getOCR(m=>{if(m.status==="recognizing text")say("Leyendo el DNI… "+Math.round((m.progress||0)*100)+"%");});
-    const c=await imagenACanvas(file);say("Leyendo el DNI…");
-    const res=await w.recognize(c);
-    const r=leerDniTexto(res.data.text||"");
-    const nombres={nombre:"nombre",dni:"documento",fnac:"fecha de nacimiento",lugarNac:"lugar de nacimiento",padres:"padres",domicilio:"domicilio"};
-    const got=Object.keys(nombres).filter(k=>r[k]);
-    Object.entries(r).forEach(([k,x])=>{d[k]=x;autoSet.add(k);edited.delete(k);});
-    renderForm();renderOut();saveSession();
+    const w=await getOCR(m=>{if(m.status==="recognizing text")say("Leyendo "+(files.length>1?"las fotos":"la foto")+"… "+Math.round((m.progress||0)*100)+"%");});
+    let leidos=0;
+    for(const file of files){
+      const c=await imagenACanvas(file);
+      const r=leerDniTexto((await w.recognize(c)).data.text||"");
+      const mz=r._mrz;delete r._mrz;
+      if(Object.keys(r).length)leidos++;
+      Object.entries(r).forEach(([k,x])=>{
+        const src=mz.has(k)?"mrz":"txt";
+        // no se pisa lo que el agente ha escrito a mano, ni un dato de la zona MRZ (la más fiable) con uno leído del texto
+        if(edited.has(k)&&has(d[k]))return;
+        if(has(d[k])&&dniSrc[k]==="mrz"&&src!=="mrz")return;
+        d[k]=x;dniSrc[k]=src;autoSet.add(k);
+      });
+    }
     const falta=Object.keys(nombres).filter(k=>!has(d[k]));
-    const m2=$("#dniMsg");
-    if(m2)m2.textContent=got.length?("Leído: "+got.map(k=>nombres[k]).join(", ")+". Revisa que esté bien."+(falta.length?" Falta: "+falta.map(k=>nombres[k]).join(", ")+" (haz foto de la otra cara o díctalo).":"")):"No he podido leer el DNI. Prueba con más luz, sin reflejos y con el DNI ocupando toda la foto.";
+    dniCaras=leidos&&falta.length?1:0;
+    dniMsgTxt=!leidos?"No he podido leer el DNI. Prueba con más luz, sin reflejos y con el DNI ocupando toda la foto."
+      :falta.length?"Leído. Falta: "+falta.map(k=>nombres[k]).join(", ")+". Haz foto de la otra cara (o díctalo). Revisa que todo esté bien."
+      :"Leído todo. Revisa que esté bien.";
+    renderForm();renderOut();saveSession();
   }catch(e){say("Error al leer el DNI: "+e.message);}
 }
 

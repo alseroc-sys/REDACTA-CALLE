@@ -1,6 +1,6 @@
 // Redacta Calle ⚡: guarda la app en el móvil para que funcione sin conexión.
 // Al publicar una versión nueva, cambia el número de VERSION.
-const VERSION = "rc-v27b";
+const VERSION = "rc-v28";
 const ARCHIVOS = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 // Copia "limpia" de una respuesta: el navegador rechaza respuestas redirigidas en la navegación.
 const limpia = async r => r.redirected ? new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: r.headers }) : r;

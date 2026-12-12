@@ -142,7 +142,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v30</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v31</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -152,6 +152,7 @@ details.grp .cnt.falta{color:var(--warn)}
   <!-- INICIO -->
   <section id="vHome">
     <p class="hint" style="margin:0 0 12px;text-align:center;font-weight:600;color:var(--navy)">Atestados · Diligencias · Actas · Informes</p>
+    <div id="contBox"></div>
     <div class="msec">
       <div class="mh"><span class="mi">⚖️</span><div><b>Atestados</b><span>Delitos contra la seguridad vial</span></div></div>
       <div class="mopts">
@@ -190,7 +191,7 @@ details.grp .cnt.falta{color:var(--warn)}
     </div>
     <button id="tAtes" class="hidden"></button>
     <div class="card" style="margin-top:14px">
-      <h2>Atestados guardados</h2>
+      <h2>Guardados en este móvil</h2>
       <div id="storWarn"></div>
       <div id="histList"></div>
       <div class="row" style="margin-top:12px">
@@ -323,7 +324,7 @@ details.grp .cnt.falta{color:var(--warn)}
         </div>
         <div class="lbl">Formato</div>
         <div class="chips" id="expFmt"><button class="chip on" data-v="docx">Word</button><button class="chip" data-v="pdf">PDF</button></div>
-        <div class="lbl">Qué incluir</div>
+        <div class="lbl" id="lblCont">Qué incluir</div>
         <div class="chips" id="expCont"><button class="chip on" data-v="completo">Atestado completo (con las de calle y los protocolos)</button><button class="chip" data-v="app">Solo las que redacta la app</button></div>
         <div id="wHdr"><div class="lbl">Escudo y pie de página en el Word</div>
         <div class="chips" id="expHdr"><button class="chip on" data-v="cuerpo">Dentro del texto (se ve en cualquier móvil)</button><button class="chip" data-v="word">Encabezado de Word (en cada hoja)</button></div></div>
@@ -1755,7 +1756,7 @@ const DELITO={
  judicial:{corto:"conducir un vehículo a motor o ciclomotor tras haber sido privado cautelar o definitivamente del permiso o licencia por decisión judicial",art:"art. 384 C.P.",port:"CONDUCIR TRAS HABER SIDO PRIVADO DEL PERMISO POR DECISIÓN JUDICIAL",res:"(DCSV 384 C.P.)",ttl:"PRIVACIÓN JUDICIAL DEL PERMISO"}
 };
 const del=()=>is379()?DELITO["379"]:DELITO[st.sub384];
-const artCorto=()=>is379()?"379.2":"384";
+const artCorto=()=>isPrev()?"prevencion":is379()?"379.2":"384";
 function agentes(){return "—"+v(cfg.instrEmpleo)+" con NIP "+v(cfg.instrNip)+" y "+v(cfg.secEmpleo)+" con NIP "+v(cfg.secNip)+"—";}
 function vehDesc(){return (d.tipoVeh||"vehículo")+" marca "+v(d.marca)+", modelo "+v(d.modelo)+", color "+v(d.color)+", con matrícula "+v(d.matricula);}
 function lugar(){return v(d.lugar);}
@@ -2462,6 +2463,7 @@ function renderOut(force){
 let novEdit={};
 const CODIGOS={det:"3.24-B - DETENIDOS",idp:"3.14-B - IDENTIFICACIÓN PERSONAS",idv:"3.9-B - IDENTIFICACIÓN VEHÍCULOS",dsv:"10.15-B - DELITOS CONTRA LA SEGURIDAD DEL TRÁFICO",dig:"1.21-B - ALCOHOLEMIA - SE REALIZA PRUEBA CON DIGITAL",evi:"1211-B - ALCOHOLEMIA - SE REALIZA PRUEBA CON EVIDENCIAL",pos:"1.23-B - ALCOHOLEMIA RESULTADO POSITIVO"};
 function novIntervencion(){
+  if(isPrev()){const c=[];if(isDet())c.push(CODIGOS.det);c.push(CODIGOS.idp);return c.map(x=>x+" ("+(x===CODIGOS.idp?1+personas().filter(p=>has(p.nombre)).length:1)+")").join(", ");}
   const c=[];if(isDet())c.push(CODIGOS.det);c.push(CODIGOS.idp,CODIGOS.idv,CODIGOS.dsv);
   if(is379())c.push(CODIGOS.dig,CODIGOS.evi,CODIGOS.pos);
   return c.map(x=>x+" (1)").join(", ");
@@ -2469,6 +2471,10 @@ function novIntervencion(){
 function U2(x){return has(x)?String(x).trim().toUpperCase():"";}
 function novLugar(){return has(d.lugar)?U2(sinArt(d.lugar))+". 46160 LLIRIA (VALENCIA)":"";}
 function novActuacion(){
+  if(isPrev()){const P=lineas("hechosPrev").map(t=>/^que\b/i.test(t)?t:"Que "+t);
+    frasesActas().forEach(({T,a})=>P.push("Que asimismo se levanta acta-denuncia por infracción del art. "+T.art+" de la LO 4/2015 ("+T.n.toLowerCase()+")"+(has(a.hechos)?": "+a.hechos.replace(/\.$/,""):"")+"."));
+    P.push("Que se instruyen diligencias a prevención"+(has(d.motivo)?" por "+d.motivo.trim().replace(/\.$/,""):"")+(has(d.expte)?", nº "+d.expte:"")+", siendo remitidas "+plain(alAut(autoridadTxt()))+".");
+    return P.join("\n\n");}
   const P=[];const sup=st.supuesto;
   const veh=[d.marca,d.modelo].filter(has).join(" ");
   const vehTxt="el vehículo "+(veh?veh+" ":"")+(has(d.matricula)?"con matrícula "+d.matricula:"");
@@ -2502,6 +2508,7 @@ function personaLinea(dni,nom,fnac,dom,tel){
   return [U2(dni),U2(nom)].filter(Boolean).join(" - ")+(has(fnac)?". F.Nacimiento: "+fc(fnac):"")+(has(dom)?". "+U2(dom):"")+(has(tel)?". Móvil: "+tel:"");
 }
 function novVehiculos(){
+  if(isPrev())return "";
   if(!has(d.matricula)&&!has(d.marca))return "";
   const v1=[U2(d.matricula).replace(/-/g,""),U2(d.marca),U2(d.modelo),U2(d.tipoVeh)].filter(Boolean).join(" - ")+".";
   const propio=/propio/i.test(d.propietario||"");
@@ -2509,6 +2516,10 @@ function novVehiculos(){
   return v1+(prop?" "+prop:"");
 }
 function novImplicados(){
+  if(isPrev()){const L=[];
+    if(has(d.nombre)||has(d.dni))L.push(personaLinea(d.dni,d.nombre,d.fnac,d.domicilio,d.telefono)+". Implicación: "+(isDet()?"DETENIDO/A":condPrin()));
+    personas().filter(p=>has(p.nombre)||has(p.dni)).forEach(p=>L.push(personaLinea(p.dni,p.nombre,p.fnac,p.domicilio,p.telefono)+". Implicación: "+condTxt(p)));
+    return L.join("\n\n");}
   const L=[];
   if(has(d.nombre)||has(d.dni))L.push(personaLinea(d.dni,d.nombre,d.fnac,d.domicilio,d.telefono)+". Implicación: "+(isDet()?"DETENIDO/A":"INVESTIGADO/A")+(has(d.matricula)?". Vehículo: "+U2(d.matricula).replace(/-/g,""):""));
   if(d.medidas==="entregado"&&has(d.entregadoA))L.push(personaLinea(d.entregadoDni,d.entregadoA)+". Implicación: IDENTIFICADO/A (se hace cargo del vehículo)");
@@ -2528,10 +2539,10 @@ function renderNov(){
 }
 function novTodo(){
   const t={};NOV_BLOCKS.forEach(([k])=>t[k]=$("#nov_"+k).value);
-  return "NOVEDAD – ATESTADO "+artCorto()+" C.P.\n\n"+NOV_BLOCKS.filter(([k])=>t[k].trim()).map(([k,l])=>l.toUpperCase()+":\n"+t[k].trim()).join("\n\n");
+  return (isPrev()?"NOVEDAD – DILIGENCIAS A PREVENCIÓN":"NOVEDAD – ATESTADO "+artCorto()+" C.P.")+"\n\n"+NOV_BLOCKS.filter(([k])=>t[k].trim()).map(([k,l])=>l.toUpperCase()+":\n"+t[k].trim()).join("\n\n");
 }
 function novDoc(){
-  const B=[{k:"title",x:"NOVEDAD PARA VINFOPOL – ATESTADO "+artCorto()+" C.P."}];
+  const B=[{k:"title",x:isPrev()?"NOVEDAD PARA VINFOPOL – DILIGENCIAS A PREVENCIÓN":"NOVEDAD PARA VINFOPOL – ATESTADO "+artCorto()+" C.P."}];
   NOV_BLOCKS.forEach(([k,l])=>{const x=$("#nov_"+k).value.trim();if(!x)return;B.push({k:"p",x:"**"+l.toUpperCase()+":**"});x.split(/\n+/).forEach(p=>B.push({k:"p",x:p}));});
   return [{id:"nov",n:"Novedad",nohdr:1,b:B}];
 }
@@ -2847,12 +2858,12 @@ function histGuardar(ya){
     const all=histAll();if(!curId)curId="a"+Date.now().toString(36);
     const prev=all[curId];
     all[curId]={id:curId,creado:prev?prev.creado:Date.now(),mod:Date.now(),data:snapshot()};
-    histPut(all);try{sessionStorage.setItem("diligenciador_cur",curId);}catch(e){}
+    histPut(all);try{sessionStorage.setItem("diligenciador_cur",curId);localStorage.setItem("diligenciador_ultimo",curId);}catch(e){}
   };
   if(ya)run();else histT=setTimeout(run,400);
 }
 function histTitulo(rec){const x=rec.data.d||{},s=rec.data.st||{};
-  return [(s.delito==="prev"?"Prevención":s.delito==="384"?"384":"379.2"),x.expte?"Exp. "+x.expte:"",x.matricula||"",x.nombre?String(x.nombre).toUpperCase():""].filter(Boolean).join(" · ");}
+  return [x.expte?"Exp. "+x.expte:"",x.matricula||"",x.nombre?String(x.nombre).toUpperCase():""].filter(Boolean).join(" · ");}
 function fechaHora(ms){const t=new Date(ms);return String(t.getDate()).padStart(2,"0")+"/"+String(t.getMonth()+1).padStart(2,"0")+"/"+t.getFullYear()+" "+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");}
 function cargarCaso(rec){
   const o=rec.data;d=Object.assign(defaults(),o.d);st=o.st;ov=o.ov||{};novEdit=o.novEdit||{};excl=new Set(o.excl||[]);autoSet=new Set(o.auto||[]);edited=new Set(o.edited||[]);
@@ -2869,11 +2880,14 @@ function casoNuevo(){dniCaras=0;personaAbierta=null;personaMsg={};dniMsgTxt="";f
 let delArmed={};
 function renderHist(){
   const all=Object.values(histAll()).sort((a,b)=>b.mod-a.mod);
-  $("#histList").innerHTML=all.length?all.map(r=>`<div class="hrow"><button class="hopen" data-h="${r.id}"><b>${esc(histTitulo(r)||"Atestado sin datos")}</b><span>Modificado: ${fechaHora(r.mod)}</span></button><button class="hdel" data-hd="${r.id}">Borrar</button></div>`).join(""):'<p class="hint" style="margin:0">Todavía no hay atestados guardados.</p>';
+  const cb=$("#contBox");if(cb){const u=all[0];
+    cb.innerHTML=u&&Date.now()-u.mod<48*3600e3?`<div class="card" style="margin:0 0 12px;border:2px solid var(--blue,#1f45d6)"><b>Seguir con lo último</b><p class="hint" style="margin:4px 0 10px">${esc(tipoTxt(u.data.st&&u.data.st.delito))} · ${esc(histTitulo(u)||"sin datos")} · ${hace(u.mod)}</p><button class="btn" id="bCont">Continuar</button></div>`:"";
+    const bc=$("#bCont");if(bc)bc.addEventListener("click",()=>{const r=histAll()[u.id];if(r)cargarCaso(r);});}
+  $("#histList").innerHTML=all.length?all.map(r=>`<div class="hrow"><button class="hopen" data-h="${r.id}"><b>${esc(histTitulo(r)||"Atestado sin datos")}</b><span>${esc(tipoTxt(r.data&&r.data.st&&r.data.st.delito))} · ${fechaHora(r.mod)}</span></button><button class="hdel" data-hd="${r.id}">Borrar</button></div>`).join(""):'<p class="hint" style="margin:0">Todavía no hay atestados guardados.</p>';
   $$("#histList [data-h]").forEach(b=>b.addEventListener("click",()=>{const r=histAll()[b.dataset.h];if(r)cargarCaso(r);}));
   $$("#histList [data-hd]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.hd;
     if(!delArmed[id]||Date.now()-delArmed[id]>3000){delArmed[id]=Date.now();b.textContent="¿Seguro?";toast("Pulsa otra vez para borrarlo");return;}
-    const all=histAll();delete all[id];histPut(all);if(curId===id)curId=null;renderHist();toast("Atestado borrado");}));
+    const all=histAll();delete all[id];histPut(all);if(curId===id)curId=null;renderHist();toast("Borrado");}));
   const w=$("#storWarn");
   const proto=location.protocol;
   w.innerHTML=!storageOk?'<div class="warnbox">Este navegador no deja guardar datos al abrir la app desde aquí. Guarda el archivo en el móvil y ábrelo siempre desde el mismo sitio, y usa la copia de seguridad.</div>':(proto==="content:"?'<div class="warnbox">Has abierto la app desde Telegram u otra app. Si la abres desde otra copia del archivo, el historial no aparecerá. Ábrela siempre desde el mismo archivo y haz copias de seguridad.</div>':"");
@@ -3353,7 +3367,8 @@ function prevUI(){
   $$('.chips[data-k=situacion] [data-v=detenido]').forEach(b=>b.textContent=p?"Con detenido":"Detenido");
   $("#bAnal").textContent=p?"Pasar a lenguaje policial":"Analizar relato";
   $("#relato").placeholder=p?"Ej.: Sobre las 17:00 nos llaman de la central porque un chaval va por la calle del Remei con una pistola. Vamos con la patrulla y vemos a dos chavales en el parque del Pare Antoni. Uno se levanta y nos apunta con la pistola. Le decimos que la tire al suelo y dice que es de juguete. La intervenimos y contactamos con la madre, que se hace cargo de él.":(window._relPh||$("#relato").placeholder);
-  $$('#cardOut .tabs [data-t=nov],#cardOut .tabs [data-t=calle]').forEach(b=>b.classList.toggle("hidden",p));
+  $$('#cardOut .tabs [data-t=calle]').forEach(b=>b.classList.toggle("hidden",p));
+  ["#lblCont","#expCont"].forEach(q=>{const e=$(q);if(e)e.classList.toggle("hidden",p);});
   const td=$('#cardOut .tabs [data-t=doc]');if(td)td.textContent=p?"Diligencias":"Atestado";
   if(p&&$$('#cardOut .tabs .on').some(b=>b.classList.contains("hidden"))){const t=$('#cardOut .tabs [data-t=tg]');if(t)t.click();}
 }
@@ -3363,7 +3378,10 @@ $$(".chips[data-k] .chip").forEach(b=>b.addEventListener("click",()=>{
   syncChips();renderForm();renderOut();saveSession();
 }));
 $("#tAtes").addEventListener("click",()=>{histGuardar(true);casoNuevo();show("ates");});
-$$(".mop[data-ates]").forEach(b=>b.addEventListener("click",()=>{histGuardar(true);casoNuevo();st.delito=b.dataset.ates;syncChips();renderForm();renderOut();show("ates");}));
+$$(".mop[data-ates]").forEach(b=>b.addEventListener("click",()=>{histGuardar(true);
+  const u=ultimoDe(b.dataset.ates);
+  if(u&&Date.now()-u.mod<48*3600e3&&confirm("Tienes "+tipoTxt(b.dataset.ates).toLowerCase()+" a medias ("+(histTitulo(u)||"sin datos")+", "+hace(u.mod)+").\n\nAceptar: continuar con ellas.\nCancelar: empezar unas nuevas (las anteriores quedan guardadas en Inicio).")){cargarCaso(u);return;}
+  casoNuevo();st.delito=b.dataset.ates;syncChips();renderForm();renderOut();show("ates");}));
 $("#bHome").addEventListener("click",()=>{histGuardar(true);renderHist();show("home");});
 $("#bAnal").addEventListener("click",()=>{
   const txt=$("#relato").value.trim(); if(!txt){toast("Escribe o dicta primero el relato");return;}
@@ -3441,11 +3459,18 @@ $("#mCfg").addEventListener("click",e=>{if(e.target.id==="mCfg")$("#mCfg").class
 // sesión (solo mientras la pestaña esté abierta)
 function saveSession(){histGuardar();}
 $("#relato").addEventListener("input",saveSession);
+// al cambiar de app o cerrar, se guarda en el acto (sin esperar)
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("#vAtes").classList.contains("hidden"))histGuardar(true);});
+window.addEventListener("pagehide",()=>{if(!$("#vAtes").classList.contains("hidden"))histGuardar(true);});
+function tipoTxt(dl){return dl==="prev"?"Diligencias a prevención":dl==="384"?"Atestado 384":"Atestado 379.2";}
+function hace(ms){const m=Math.round((Date.now()-ms)/60000);return m<1?"hace un momento":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"el "+fechaHora(ms);}
+function ultimoDe(dl){return Object.values(histAll()).filter(r=>r.data&&r.data.st&&r.data.st.delito===dl).sort((a,b)=>b.mod-a.mod)[0];}
 (function init(){
   if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){const habia=!!navigator.serviceWorker.controller;let recargado=false;
     // si llega una versión nueva, se aplica sola: se guarda el caso y se recarga una vez
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!habia||recargado)return;recargado=true;try{histGuardar(true);}catch(e){}try{toast("Actualizando a la versión nueva…");}catch(e){}setTimeout(()=>location.reload(),600);});
     navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update();}catch(e){}}).catch(()=>{});}
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
   d=defaults();
   try{localStorage.setItem("diligenciador_test","1");storageOk=localStorage.getItem("diligenciador_test")==="1";}catch(e){storageOk=false;}
   let cur=null;try{cur=sessionStorage.getItem("diligenciador_cur");}catch(e){}

@@ -1,19 +1,28 @@
 // Redacta Calle ⚡: guarda la app en el móvil para que funcione sin conexión.
 // Al publicar una versión nueva, cambia el número de VERSION.
-const VERSION = "rc-v26";
-const ARCHIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
+const VERSION = "rc-v26b";
+const ARCHIVOS = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
+// Copia "limpia" de una respuesta: el navegador rechaza respuestas redirigidas en la navegación.
+const limpia = async r => r.redirected ? new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: r.headers }) : r;
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => Promise.all(ARCHIVOS.map(u =>
+    fetch(u, { cache: "reload" }).then(limpia).then(r => r.ok && c.put(u, r)).catch(() => null)
+  ))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Primero la copia guardada (rápido y sin conexión); por detrás se actualiza si hay internet.
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  const esPagina = e.request.mode === "navigate";
+  const clave = esPagina ? "./" : e.request;
   e.respondWith(caches.open(VERSION).then(async c => {
-    const guardado = await c.match(e.request, { ignoreSearch: true });
-    const red = fetch(e.request).then(r => { if (r && r.ok) c.put(e.request, r.clone()); return r; }).catch(() => null);
-    return guardado || (await red) || c.match("./index.html");
+    const guardado = await c.match(clave, { ignoreSearch: true });
+    const red = fetch(esPagina ? "./" : e.request).then(limpia)
+      .then(r => { if (r && r.ok) c.put(clave, r.clone()); return r; }).catch(() => null);
+    if (guardado) { e.waitUntil(red); return guardado; }
+    return (await red) || c.match("./") || Response.error();
   }));
 });

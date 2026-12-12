@@ -142,7 +142,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v31</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v32</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -316,6 +316,7 @@ details.grp .cnt.falta{color:var(--warn)}
         </div>
       </div>
       <div id="outDoc" class="hidden">
+        <div id="detWarn"></div>
         <div id="missWarn"></div>
         <div class="lbl" style="margin-top:0">Diligencias del atestado, en orden</div>
         <div class="dlist" id="dlist"></div>
@@ -1177,7 +1178,7 @@ const GROUPS=[
   ["cotaTxt","Resultado de la consulta al COTA","textarea",null,null,1],
   ["telefonema","Nº del libro de telefonemas (COTA)","text"]
  ]},
- {t:"Detención",show:isDet,po:5,f:[
+ {t:"Detención",show:isDet,po:5,nota:()=>isPrev()?"Recuerda entregar al detenido copia de sus derechos y de la información de asistencia jurídica gratuita (botón «Imprimir copia para el detenido» en la pestaña Diligencias).":"",f:[
   ["horaDet","Hora de la detención","time"],
   ["horaLib","Hora de la puesta en libertad","time",null,noPrev],
   ["lugarDet","Lugar de la detención","text",null,isPrev,1,"C/ Mayor, 1"],
@@ -1187,10 +1188,13 @@ const GROUPS=[
   ["letrado","Abogado","select",[["","Sin marcar"],["oficio","Turno de oficio"],["particular","Abogado particular"]],isPrev],
   ["letradoNombre","Nombre del abogado particular","text",null,()=>isPrev()&&d.letrado==="particular"],
   ["comunicarA","Comunicar la detención a (nombre y teléfono)","text",null,isPrev,1],
-  ["telTercero","Llamar a un tercero","select",SN,isPrev],["interprete","Intérprete","select",SN,isPrev],
+  ["telTercero","Llamar a un tercero","select",SN,isPrev],["terceroDatos","Tercero: nombre y teléfono","text",null,()=>isPrev()&&d.telTercero==="si"],["interprete","Intérprete","select",SN,isPrev],
   ["medico","Reconocimiento médico","select",SN,isPrev],["declarar","Desea declarar","select",SN,isPrev],
   ["elementos","Acceso a los elementos esenciales","select",SN,isPrev],["consulado","Avisar al consulado","select",SN,isPrev],
-  ["ajgSol","Solicita asistencia jurídica gratuita","select",SN,isPrev]
+  ["ajgSol","Solicita asistencia jurídica gratuita","select",SN,isPrev],
+  ["elemInfo","Elementos esenciales de los que se le informa","textarea",null,()=>isPrev()&&d.elementos==="si",1,"atestado, manifestación de la víctima, reconocimiento fotográfico…"],
+  ["elemModo","Cómo ha accedido a ellos","text",null,()=>isPrev()&&d.elementos==="si",1,"lectura de las diligencias en dependencias"],
+  ["elemDeneg","Elementos denegados y motivo","text",null,()=>isPrev()&&d.elementos==="si",1,"ninguno"]
  ]},
  {t:"Remisión y entrega",po:7,f:[
   ["folios","Folios útiles del cuerpo del atestado","number",null,null,0,"12"],
@@ -1297,7 +1301,7 @@ function renderForm(){
     const cntTxt=ob.length?(okn<ob.length?"faltan "+(ob.length-okn)+" *":"✓ completo"):"opcional";
     const inner=fs.map(f=>fieldHtml(f)).join("");
     const isOpen=open.size?open.has(String(gi)):(isPrev()?(g.po??99)<=3:gi<4);
-    return `<details class="grp" data-g="${gi}" ${isOpen?"open":""}><summary>${g.tt?g.tt():g.t} <span class="cnt ${ob.length&&okn<ob.length?"falta":""}">${cntTxt}</span></summary>${g.t==="Conductor"?'<div class="dict"><div style="display:flex;gap:8px"><button class="mic dnib" id="bDniCam" style="flex:2">📷 '+(dniCaras===1?"Foto de la otra cara":"Foto del DNI")+'</button><button class="mic dnib" id="bDniGal" style="flex:1">🖼️ Galería</button></div><input type="file" accept="image/*" capture="environment" id="fDniCam" class="hidden"><input type="file" accept="image/*" multiple id="fDniGal" class="hidden"><p class="hint" id="dniMsg" style="margin:6px 0 0">'+(dniMsgTxt||"Haz foto de las dos caras del DNI, una detrás de otra. Desde la galería puedes elegir las dos a la vez. Las fotos se leen en el propio móvil y no se guardan.")+'</p></div>':""}${g.nodict?"":`<div class="dict"><button class="mic" data-g="${gi}">🎤 Dictar estos datos</button><div class="dictbox hidden" data-g="${gi}"><textarea rows="3" placeholder="Ej.: ${esc(DICT_HINT[gi]||"")}"></textarea><div class="row"><button class="btn" data-ap="${gi}">Aplicar</button><button class="btn sec" data-cn="${gi}">Cancelar</button></div></div></div>`}<div class="fields">${inner}</div></details>`;
+    return `<details class="grp" data-g="${gi}" ${isOpen?"open":""}><summary>${g.tt?g.tt():g.t} <span class="cnt ${ob.length&&okn<ob.length?"falta":""}">${cntTxt}</span></summary>${g.t==="Conductor"?'<div class="dict"><div style="display:flex;gap:8px"><button class="mic dnib" id="bDniCam" style="flex:2">📷 '+(dniCaras===1?"Foto de la otra cara":"Foto del DNI")+'</button><button class="mic dnib" id="bDniGal" style="flex:1">🖼️ Galería</button></div><input type="file" accept="image/*" capture="environment" id="fDniCam" class="hidden"><input type="file" accept="image/*" multiple id="fDniGal" class="hidden"><p class="hint" id="dniMsg" style="margin:6px 0 0">'+(dniMsgTxt||"Haz foto de las dos caras del DNI, una detrás de otra. Desde la galería puedes elegir las dos a la vez. Las fotos se leen en el propio móvil y no se guardan.")+'</p></div>':""}${g.nodict?"":`<div class="dict"><button class="mic" data-g="${gi}">🎤 Dictar estos datos</button><div class="dictbox hidden" data-g="${gi}"><textarea rows="3" placeholder="Ej.: ${esc(DICT_HINT[gi]||"")}"></textarea><div class="row"><button class="btn" data-ap="${gi}">Aplicar</button><button class="btn sec" data-cn="${gi}">Cancelar</button></div></div></div>`}${g.nota&&g.nota()?`<p class="hint" style="margin:0 0 8px;color:#8a5a00"><b>⚠️ ${esc(g.nota())}</b></p>`:""}<div class="fields">${inner}</div></details>`;
   }).join("");
   $("#form").innerHTML=html;
   bindForm();
@@ -2269,12 +2273,18 @@ function P_detencion(){
       ["Ser asistido por el abogado D./Dña. "+(d.letrado==="particular"&&has(d.letradoNombre)?d.letradoNombre:"______________"),d.letrado==="particular"],
       ["Ser asistido por el abogado del turno de oficio.",d.letrado==="oficio"],
       ["Que comuniquen su detención a "+(has(d.comunicarA)?d.comunicarA:"______________")+".",has(d.comunicarA)],
-      ["Comunicarse telefónicamente con un tercero de su elección.",si("telTercero")],
+      ["Comunicarse telefónicamente con un tercero de su elección"+(has(d.terceroDatos)?", siendo este "+d.terceroDatos:"")+".",si("telTercero")],
       ["Ser asistido por un intérprete.",si("interprete")],["Ser reconocido por un médico.",si("medico")],["Sí desea declarar.",si("declarar")],
       ["Acceder a los elementos esenciales para impugnar la legalidad de la detención.",si("elementos")],
       ["Que comuniquen su detención a su Consulado.",si("consulado")],["Solicita asistencia jurídica gratuita.",si("ajgSol")]]},
+    {k:"p",x:"---Asimismo, y a su requerimiento, se le informa de los siguientes elementos esenciales de las actuaciones para impugnar la legalidad de la detención:"},
+    {k:"p",ind:1,x:"- "+(d.elementos==="si"&&has(d.elemInfo)?d.elemInfo.replace(/\.$/,"")+".":"No es requerido.")},
+    {k:"p",x:"---El acceso a tales elementos se ha realizado del siguiente modo:"},
+    {k:"p",ind:1,x:"- "+(d.elementos==="si"&&has(d.elemModo)?d.elemModo.replace(/\.$/,"")+".":"No es requerido.")},
+    {k:"p",x:"---Se ha denegado el acceso a los siguientes elementos solicitados por el detenido para impugnar la detención por las razones que a continuación se exponen:"},
+    {k:"p",ind:1,x:"- "+(d.elementos==="si"?(has(d.elemDeneg)?d.elemDeneg.replace(/\.$/,"")+".":"Ninguno."):"No es requerido.")},
     {k:"p",x:"---Y para que conste, se extiende la presente que firma el detenido, tras haberla leído por sí, en unión del Instructor y de mí, el Secretario, entregando copia de la misma al detenido."},
-    {k:"sign",c:["El detenido","Instructor","Secretario"]}]};
+    {k:"sign",c:["El detenido/a","El Instructor","El Secretario"]}]};
 }
 function P_lista(id,n,titulo,intro,k){const L=lineas(k);if(!L.length)return null;
   return {id,n,b:[{k:"title",x:titulo},{k:"p",x:aperturaVinfo()},{k:"p",x:intro},...L.map(t=>({k:"p",ind:1,x:"- "+t.replace(/\.$/,"")+"."})),{k:"p",x:CIERRE},{k:"sign",c:["Instructor","Secretario"]}]};}
@@ -2291,9 +2301,64 @@ function P_remision(){
     {k:"p",x:"---Que no teniendo nada más que hacer constar se da por terminada la práctica de las presentes diligencias al no encontrar ninguna más urgente que realizar, siendo "+dest+(junto?", junto con "+junto:"")+", firmándola los Agentes actuantes como Instructor y Secretario."},
     {k:"sign",c:["Instructor","Secretario"]}]};
 }
+
+/* --- información de asistencia jurídica gratuita y «Habeas Corpus» (se entrega copia al detenido) --- */
+const AJG_TXT=[
+ ["t","1.- Requisitos para su solicitud (art. 3.1 a 3.4 Ley 1/1996)"],
+ ["p","Con carácter general se reconocerá el derecho de asistencia jurídica gratuita a aquellas personas físicas que careciendo de patrimonio suficiente cuenten con unos recursos e ingresos económicos brutos, computados anualmente por todos los conceptos y por unidad familiar, que no superen los siguientes umbrales:"],
+ ["i","a) Dos veces el indicador público de renta de efectos múltiples vigente en el momento de efectuar la solicitud cuando se trate de personas no integradas en ninguna unidad familiar."],
+ ["i","b) Dos veces y media el indicador público de renta de efectos múltiples vigente en el momento de efectuar la solicitud cuando se trate de personas integradas en alguna de las modalidades de unidad familiar con menos de cuatro miembros."],
+ ["i","c) El triple de dicho indicador cuando se trate de unidades familiares integradas por cuatro o más miembros."],
+ ["t","2.- Contenido del derecho (art. 6 Ley 1/1996)"],
+ ["p","El derecho a la asistencia jurídica gratuita comprende las siguientes prestaciones:"],
+ ["i","1. Asesoramiento y orientación gratuitos previos al proceso a quienes pretendan reclamar la tutela judicial de sus derechos e intereses, cuando tengan por objeto evitar el conflicto procesal, o analizar la viabilidad de la pretensión."],
+ ["i","2. Asistencia de abogado al detenido o preso que no lo hubiera designado, para cualquier diligencia policial que no sea consecuencia de un procedimiento penal en curso o en su primera comparecencia ante un órgano jurisdiccional, o cuando ésta se lleve a cabo por medio de auxilio judicial y el detenido o preso no hubiere designado Letrado en el lugar donde se preste."],
+ ["i","3. Defensa y representación gratuitas por abogado y procurador en el procedimiento judicial, cuando la intervención de estos profesionales sea legalmente preceptiva o, cuando no siéndolo, sea expresamente requerida por el Juzgado o Tribunal mediante auto motivado para garantizar la igualdad de las partes en el proceso."],
+ ["i","4. Inserción gratuita de anuncios o edictos, en el curso del proceso, que preceptivamente deban publicarse en periódicos oficiales."],
+ ["i","5. Exención del pago de tasas judiciales, así como del pago de depósitos necesarios para la interposición de recursos."],
+ ["i","6. Asistencia pericial gratuita en el proceso a cargo del personal técnico adscrito a los órganos jurisdiccionales, o, en su defecto, a cargo de funcionarios, organismos o servicios técnicos dependientes de las Administraciones públicas."],
+ ["i","7. Obtención gratuita de copias, testimonios, instrumentos y actas notariales, en los términos previstos en el artículo 130 del Reglamento Notarial."],
+ ["i","8. Reducción del 80 por 100 de los derechos arancelarios que correspondan por el otorgamiento de escrituras públicas y por la obtención de copias y testimonios notariales no contemplados en el número anterior, cuando tengan relación directa con el proceso y sean requeridos por el órgano judicial en el curso del mismo, o sirvan para la fundamentación de la pretensión del beneficiario de la justicia gratuita."],
+ ["i","9. Reducción del 80 por 100 de los derechos arancelarios que correspondan por la obtención de notas, certificaciones, anotaciones, asientos e inscripciones en los Registros de la Propiedad y Mercantil, cuando tengan relación directa con el proceso y sean requeridos por el órgano judicial en el curso del mismo, o sirvan para la fundamentación de la pretensión del beneficiario de la justicia gratuita."],
+ ["i","10. Los derechos arancelarios a que se refieren los apartados 8 y 9 de este artículo no se percibirán cuando el interesado acredite ingresos por debajo del salario mínimo interprofesional."],
+ ["t","3.- Solicitud (art. 12 Ley 1/1996)"],
+ ["i","1. El solicitante del derecho a la asistencia jurídica gratuita deberá indicar cuáles son las prestaciones incluidas en el artículo 6 cuyo reconocimiento pide. El reconocimiento del derecho a la asistencia jurídica gratuita comportará en todo caso la exención del pago de las tasas y depósitos previstos en el número 5 del artículo 6. La solicitud del reconocimiento del derecho podrá formularse a los solos efectos de la exención del pago de las tasas y depósitos señalados."],
+ ["i","2. El reconocimiento del derecho a la asistencia jurídica gratuita, que podrá comprender todas o algunas de las prestaciones previstas en el artículo 6, se instará por los solicitantes ante el Colegio de Abogados del lugar en que se halle el Juzgado o Tribunal que haya de conocer del proceso principal para el que aquél se solicita, o ante el Juzgado de su domicilio. En este último caso, el órgano judicial dará traslado de la petición al Colegio de Abogados territorialmente competente."],
+ ["t","4.- Requisitos de la solicitud (art. 13 Ley 1/1996)"],
+ ["p","En la solicitud se harán constar, acompañando los documentos que reglamentariamente se determinen para su acreditación, los datos que permitan apreciar la situación económica del interesado y de los integrantes de su unidad familiar, sus circunstancias personales y familiares, la pretensión que se quiere hacer valer y la parte o partes contrarias en el litigio, si las hubiere."],
+ ["t","Ley Orgánica 6/1984, de 24 de mayo, reguladora del procedimiento de «Habeas Corpus»"],
+ ["p","Mediante el procedimiento del «Habeas Corpus», regulado en la presente Ley, se podrá obtener la inmediata puesta a disposición de la Autoridad judicial competente, de cualquier persona detenida ilegalmente. A los efectos de esta Ley se consideran personas ilegalmente detenidas:"],
+ ["i","a) Las que lo fueren por una autoridad, agente de la misma, funcionario público o particular, sin que concurran los supuestos legales, o sin haberse cumplido las formalidades prevenidas y requisitos exigidos por las Leyes."],
+ ["i","b) Las que estén ilícitamente internadas en cualquier establecimiento o lugar."],
+ ["i","c) Las que lo estuvieran por plazo superior al señalado en las Leyes, si transcurrido el mismo, no fuesen puestas en libertad o entregadas al Juez más próximo al lugar de la detención."],
+ ["i","d) Las privadas de libertad a quienes no les sean respetados los derechos que la Constitución y las Leyes Procesales garantizan a toda persona detenida."],
+ ["p","Es competente para conocer la solicitud de «Habeas Corpus» el Juez de Instrucción del lugar en que se encuentre la persona privada de libertad; si no constare, el del lugar en que se produzca la detención, y, en defecto de los anteriores, el del lugar donde se hayan tenido las últimas noticias sobre el paradero del detenido."],
+ ["p","Podrán instar el procedimiento de «Habeas Corpus» que esta Ley establece:"],
+ ["i","a) El privado de libertad, su cónyuge o persona unida por análoga relación de afectividad, descendientes, ascendientes, hermanos y, en su caso, respecto a los menores y personas incapacitadas, sus representantes legales."],
+ ["i","b) El Ministerio Fiscal."],["i","c) El Defensor del Pueblo."],
+ ["p","Asimismo, lo podrá iniciar, de oficio, el Juez competente a que se refiere el artículo anterior."]
+];
+function P_ajg(){
+  return {id:"ajg",n:"Asistencia jurídica gratuita y «Habeas Corpus»",fs:9,b:[{k:"title",x:"SOLICITUD DE ASISTENCIA JURÍDICA GRATUITA E INFORMACIÓN SOBRE EL PROCEDIMIENTO DE «HABEAS CORPUS»"},
+    {k:"p",x:"**Detenido/a:** "+up(d.nombre)+", con "+(d.docTipo||"DNI")+" "+up(d.dni)+"."},
+    ...AJG_TXT.map(([t,x])=>t==="t"?{k:"p",x:"**"+x+"**"}:t==="i"?{k:"p",ind:1,x}:{k:"p",x}),
+    {k:"p",x:"---El detenido/a recibe copia del presente documento"+(d.ajgSol==="si"?" y manifiesta su deseo de solicitar asistencia jurídica gratuita.":".")},
+    {k:"sign",c:["El detenido/a","El Instructor","El Secretario"]}]};
+}
+// si a un documento le sobra una hoja casi vacía, baja un poco la letra para ahorrarla
+function compacta(D){try{const n0=pdfDoc([D]).getNumberOfPages();if(n0<2)return D;
+  for(let fs=(D.fs||10.5)-0.3;fs>=8.3;fs-=0.3){D.fs=Math.round(fs*10)/10;if(pdfDoc([D]).getNumberOfPages()<n0)return D;}
+  delete D.fs;return D;}catch(e){return D;}}
+async function copiaDetenido(compartir){
+  let blob;try{blob=buildPdf([P_detencion(),P_ajg()].map(applyOv).map(compacta));}catch(e){toast("Error al generar: "+e.message);return;}
+  const name=limpiaNombre("Copia para el detenido "+(has(d.nombre)?d.nombre+" ":"")+(d.fechaHechos||todayIso()))+".pdf";
+  const f=new File([blob],name,{type:"application/pdf"});
+  if(compartir){try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return;}}catch(e){if(e&&e.name==="AbortError")return;}}
+  descargar(blob,name);if(compartir)toast("Se ha descargado: ábrelo y elige Imprimir");
+}
 function diligenciasPrev(){
   const L=[P_portada(),P_hechos(),P_ident()];
-  if(isDet())L.push(P_detencion(),C("ajg","Asistencia jurídica gratuita"));
+  if(isDet())L.push(P_detencion(),P_ajg());
   [P_lista("objetos","Objetos intervenidos","DILIGENCIA PARA HACER CONSTAR LOS OBJETOS INTERVENIDOS.","---Que durante la intervención se procede a la intervención de los siguientes objetos:","objetos"),
    isDet()?P_lista("pertenencias","Pertenencias del detenido","DILIGENCIA DE PERTENENCIAS DEL DETENIDO.","---Que el detenido, "+up(d.nombre)+", con "+(d.docTipo||"DNI")+" "+up(d.dni)+", tiene las siguientes pertenencias:","pertenencias"):null,
    P_fotos()].forEach(x=>{if(x)L.push(x);});
@@ -2453,6 +2518,10 @@ function renderOut(force){
   const cad=is379()&&verifCaducada()?`<div class="warnbox" style="background:#fde7e7;color:#9b1c1c"><b>Atención:</b> la verificación del etilómetro evidencial venció el ${esc(cfg.evidValido)}. Revisa Ajustes antes de usar este atestado.</div>`:"";
   $("#missWarn").innerHTML=cad+(miss?`<div class="warnbox">Faltan datos obligatorios (en amarillo). Pulsa uno para ir a rellenarlo. Los opcionales vacíos quedan en blanco sin marcar.<div class="mchips">${fl2.map(([id,l])=>`<button data-go="${id}">${esc(l)}</button>`).join("")}</div></div>`:"");
   $$("#missWarn [data-go]").forEach(b=>b.addEventListener("click",()=>irA(b.dataset.go)));
+  const dw=$("#detWarn");if(dw){const ver=isPrev()&&isDet();
+    if(!ver)dw.innerHTML="";else if(!dw.children.length){
+      dw.innerHTML='<div class="warnbox" style="background:#fff4d6"><b>Recuerda:</b> hay que <b>entregar copia al detenido</b> de la diligencia de detención e información de derechos (con los elementos esenciales para impugnar la detención) y de la información de asistencia jurídica gratuita y «Habeas Corpus». Imprímela y que firme el recibí.<div class="row" style="margin-top:8px"><button class="btn" id="bCopiaDet">Imprimir copia para el detenido</button><button class="btn sec" id="bCopiaDetDown">Descargar PDF</button></div></div>';
+      $("#bCopiaDet").addEventListener("click",()=>copiaDetenido(true));$("#bCopiaDetDown").addEventListener("click",()=>copiaDetenido(false));}}
   if(!edited.has("tg"))$("#tg").value=resumenTg();
   renderNov();
   if($("#outCalle")&&!$("#outCalle").classList.contains("hidden"))prevCalle();
@@ -2813,7 +2882,7 @@ function D_tickets(){
 }
 function horaCalle(id){return calleHora[id]||(id==="c_impregnacion"?d.hora2:id==="c_garantias"?(d.horaOrient||d.horaHechos):(d.hora2||d.horaHechos))||nowHm();}
 function docsIncluidos(){
-  const todos=diligencias().map(applyOv);
+  const todos=diligencias().map(applyOv).map(D=>expFmt==="pdf"&&(D.id==="detencion"||D.id==="ajg")?compacta(D):D);
   if(expCont!=="completo")return todos.filter(D=>!D.calle&&!excl.has(D.id));
   const fun={c_garantias:C_garantias,c_impregnacion:C_impregnacion,c_derechos:C_derechos,c_cedula:C_cedula};
   const out=[];

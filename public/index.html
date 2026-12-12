@@ -3360,7 +3360,10 @@ $("#mCfg").addEventListener("click",e=>{if(e.target.id==="mCfg")$("#mCfg").class
 function saveSession(){histGuardar();}
 $("#relato").addEventListener("input",saveSession);
 (function init(){
-  if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+  if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){const habia=!!navigator.serviceWorker.controller;let recargado=false;
+    // si llega una versión nueva, se aplica sola: se guarda el caso y se recarga una vez
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!habia||recargado)return;recargado=true;try{histGuardar(true);}catch(e){}try{toast("Actualizando a la versión nueva…");}catch(e){}setTimeout(()=>location.reload(),600);});
+    navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update();}catch(e){}}).catch(()=>{});}
   d=defaults();
   try{localStorage.setItem("diligenciador_test","1");storageOk=localStorage.getItem("diligenciador_test")==="1";}catch(e){storageOk=false;}
   let cur=null;try{cur=sessionStorage.getItem("diligenciador_cur");}catch(e){}

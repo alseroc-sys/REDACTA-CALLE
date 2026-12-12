@@ -142,7 +142,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v29</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v30</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -1210,8 +1210,9 @@ const GROUPS=[
  {t:"Exposición de los hechos",show:isPrev,po:2,nodict:1,f:[
   ["hechosPrev","Un párrafo «Que…» por línea","textarea",null,null,1,"Cuenta lo ocurrido en el paso 3 y pulsa «Pasar a lenguaje policial», o escríbelo aquí directamente"]
  ]},
- {t:"Otras personas implicadas",show:isPrev,po:4,nodict:1,f:[
-  ["otrasPersonas","Una persona por línea, empezando por su condición","textarea",null,null,1,"TESTIGO: María López Pérez, DNI 12345678Z, C/ Mayor 1 Llíria, teléfono 600000000"]
+ {t:"Más implicados",tt:()=>"Más implicados"+(personas().length?" ("+personas().length+")":""),show:isPrev,po:4,nodict:1,f:[
+  ["personas","","personas"],
+  ["otrasPersonas","Otras (una por línea, empezando por su condición)","textarea",null,()=>has(d.otrasPersonas),1,"TESTIGO: María López Pérez, DNI 12345678Z"]
  ]},
  {t:"Objetos, pertenencias y fotos",show:isPrev,po:6,nodict:1,f:[
   ["objetos","Objetos intervenidos (uno por línea)","textarea",null,null,1,"pistola de juguete de color negro"],
@@ -1311,6 +1312,7 @@ function fieldHtml(f){
   else if(type==="anexos"){const sel=new Set(anexosSel());
     return `<div class="f w2"><label>${label}</label><div class="checks">${ANEXOS.filter(x=>x[2]()).map(([k,t])=>`<label class="${sel.has(k)?"on":""}"><input type="checkbox" data-anx="${k}" ${sel.has(k)?"checked":""}>${t.charAt(0).toUpperCase()+t.slice(1)}</label>`).join("")}</div></div>`;}
   else if(type==="hidden"){return "";}
+  else if(type==="personas"){return `<div class="f w2">${personasHtml()}</div>`;}
   else if(type==="signos"){return `<div class="f w2">${sgHtml()}</div>`;}
   else if(type==="checks"){
     const sel=new Set(d.sintomas||[]);
@@ -1320,10 +1322,10 @@ function fieldHtml(f){
   return `<div class="f ${w2||type==="checks"?"w2":""}"><label for="f_${id}">${label}${OBLIG.has(id)?' <span class="ast">*</span>':""}</label>${ctl}</div>`;
 }
 function bindForm(){
-  bindSg();
+  bindSg();bindPersonas();
   const bdc=document.getElementById("bDniCam");if(bdc){bdc.addEventListener("click",e=>{e.preventDefault();$("#fDniCam").click();});$("#bDniGal").addEventListener("click",e=>{e.preventDefault();$("#fDniGal").click();});["#fDniCam","#fDniGal"].forEach(id=>$(id).addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)leerDni(fs);}));}
   $$("#form [data-anx]").forEach(cb=>cb.addEventListener("change",()=>{const cur=new Set(anexosSel());cb.checked?cur.add(cb.dataset.anx):cur.delete(cb.dataset.anx);d.anexosSel=ANEXOS.map(x=>x[0]).filter(k=>cur.has(k));cb.parentElement.classList.toggle("on",cb.checked);changed(false);}));
-  $$("#form .mic").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const box=b.nextElementSibling;box.classList.remove("hidden");b.classList.add("hidden");const ta=box.querySelector("textarea");ta.focus();}));
+  $$("#form .mic:not(.dnib)").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const box=b.nextElementSibling;if(!box)return;box.classList.remove("hidden");b.classList.add("hidden");const ta=box.querySelector("textarea");ta.focus();}));
   $$("#form [data-cn]").forEach(b=>b.addEventListener("click",()=>{const box=b.closest(".dictbox");box.classList.add("hidden");box.previousElementSibling.classList.remove("hidden");}));
   $$("#form [data-ap]").forEach(b=>b.addEventListener("click",()=>{
     const gi=+b.dataset.ap;const txt=b.closest(".dictbox").querySelector("textarea").value.trim();
@@ -2123,6 +2125,86 @@ function formalizar(txt){
     return "Que "+x+".";
   }).join("\n");
 }
+
+/* ================= implicados (lista, con dictado y DNI por persona) ================= */
+const CONDS=[["investigado","Investigado"],["denunciado","Denunciado"],["victima","Víctima"],["perjudicado","Perjudicado"],["testigo","Testigo"],["identificado","Identificado"],["madre","Madre del menor"],["padre","Padre del menor"],["familiar","Familiar del menor"],["tutor","Tutor/a del menor"],["otro","Otro"]];
+const CONDS_UP={investigado:"INVESTIGADO",denunciado:"DENUNCIADO",victima:"VÍCTIMA",perjudicado:"PERJUDICADO",testigo:"TESTIGO",identificado:"IDENTIFICADO",madre:"MADRE DEL MENOR",padre:"PADRE DEL MENOR",familiar:"FAMILIAR DEL MENOR",tutor:"TUTOR/A DEL MENOR"};
+const PF=[["nombre","Nombre y apellidos","text",1],["docTipo","Documento","doc"],["dni","Nº de documento","text"],["fnac","Fecha de nacimiento","date"],["lugarNac","Lugar de nacimiento","text"],["padres","Hijo/a de","text"],["telefono","Teléfono","tel"],["domicilio","Domicilio","text",1]];
+function personas(){return Array.isArray(d.personas)?d.personas:[];}
+function condTxt(p){return p.cond==="otro"?(has(p.condOtra)?String(p.condOtra).toUpperCase():"IMPLICADO"):(CONDS_UP[p.cond]||"IMPLICADO");}
+let personaAbierta=null,personaMsg={};
+function personasHtml(){
+  const L=personas();
+  const card=(p,i)=>{const ab=personaAbierta===p.id;
+    const res=[condTxt(p),has(p.nombre)?p.nombre:"(sin nombre)",has(p.dni)?p.dni:""].filter(Boolean).join(" · ");
+    return `<div class="acta" data-pi="${i}" style="margin-bottom:8px">
+      <div class="acth" data-ptog="${i}" style="cursor:pointer"><b>${i+1}. ${esc(res)}</b><span>${ab?"▲ cerrar":"▼ editar"}</span></div>
+      ${ab?`<div class="fields" style="padding:6px 0 0">
+        <div class="f"><label>Condición</label><select data-pf="cond">${CONDS.map(([k,t])=>`<option value="${k}" ${p.cond===k?"selected":""}>${t}</option>`).join("")}</select></div>
+        ${p.cond==="otro"?`<div class="f"><label>¿Cuál?</label><input data-pf="condOtra" value="${esc(p.condOtra||"")}" placeholder="propietario del inmueble"></div>`:""}
+        <div class="f w2"><div style="display:flex;gap:6px"><button class="mic dnib" data-pcam="${i}" style="flex:2">📷 ${p._caras===1?"Foto de la otra cara":"Foto del DNI"}</button><button class="mic dnib" data-pgal="${i}" style="flex:1">🖼️ Galería</button></div></div>
+        <p class="hint w2" style="margin:0" data-pmsg="${i}">${esc(personaMsg[p.id]||"")}</p>
+        <div class="f w2"><label>Dictar sus datos</label><textarea rows="2" data-pdict="${i}" placeholder="Ej.: Testigo María López Pérez, DNI 12345678Z, nacida el 3 de mayo de 1980, domicilio calle Mayor 1 de Llíria, teléfono 600 000 000"></textarea><div class="row" style="margin-top:6px"><button class="btn" data-pap="${i}">Aplicar</button></div></div>
+        ${PF.map(([k,l,t,w])=>t==="doc"?`<div class="f"><label>${l}</label><select data-pf="docTipo">${["DNI","NIE","Pasaporte"].map(o=>`<option ${p.docTipo===o?"selected":""}>${o}</option>`).join("")}</select></div>`
+          :`<div class="f ${w?"w2":""}"><label>${l}</label><input data-pf="${k}" type="${t}" value="${esc(p[k]||"")}"></div>`).join("")}
+        <div class="row w2" style="margin-top:4px"><button class="btn sec" data-pdel="${i}" style="color:#b42318">Quitar a esta persona</button></div>
+      </div>`:""}</div>`;};
+  return `<div id="persList">${L.map(card).join("")}</div>
+    <div class="lbl">Añadir implicado</div>
+    <div class="chips">${CONDS.map(([k,t])=>`<button class="chip" data-padd="${k}">+ ${t}</button>`).join("")}</div>
+    <input type="file" accept="image/*" capture="environment" id="fPCam" class="hidden"><input type="file" accept="image/*" multiple id="fPGal" class="hidden">`;
+}
+function bindPersonas(){
+  const box=$("#persList");if(!box)return;
+  const pr=()=>{renderForm();renderOut();saveSession();};
+  $$("#form [data-padd]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();
+    const p={id:"p"+Date.now().toString(36),cond:b.dataset.padd,docTipo:"DNI"};d.personas=personas().concat([p]);personaAbierta=p.id;pr();
+    setTimeout(()=>{const c=document.querySelector(`#persList [data-pi="${personas().length-1}"]`);if(c)c.scrollIntoView({behavior:"smooth",block:"center"});},120);}));
+  $$("#persList [data-ptog]").forEach(h=>h.addEventListener("click",()=>{const p=personas()[+h.dataset.ptog];personaAbierta=personaAbierta===p.id?null:p.id;renderForm();}));
+  $$("#persList [data-pf]").forEach(el=>{const i=+el.closest("[data-pi]").dataset.pi;
+    el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{const p=personas()[i];p[el.dataset.pf]=el.value;
+      if(el.tagName==="SELECT"&&el.dataset.pf==="cond")pr();else changed(false);});});
+  $$("#persList [data-pdel]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const i=+b.dataset.pdel;
+    if(!confirm("¿Quitar a "+(personas()[i].nombre||"esta persona")+"?"))return;d.personas=personas().filter((_,k)=>k!==i);pr();}));
+  $$("#persList [data-pap]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const i=+b.dataset.pap;
+    const txt=document.querySelector(`#persList [data-pdict="${i}"]`).value.trim();if(!txt){toast("Dicta primero sus datos");return;}
+    const n=dictarPersona(personas()[i],txt);pr();toast(n?n+" datos rellenados":"No he reconocido datos: di «DNI…», «domicilio…», «teléfono…»");}));
+  let objetivo=null;
+  $$("#persList [data-pcam]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();objetivo=+b.dataset.pcam;$("#fPCam").click();}));
+  $$("#persList [data-pgal]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();objetivo=+b.dataset.pgal;$("#fPGal").click();}));
+  ["#fPCam","#fPGal"].forEach(id=>$(id).addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length&&objetivo!==null)leerDniPersona(fs,objetivo);}));
+}
+function dictarPersona(p,txt){
+  const ids=["nombre","dni","fnac","lugarNac","padres","telefono","domicilio"];
+  const c0=CONDS.find(([k,t])=>new RegExp("^\\s*"+t.split(" ")[0],"i").test(txt));
+  txt=txt.replace(/^\s*(investigad[oa]|denunciad[oa]|v[ií]ctima|perjudicad[oa]|testigo|identificad[oa]|madre|padre|familiar|tutor[a]?)(\s+del?\s+menor)?\s*[,:.-]?\s*/i,"");
+  const r=parseLabeled(txt,ids);
+  if(!r.dni){const m=txt.toUpperCase().replace(/[\s.-]/g,"").match(/[XYZ]?\d{7,8}[A-Z]/);if(m)r.dni=m[0];}
+  if(!r.nombre){const m=txt.match(/^\s*(?:[a-záéíóúñ ]+?\s+)?([A-ZÁÉÍÓÚÑ][a-záéíóúñü]+(?:\s+(?:de\s+|del\s+)?[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+){1,4})/);if(m)r.nombre=m[1];}
+  if(c0&&!has(p.nombre))p.cond=c0[0];
+  let n=0;Object.entries(r).forEach(([k,x])=>{if(has(x)&&ids.concat(["docTipo"]).includes(k)){p[k]=x;n++;}});
+  if(r.dni)p.docTipo=/^[XYZ]/.test(r.dni)?"NIE":"DNI";
+  return n;
+}
+async function leerDniPersona(files,i){
+  const p=personas()[i];if(!p)return;const say=t=>{personaMsg[p.id]=t;const m=document.querySelector(`#persList [data-pmsg="${i}"]`);if(m)m.textContent=t;};
+  const nombres={nombre:"nombre",dni:"documento",fnac:"fecha de nacimiento",lugarNac:"lugar de nacimiento",padres:"padres",domicilio:"domicilio"};
+  try{
+    say("Preparando el lector…");
+    const w=await getOCR(m=>{if(m.status==="recognizing text")say("Leyendo… "+Math.round((m.progress||0)*100)+"%");});
+    let leidos=0;p._src=p._src||{};
+    for(const file of files){
+      const r=leerDniTexto((await w.recognize(await imagenACanvas(file))).data.text||"");const mz=r._mrz;delete r._mrz;
+      if(Object.keys(r).length)leidos++;
+      Object.entries(r).forEach(([k,x])=>{const src=mz.has(k)?"mrz":"txt";if(has(p[k])&&p._src[k]==="mrz"&&src!=="mrz")return;p[k]=x;p._src[k]=src;});
+    }
+    const falta=Object.keys(nombres).filter(k=>!has(p[k]));
+    p._caras=leidos&&falta.length?1:0;
+    personaMsg[p.id]=!leidos?"No he podido leer el DNI. Prueba con más luz y sin reflejos.":falta.length?"Leído. Falta: "+falta.map(k=>nombres[k]).join(", ")+". Haz foto de la otra cara o díctalo.":"Leído todo. Revisa que esté bien.";
+    renderForm();renderOut();saveSession();
+  }catch(e){say("Error al leer el DNI: "+e.message);}
+}
+function personaTxt(p){return up(p.nombre)+", "+(p.docTipo||"DNI")+": "+(has(p.dni)?up(p.dni):MISS)+(has(p.domicilio)?", Domicilio: "+up(p.domicilio):"")+(has(p.fnac)?", F. Nacimiento: "+fl(p.fnac):"")+(has(p.lugarNac)?", Nacido/a en: "+up(p.lugarNac):"")+(has(p.padres)?", Hijo/a de: "+up(p.padres):"")+(has(p.telefono)?", Teléfono: "+p.telefono:"");}
 /* --- datos auxiliares --- */
 const AUT={gc:"Puesto Principal de la Guardia Civil de Llíria",fiscm:"Fiscalía de Menores de Valencia",juz:"Juzgado de guardia de Llíria"};
 function autoridadTxt(){return d.autoridad==="otra"?v(d.autoridadOtra):AUT[d.autoridad||"gc"];}
@@ -2130,8 +2212,8 @@ function alAut(t){t=String(t);return (/^(fiscal[ií]a|guardia|comisar[ií]a|poli
 const COND={investigado:"INVESTIGADO",denunciado:"DENUNCIADO",identificado:"IDENTIFICADO",victima:"VÍCTIMA",perjudicado:"PERJUDICADO"};
 function condPrin(){return isDet()?"DETENIDO":COND[d.condicion||"investigado"];}
 function lineas(k){return String(d[k]||"").split(/\n+/).map(t=>t.trim().replace(/^[-•·*]\s*/,"")).filter(Boolean);}
-function otras(){return lineas("otrasPersonas").map(t=>{const m=t.match(/^([^:]{2,40}):\s*(.+)$/);return m?{c:m[1].trim().toUpperCase(),x:m[2].trim()}:{c:"IMPLICADO",x:t};});}
-function cortoPersona(o){const nom=o.x.split(/,/)[0].trim();const dn=(o.x.match(/\b[XYZ]?\d{7,8}[A-Z]\b/i)||[""])[0].toUpperCase();return (nom.toUpperCase()+" "+dn).trim()+" ("+cap(o.c.toLowerCase())+")";}
+function otras(){return personas().map(p=>({c:condTxt(p),x:personaTxt(p),p})).concat(lineas("otrasPersonas").map(t=>{const m=t.match(/^([^:]{2,40}):\s*(.+)$/);return m?{c:m[1].trim().toUpperCase(),x:m[2].trim()}:{c:"IMPLICADO",x:t};}));}
+function cortoPersona(o){if(o.p)return ((has(o.p.nombre)?up(o.p.nombre):MISS)+(has(o.p.dni)?" "+up(o.p.dni):""))+" ("+cap(o.c.toLowerCase())+")";const nom=o.x.split(/,/)[0].trim();const dn=(o.x.match(/\b[XYZ]?\d{7,8}[A-Z]\b/i)||[""])[0].toUpperCase();return (nom.toUpperCase()+" "+dn).trim()+" ("+cap(o.c.toLowerCase())+")";}
 function datosPortadaPrev(){
   const det=isDet();const pri=has(d.nombre)?up(d.nombre)+(has(d.dni)?" "+up(d.dni):""):MISS;
   const impl=det?[pri]:[pri+" ("+cap(condPrin().toLowerCase())+")",...otras().map(cortoPersona)];
@@ -2152,7 +2234,7 @@ function P_ident(){
   const pri="**"+condPrin()+":** "+up(d.nombre)+", "+(d.docTipo||"DNI")+": "+up(d.dni)+", Domicilio: "+up(d.domicilio)+", F. Nacimiento: "+(has(d.fnac)?fl(d.fnac):MISS)+(has(d.lugarNac)?", Nacido/a en: "+up(d.lugarNac):"")+(has(d.padres)?", Hijo/a de: "+up(d.padres):"")+(has(d.telefono)?", Teléfono: "+d.telefono:"")+".";
   return {id:"ident",n:"Identificación de las personas implicadas",b:[{k:"title",x:"DILIGENCIA DE IDENTIFICACIÓN DE LAS PERSONAS IMPLICADAS."},{k:"p",x:aperturaVinfo()},
     {k:"p",x:"---Que los datos de las personas implicadas en las presentes diligencias son los siguientes:"},{k:"p",x:pri,ind:1},
-    ...otras().map(o=>({k:"p",ind:1,x:"**"+o.c+":** "+o.x.replace(/\.$/,"")+"."})),{k:"p",x:CIERRE},{k:"sign",c:["Instructor","Secretario"]}]};
+    ...otras().map(o=>({k:"p",ind:1,x:"**"+o.c+":** "+String(o.x).replace(/\.$/,"")+"."})),{k:"p",x:CIERRE},{k:"sign",c:["Instructor","Secretario"]}]};
 }
 const DER520=[
  "a) Derecho a guardar silencio no declarando si no quiere, a no contestar alguna o algunas de las preguntas que le formulen, o a manifestar que sólo declarará ante el Juez.",
@@ -2226,7 +2308,7 @@ function resumenTgPrev(fmt,conDni){
     L.push("Fecha y hora: "+(fc(d.fechaHechos)||"")+(has(d.horaHechos)?", "+d.horaHechos+" h":""));
     if(has(d.lugar))L.push("Lugar: "+d.lugar.replace(/^(la|el)\s+/i,"").replace(/^\w/,c=>c.toUpperCase()));
     if(per)L.push(cap(condPrin().toLowerCase())+": "+per);
-    otras().forEach(o=>L.push(cap(o.c.toLowerCase())+": "+(conDni?o.x:o.x.replace(/,?\s*(DNI|NIE)?:?\s*[XYZ]?\d{7,8}[A-Z]/gi,""))));
+    otras().filter(o=>!o.p||has(o.p.nombre)).forEach(o=>L.push(cap(o.c.toLowerCase())+": "+(o.p?(o.p.nombre||"")+(conDni&&has(o.p.dni)?" ("+(o.p.docTipo||"DNI")+" "+o.p.dni+")":"")+(has(o.p.telefono)?", tel. "+o.p.telefono:""):(conDni?o.x:o.x.replace(/,?\s*(DNI|NIE)?:?\s*[XYZ]?\d{7,8}[A-Z]/gi,"")))));
     L.push("Situación: "+sit);
     if(hechos)L.push("Hechos: "+hechos);
     frasesActas().forEach(({T})=>L.push("Acta: art. "+T.art+" LO 4/2015 ("+T.n.toLowerCase()+")"));
@@ -2778,7 +2860,7 @@ function cargarCaso(rec){
   try{sessionStorage.setItem("diligenciador_cur",curId);}catch(e){}
   $("#novBlocks").innerHTML="";syncChips();renderForm();renderOut();renderActas();show("ates");
 }
-function casoNuevo(){dniCaras=0;dniMsgTxt="";for(const k in dniSrc)delete dniSrc[k];
+function casoNuevo(){dniCaras=0;personaAbierta=null;personaMsg={};dniMsgTxt="";for(const k in dniSrc)delete dniSrc[k];
   d=defaults();autoSet=new Set();edited=new Set();excl=new Set();novEdit={};ov={};$("#relato").value="";$("#found").innerHTML="";curId=null;
   st={delito:st.delito,sub384:"nunca",supuesto:"control",situacion:"investigado"};
   try{sessionStorage.removeItem("diligenciador_cur");}catch(e){}

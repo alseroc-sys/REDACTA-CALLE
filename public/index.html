@@ -142,7 +142,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v33</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v34</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -1181,23 +1181,23 @@ const GROUPS=[
   ["cotaTxt","Resultado de la consulta al COTA","textarea",null,null,1],
   ["telefonema","Nº del libro de telefonemas (COTA)","text"]
  ]},
- {t:"Detención",show:isDet,po:5,nota:()=>isPrev()?"Recuerda entregar al detenido copia de sus derechos y de la información de asistencia jurídica gratuita (botón «Imprimir copia para el detenido» en la pestaña Diligencias).":"",f:[
+ {t:"Detención",show:isDet,po:5,nota:()=>isDet()?"Recuerda entregar al detenido copia de sus derechos y de la información de asistencia jurídica gratuita (botón «Imprimir copia para el detenido» en la pestaña "+(isPrev()?"Diligencias":"Atestado")+").":"",f:[
   ["horaDet","Hora de la detención","time"],
   ["horaLib","Hora de la puesta en libertad","time",null,noPrev],
-  ["lugarDet","Lugar de la detención","text",null,isPrev,1,"C/ Mayor, 1"],
-  ["califPenal","Calificación penal provisional","text",null,isPrev,1,"robo con fuerza en las cosas"],
-  ["indicios","Indicios de su participación","textarea",null,isPrev,1,"manifestación del testigo y objetos que portaba"],
-  ["resumenDet","Breve resumen de los hechos (derechos)","textarea",null,isPrev,1,"Si lo dejas vacío se toma de la exposición de los hechos"],
-  ["letrado","Abogado","select",[["","Sin marcar"],["oficio","Turno de oficio"],["particular","Abogado particular"]],isPrev],
-  ["letradoNombre","Nombre del abogado particular","text",null,()=>isPrev()&&d.letrado==="particular"],
-  ["comunicarA","Comunicar la detención a (nombre y teléfono)","text",null,isPrev,1],
-  ["telTercero","Llamar a un tercero","select",SN,isPrev],["terceroDatos","Tercero: nombre y teléfono","text",null,()=>isPrev()&&d.telTercero==="si"],["interprete","Intérprete","select",SN,isPrev],
-  ["medico","Reconocimiento médico","select",SN,isPrev],["declarar","Desea declarar","select",SN,isPrev],
-  ["elementos","Acceso a los elementos esenciales","select",SN,isPrev],["consulado","Avisar al consulado","select",SN,isPrev],
-  ["ajgSol","Solicita asistencia jurídica gratuita","select",SN,isPrev],
-  ["elemInfo","Elementos esenciales de los que se le informa","textarea",null,()=>isPrev()&&d.elementos==="si",1,"atestado, manifestación de la víctima, reconocimiento fotográfico…"],
-  ["elemModo","Cómo ha accedido a ellos","text",null,()=>isPrev()&&d.elementos==="si",1,"lectura de las diligencias en dependencias"],
-  ["elemDeneg","Elementos denegados y motivo","text",null,()=>isPrev()&&d.elementos==="si",1,"ninguno"]
+  ["lugarDet","Lugar de la detención","text",null,null,1,"C/ Mayor, 1"],
+  ["califPenal","Calificación penal provisional","text",null,null,1,"robo con fuerza en las cosas"],
+  ["indicios","Indicios de su participación","textarea",null,null,1,"manifestación del testigo y objetos que portaba"],
+  ["resumenDet","Breve resumen de los hechos (derechos)","textarea",null,null,1,"Si lo dejas vacío se toma de la exposición de los hechos"],
+  ["letrado","Abogado","select",[["","Sin marcar"],["oficio","Turno de oficio"],["particular","Abogado particular"]]],
+  ["letradoNombre","Nombre del abogado particular","text",null,()=>d.letrado==="particular"],
+  ["comunicarA","Comunicar la detención a (nombre y teléfono)","text",null,null,1],
+  ["telTercero","Llamar a un tercero","select",SN],["terceroDatos","Tercero: nombre y teléfono","text",null,()=>d.telTercero==="si"],["interprete","Intérprete","select",SN],
+  ["medico","Reconocimiento médico","select",SN],["declarar","Desea declarar","select",SN],
+  ["elementos","Acceso a los elementos esenciales","select",SN],["consulado","Avisar al consulado","select",SN],
+  ["ajgSol","Solicita asistencia jurídica gratuita","select",SN],
+  ["elemInfo","Elementos esenciales de los que se le informa","textarea",null,()=>d.elementos==="si",1,"atestado, manifestación de la víctima, reconocimiento fotográfico…"],
+  ["elemModo","Cómo ha accedido a ellos","text",null,()=>d.elementos==="si",1,"lectura de las diligencias en dependencias"],
+  ["elemDeneg","Elementos denegados y motivo","text",null,()=>d.elementos==="si",1,"ninguno"]
  ]},
  {t:"Remisión y entrega",po:7,f:[
   ["folios","Folios útiles del cuerpo del atestado","number",null,null,0,"12"],
@@ -2286,6 +2286,14 @@ const DER520=[
  "j) Derecho a solicitar asistencia jurídica gratuita, procedimiento para hacerlo y condiciones para obtenerla.",
  "k) Derecho a ser expresamente informado acerca del plazo máximo legal de la duración de la detención hasta la puesta a disposición de la autoridad judicial, que será el tiempo mínimo imprescindible para la realización de las actuaciones legales necesarias, con un máximo de 72 horas, así como del derecho a solicitar el «Habeas Corpus» como procedimiento por medio del cual puede impugnar la legalidad de su detención."];
 function resumenDetAuto(){const L=lineas("hechosPrev").map(t=>t.replace(/^Que\s+/i,""));if(!L.length)return MISS;let t=L.join(" ");if(t.length>420)t=t.slice(0,420).replace(/\s+\S*$/,"")+"…";return t.charAt(0).toUpperCase()+t.slice(1);}
+function califDet(){if(has(d.califPenal))return d.califPenal;if(isPrev())return MISS;return "presunto delito contra la seguridad vial ("+del().art+"), por "+del().corto;}
+function indiciosDet(){if(has(d.indicios))return d.indicios;if(isPrev())return MISS;
+  if(is379()){const t=[d.tasa1,d.tasa2].filter(has).map(tasa);return "sintomatología observada por los agentes y resultado de las pruebas de detección alcohólica"+(t.length?" ("+t.join(" y ")+" mg/l de alcohol en aire espirado)":"");}
+  return "consulta de la base de datos de la Dirección General de Tráfico y manifestaciones del propio conductor";}
+function resumenDetTxt(){if(has(d.resumenDet))return d.resumenDet;if(isPrev())return resumenDetAuto();
+  const veh=[d.marca,d.modelo].filter(has).join(" ")+(has(d.matricula)?" con matrícula "+d.matricula:"");
+  return "Conducía el vehículo "+(veh||MISS)+(has(d.lugar)?" por "+d.lugar.replace(/^(la|el)\s+/i,m=>m.toLowerCase()):"")
+    +(is379()?", presentando síntomas de haber ingerido bebidas alcohólicas y arrojando en las pruebas de alcoholemia una tasa de "+[d.tasa1,d.tasa2].filter(has).map(tasa).join(" y ")+" mg/l de alcohol en aire espirado.":", "+del().corto.replace(/^conducir\s+(un\s+veh[ií]culo\s+a\s+motor\s+o\s+ciclomotor\s+)?/i,"")+".");}
 function P_detencion(){
   const si=k=>d[k]==="si";
   return {id:"detencion",n:"Detención e información de derechos",b:[
@@ -2295,9 +2303,9 @@ function P_detencion(){
     {k:"p",x:"---El detenido es informado por escrito de los siguientes hechos y razones motivadoras de su detención:"},
     {k:"p",ind:1,x:"**1. Lugar, fecha y hora de la detención:** "+v(d.lugarDet||d.lugar)+", el "+(has(d.fechaHechos)?fc(d.fechaHechos):MISS)+", a las "+hh(d.horaDet)+" horas."},
     {k:"p",ind:1,x:"**2. Lugar, fecha y hora de la comisión del delito:** "+v(d.lugar)+", el "+(has(d.fechaHechos)?fc(d.fechaHechos):MISS)+", a las "+hh(d.horaHechos)+" horas."},
-    {k:"p",ind:1,x:"**3. Breve resumen de los hechos:** "+(has(d.resumenDet)?d.resumenDet:resumenDetAuto())},
-    {k:"p",ind:1,x:"**4. Calificación penal provisional de los hechos:** "+v(d.califPenal)+"."},
-    {k:"p",ind:1,x:"**5. Relación de indicios de los que se deduce la participación del detenido en los hechos:** "+v(d.indicios)+"."},
+    {k:"p",ind:1,x:"**3. Breve resumen de los hechos:** "+resumenDetTxt()},
+    {k:"p",ind:1,x:"**4. Calificación penal provisional de los hechos:** "+String(califDet()).replace(/\.$/,"")+"."},
+    {k:"p",ind:1,x:"**5. Relación de indicios de los que se deduce la participación del detenido en los hechos:** "+String(indiciosDet()).replace(/\.$/,"")+"."},
     {k:"p",x:"---Seguidamente el detenido, de conformidad con lo dispuesto en el art. 520 de la Ley de Enjuiciamiento Criminal, es informado de los derechos que le asisten y especialmente de los siguientes:"},
     ...DER520.map(x=>({k:"p",ind:1,x})),
     {k:"p",x:"---En uso de los expresados derechos, el detenido manifiesta su deseo de:"},
@@ -2423,8 +2431,8 @@ function diligencias(){
   const L=[D_portada(),D_resumen(),D_hechos(),D_ident()];
   if(is379())L.push(C("garantias","Derechos y garantías de las pruebas de alcoholemia"),C("impregnacion","Grado de impregnación alcohólica (etilómetro)"),D_aprec(),R("protocolos","Protocolos del etilómetro evidencial"));
   else L.push(D_dgt());
-  L.push(isDet()?C("derechos","Detención e información de derechos"):C("derechos","Información de derechos al investigado no detenido"));
-  L.push(C("ajg","Asistencia jurídica gratuita"),C("cedula","Cédula de citación"));
+  if(isDet())L.push(P_detencion(),P_ajg(),C("cedula","Cédula de citación"));
+  else L.push(C("derechos","Información de derechos al investigado no detenido"),C("ajg","Asistencia jurídica gratuita"),C("cedula","Cédula de citación"));
   L.push(D_antecedentes());
   const m=D_medidas(); if(m)L.push(m);
   L.push(D_remision());
@@ -2553,7 +2561,7 @@ function renderOut(force){
   const iw=$("#instrWarn");if(iw){const z=tasaZona();const tr=is379()?tasaRef():null;
     iw.innerHTML=tr!==null&&tr>0.25&&tr<0.40?'<div class="warnbox" style="background:#fff4d6"><b>Tasa inferior a 0,40 mg/l.</b> Con esta tasa la Instrucción 3/2006 FGE solo admite la vía penal en casos excepcionales: lo normal es la vía administrativa. Si hay algo excepcional, consúltalo antes con el Juzgado de guardia o el Fiscal.</div>':z&&d.instr3!=="si"?'<div class="warnbox" style="background:#eef3ff"><b>Tasa inferior a 0,60 mg/l.</b> No llega a la tasa objetiva del 379.2. Si el conductor conducía bajo la influencia (síntomas, conducción peligrosa, infracción o accidente), puedes aplicar la <b>Instrucción 3/2006 FGE</b>.<div class="row" style="margin-top:8px"><button class="btn" id="bInstr">Aplicar Instrucción 3/2006</button></div></div>':"";
     const bi=$("#bInstr");if(bi)bi.addEventListener("click",()=>{d.instr3="si";edited.add("instr3");renderForm();renderOut();saveSession();irA("instr3");});}
-  const dw=$("#detWarn");if(dw){const ver=isPrev()&&isDet();
+  const dw=$("#detWarn");if(dw){const ver=isDet();
     if(!ver)dw.innerHTML="";else if(!dw.children.length){
       dw.innerHTML='<div class="warnbox" style="background:#fff4d6"><b>Recuerda:</b> hay que <b>entregar copia al detenido</b> de la diligencia de detención e información de derechos (con los elementos esenciales para impugnar la detención) y de la información de asistencia jurídica gratuita y «Habeas Corpus». Imprímela y que firme el recibí.<div class="row" style="margin-top:8px"><button class="btn" id="bCopiaDet">Imprimir copia para el detenido</button><button class="btn sec" id="bCopiaDetDown">Descargar PDF</button></div></div>';
       $("#bCopiaDet").addEventListener("click",()=>copiaDetenido(true));$("#bCopiaDetDown").addEventListener("click",()=>copiaDetenido(false));}}
@@ -3235,17 +3243,18 @@ function C_cedula(h){
     {k:"p",x:"**Fdo.: D/Dª** "+up(d.nombre)+", **"+(d.docTipo||"DNI")+":** "+up(d.dni)},
     {k:"p",x:"**Domicilio:** "+up(d.domicilio)+", **Teléfono:** "+vo(d.telefono)}]};
 }
-const CALLE_DOCS=()=>is379()?[["c_garantias","Derechos y garantías de las pruebas de alcoholemia",C_garantias],["c_impregnacion","Grado de impregnación alcohólica (etilómetro)",C_impregnacion],["c_derechos","Información de derechos al investigado no detenido",C_derechos],["c_cedula","Cédula de citación",C_cedula]]:[["c_derechos","Información de derechos al investigado no detenido",C_derechos],["c_cedula","Cédula de citación",C_cedula]];
+const CALLE_DOCS=()=>{const der=isDet()?[["c_detencion","Detención e información de derechos (copia para el detenido)",()=>P_detencion()],["c_ajgdoc","Asistencia jurídica gratuita y «Habeas Corpus» (copia para el detenido)",()=>P_ajg()]]
+    :[["c_derechos","Información de derechos al investigado no detenido",C_derechos],["c_ajgdoc","Asistencia jurídica gratuita y «Habeas Corpus» (opcional)",()=>P_ajg()]];
+  return (is379()?[["c_garantias","Derechos y garantías de las pruebas de alcoholemia",C_garantias],["c_impregnacion","Grado de impregnación alcohólica (etilómetro)",C_impregnacion]]:[]).concat(der,[["c_cedula","Cédula de citación",C_cedula]]);};
 let calleSel={},calleHora={};
 function renderCalle(){
   const box=$("#calleList");if(!box)return;
   const L=CALLE_DOCS();
-  box.innerHTML=L.map(([id,n])=>{if(calleSel[id]===undefined)calleSel[id]=true;if(!calleHora[id])calleHora[id]=nowHm();
-    return `<div class="crow"><label><input type="checkbox" data-cs="${id}" ${calleSel[id]?"checked":""}> ${n}</label><input type="time" data-ch="${id}" value="${calleHora[id]}"></div>`;}).join("")+
-    `<div class="crow off"><label><input type="checkbox" disabled> Asistencia jurídica gratuita (opcional)</label><span class="hint" style="margin:0">Pendiente del modelo</span></div>`;
+  box.innerHTML=L.map(([id,n])=>{if(calleSel[id]===undefined)calleSel[id]=!/opcional/.test(n);if(!calleHora[id])calleHora[id]=nowHm();
+    return `<div class="crow"><label><input type="checkbox" data-cs="${id}" ${calleSel[id]?"checked":""}> ${n}</label><input type="time" data-ch="${id}" value="${calleHora[id]}"></div>`;}).join("");
   $$("#calleList [data-cs]").forEach(c=>c.addEventListener("change",()=>{calleSel[c.dataset.cs]=c.checked;prevCalle();}));
   $$("#calleList [data-ch]").forEach(c=>c.addEventListener("input",()=>{calleHora[c.dataset.ch]=c.value;prevCalle();}));
-  $("#calleWarn").innerHTML=isDet()?'<div class="warnbox">Hay detenido: la diligencia de derechos que tengo es la del investigado no detenido. Pásame el modelo de la del detenido y la añado.</div>':"";
+  $("#calleWarn").innerHTML=isDet()?'<div class="warnbox" style="background:#fff4d6"><b>Hay detenido:</b> entrégale copia de la diligencia de detención e información de derechos (con los elementos esenciales) y de la asistencia jurídica gratuita y «Habeas Corpus».</div>':"";
   prevCalle();
 }
 function docsCalle(){return CALLE_DOCS().filter(([id])=>calleSel[id]).map(([id,,f])=>f(calleHora[id]||nowHm()));}
@@ -3421,7 +3430,7 @@ function show(view){
   $("#bHome").classList.toggle("hidden",view==="home");$("#bar").classList.toggle("hidden",view!=="ates");
   window.scrollTo(0,0);
 }
-const OBLIG=new Set(["motivo","hechosPrev","horaDet","califPenal","folios","expte","fechaHechos","horaHechos","lugar","fechaInstr","horaInstr","juzgado","jrFecha","jrHora","detalle","avisoDe","matricula","marca","modelo","color","propietario","entregadoA","entregadoDni","lugarEst","nombre","dni","fnac","domicilio","permisoClase","claseNec","horaOrient","tasaOrient","hora1","tasa1","hora2","tasa2","horaDet","horaLib","manifiesta","dgtTxt"]);
+const OBLIG=new Set(["motivo","hechosPrev","horaDet","folios","expte","fechaHechos","horaHechos","lugar","fechaInstr","horaInstr","juzgado","jrFecha","jrHora","detalle","avisoDe","matricula","marca","modelo","color","propietario","entregadoA","entregadoDni","lugarEst","nombre","dni","fnac","domicilio","permisoClase","claseNec","horaOrient","tasaOrient","hora1","tasa1","hora2","tasa2","horaDet","horaLib","manifiesta","dgtTxt"]);
 const OPCIONAL=new Set(["infArt","resumenDer","sedeJuz","anexosOtros","propFnac","propTel","propDom","campana","lugarAlto","bastidor","propDni","seguro","itv","apObs","folios","anexos","telefonema"]);
 function faltan(){
   const L=[];

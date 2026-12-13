@@ -150,7 +150,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v49</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v50</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -339,9 +339,9 @@ details.grp .cnt.falta{color:var(--warn)}
       <div id="outDoc" class="hidden">
         <div id="instrWarn"></div><div id="detWarn"></div>
         <div id="missWarn"></div>
-        <div class="lbl" style="margin-top:0">Diligencias del atestado, en orden</div>
+        <div class="lbl" style="margin-top:0" id="lblDocs">Diligencias del atestado, en orden</div>
         <div class="dlist" id="dlist"></div>
-        <div class="manual">Las marcadas <b>CALLE</b> se hacen a mano en el lugar y las de <b>RETÉN</b> en dependencias (por ejemplo, los protocolos del etilómetro). La app no las genera: se intercalan en su sitio.</div>
+        <div class="manual" id="notaCalle">Las marcadas <b>CALLE</b> se hacen a mano en el lugar y las de <b>RETÉN</b> en dependencias (por ejemplo, los protocolos del etilómetro). La app no las genera: se intercalan en su sitio.</div>
         <div class="row" style="margin-top:12px">
         </div>
         <div class="lbl">Formato</div>
@@ -351,13 +351,13 @@ details.grp .cnt.falta{color:var(--warn)}
         <div id="wHdr"><div class="lbl">Escudo y pie de página en el Word</div>
         <div class="chips" id="expHdr"><button class="chip on" data-v="cuerpo">Dentro del texto (se ve en cualquier móvil)</button><button class="chip" data-v="word">Encabezado de Word (en cada hoja)</button></div></div>
         <div class="lbl">Cómo enviarlo</div>
-        <div class="chips" id="expModo"><button class="chip on" data-v="junto">Todo junto (un archivo)</button><button class="chip" data-v="sep">Por diligencias (un archivo cada una)</button></div>
+        <div class="chips" id="expModo"><button class="chip on" data-v="junto">Todo junto (un archivo)</button><button class="chip" data-v="sep" id="chSep">Por diligencias (un archivo cada una)</button></div>
         <div class="row" style="margin-top:12px">
           <button class="btn" id="bExpShare">Compartir</button>
           <button class="btn sec" id="bExpDown">Descargar</button>
         </div>
         <div class="row" style="margin-top:10px"><button class="btn sec full" id="bEntregado" style="color:#b42318;border-color:#e3a5a0">✔ Caso entregado: borrar sus datos de este móvil</button></div>
-        <p class="hint">Toca cualquier texto de una diligencia para corregirlo como en un Word; los cambios pasan al Word y al PDF. Si después cambias un dato en el paso 4, lo que hayas corregido a mano en esa frase no se actualiza (pulsa «Deshacer cambios» para volver al texto automático).</p>
+        <p class="hint"><span id="hintToca">Toca cualquier texto de una diligencia</span> para corregirlo como en un Word; los cambios pasan al Word y al PDF. Si después cambias un dato en el paso 4, lo que hayas corregido a mano en esa frase no se actualiza (pulsa «Deshacer cambios» para volver al texto automático).</p>
         <div class="pages" id="pages"></div>
       </div>
     </div>
@@ -1324,6 +1324,8 @@ const GROUPS=[
   ["infDepto","Departamento que lo pide","text",null,()=>d.infOrigen==="departamento",0,"Departamento de Servicios Sociales"],
   ["infRecl","Quién lo pide o avisa (nombre y DNI)","text",null,()=>["requerimiento","central"].includes(d.infOrigen),1,"José Marqués Clemente, con DNI 09320265K"],
   ["infMotivo","Qué se pide o qué se denuncia","text",null,null,1,()=>INF_T[d.infTipo||"libre"].ph],
+  ["infRel","Relacionado con (opcional)","select",()=>[["","Ninguno"],...infCasos(),["otro","Otro (escribe el número)"]]],
+  ["infRelTxt","Atestado o diligencias relacionados","text",null,()=>d.infRel==="otro",1,"atestado nº 72/26 por falsedad documental"],
   ["infFirma","Firma","select",[["dos","Instructor y Secretario (los dos de la barra de agentes)"],["uno","Solo el Instructor"]]],
   ["infAtt","Destinatario (ATT.)","text",null,null,1,"Departamento de Servicios Sociales M.I. Ajuntament de Llíria"],
   ["infFecha","Fecha del informe","date"],["infHora","Hora del informe","time"]
@@ -1530,7 +1532,7 @@ function fieldHtml(f){
   const plc=(typeof ph==="function"?ph():ph)||(/^ap/.test(id)?(apDef(id)||""):"")||(id==="dgtTxt"?dgtDef():id==="cotaTxt"?cotaDef():id==="manifiesta"?manifDef():id==="anexos"?anexosDef():"");
   let ctl;
   const vv=d[id]??"";
-  if(type==="select")ctl=`<select id="f_${id}" class="${cls}">${opts.map(o=>`<option value="${o[0]}" ${vv===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>`;
+  if(type==="select")ctl=`<select id="f_${id}" class="${cls}">${(typeof opts==="function"?opts():opts).map(o=>`<option value="${o[0]}" ${vv===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>`;
   else if(type==="textarea")ctl=`<textarea id="f_${id}" rows="${id==="hechosPrev"?14:3}" class="${cls}" placeholder="${esc(plc)}">${esc(vv)}</textarea>`;
   else if(type==="dict")ctl=`<textarea id="f_${id}" rows="${id==="infComp"?10:5}" class="${cls}" placeholder="${esc(plc)}">${esc(vv)}</textarea><div class="row" style="margin-top:6px"><button type="button" class="btn sec" data-fx="${id}">✍ Pasar a lenguaje policial</button></div>`;
   else if(type==="anexos"){const sel=new Set(anexosSel());
@@ -1562,6 +1564,7 @@ function fieldHtml(f){
 function bindForm(){
   bindSg();bindPersonas();
   bindFotos();
+  const sr=document.getElementById("f_infRel");if(sr&&isInf()&&infRelCaso()){const bt=document.createElement("button");bt.type="button";bt.className="btn sec";bt.style.marginTop="6px";bt.textContent="⤵ Copiar personas, lugar y fecha de ese caso";bt.addEventListener("click",infTraer);sr.insertAdjacentElement("afterend",bt);}
   $$("#form [data-fx]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.fx;const t=String(d[id]||"").trim();if(!t){toast("Dicta o escribe primero");return;}
     d[id]=id==="sgVisitas"?t.split(/\n+/).map(x=>formalFrase(x.replace(/[.]+$/,""))).map(x=>x.charAt(0).toUpperCase()+x.slice(1)+".").join("\n"):formalizar(t);edited.add(id);changed(true);toast("Redactado en lenguaje policial");}));
   $$("#form input[data-multi]").forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.multi;const S=new Set(d[k]||[]);c.checked?S.add(c.dataset.mk):S.delete(c.dataset.mk);d[k]=[...S];c.parentElement.classList.toggle("on",c.checked);changed(k==="drSigG"||k==="drSigE");}));
@@ -3133,6 +3136,25 @@ function jidlAviso(){
 }
 
 /* ================= INFORMES ================= */
+
+function infCasos(){const all=histAll();return Object.values(all).filter(r=>r.id!==curId&&r.data&&r.data.st&&r.data.st.delito!=="inf").sort((a,b)=>(b.mod||0)-(a.mod||0)).slice(0,25)
+  .map(r=>[r.id,tipoTxt(r.data.st.delito)+" · "+(histTitulo(r)||"sin datos")+" · "+fechaHora(r.mod)]);}
+function infRelCaso(){if(!has(d.infRel)||d.infRel==="otro")return null;const r=histAll()[d.infRel];return r&&r.data?r:null;}
+function infRelTexto(){
+  if(d.infRel==="otro")return has(d.infRelTxt)?d.infRelTxt.trim().replace(/\.$/,""):"";
+  const r=infRelCaso();if(!r)return "";const x=r.data.d||{},dl=r.data.st.delito;
+  const que={prev:"las diligencias de prevención",fd:"las diligencias por falsedad documental",req:"las diligencias por requisitoria",jidl:"el atestado por delito leve","379":"el atestado por delito contra la seguridad vial","384":"el atestado por delito contra la seguridad vial","383":"el atestado por delito contra la seguridad vial"}[dl]||"las diligencias";
+  return que+(x.expte?" nº "+x.expte:"")+(x.fechaHechos?" de fecha "+fc(x.fechaHechos):"");
+}
+function infRelP(){const t=infRelTexto();if(!t)return "";const tt=/^(el|la|los|las)\b/i.test(t)?t:"el "+t,g=/^las\b/i.test(tt)?"instruidas":/^la\b/i.test(tt)?"instruida":/^los\b/i.test(tt)?"instruidos":"instruido";return "Que el presente informe guarda relación con "+tt+", "+g+" por esta Policía Local.";}
+function infTraer(){const r=infRelCaso();if(!r){toast("Elige primero el caso relacionado");return;}const x=r.data.d||{};let n=0;
+  if(!has(d.infLugar)&&has(x.lugar)){d.infLugar=x.lugar.replace(/^(la|el) /,"");n++;}
+  if(has(x.fechaHechos)){d.infFechaH=x.fechaHechos;n++;}if(has(x.horaHechos)){d.infHoraH=x.horaHechos;n++;}
+  const P=Array.isArray(d.personas)?d.personas:(d.personas=[]);const ya=new Set(P.map(p=>String(p.dni||"").toUpperCase()).filter(Boolean));
+  const add=p=>{if(!has(p.nombre))return;const k=String(p.dni||"").toUpperCase();if(k&&ya.has(k))return;ya.add(k);P.push({...p,id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)});n++;};
+  if(has(x.nombre))add({cond:"identificado",nombre:x.nombre,docTipo:x.docTipo,dni:x.dni,fnac:x.fnac,lugarNac:x.lugarNac,padres:x.padres,domicilio:x.domicilio,telefono:x.telefono});
+  (Array.isArray(x.personas)?x.personas:[]).forEach(p=>add({...p}));
+  changed(true);toast(n?"Copiados "+n+" datos del caso relacionado":"No había datos nuevos que copiar");}
 function infTituloAuto(){const t=INF_T[d.infTipo||"libre"].tit();return t+(has(d.infLugar)&&!/^INFORME$/.test(t)?" EN "+d.infLugar.toUpperCase():"");}
 function infTitulo(){return (has(d.infAsunto)?(/^INFORME|^ASUNTO/i.test(d.infAsunto.trim())?d.infAsunto.trim().toUpperCase():"INFORME "+d.infAsunto.trim().toUpperCase()):infTituloAuto()).replace(/[.\s-]+$/,"")+". -";}
 const flAnio=f=>fl(f).replace(/ de (\d)(\d{3})$/," de $1.$2");
@@ -3221,7 +3243,7 @@ function infConclAuto(){
 function infCuerpo(){
   const B=[];
   B.push({k:"p",x:"Se extiende en Llíria (Valencia), a las "+hh(d.infHora)+" horas del día "+flAnio(d.infFecha||todayIso())+" por parte del "+(cfg.instrEmpleo||"Agente")+" de la Policía Local de Llíria con número de identificación profesional "+nipI(cfg.instrNip)+(infDos()?" como Instructor, y el "+(cfg.secEmpleo||"Agente")+" con número de identificación profesional "+nipI(cfg.secNip)+" como Secretario":"")+", para hacer constar:"});
-  const txt=[infOrigenP(),infLlegada()].filter(Boolean);
+  const txt=[infOrigenP(),infRelP(),infLlegada()].filter(Boolean);
   lineas("infComp").forEach(x=>txt.push(/^que\b/i.test(x)?x:"Que "+x.replace(/^\w/,c=>c.toLowerCase())));
   const tp=infTipoP();
   const est=estiloQue(txt.concat(tp.filter(x=>typeof x==="string")));
@@ -4508,7 +4530,11 @@ function prevUI(){
   else $("#relato").placeholder=p?"Ej.: Sobre las 17:00 nos llaman de la central porque un chaval va por la calle del Remei con una pistola. Vamos con la patrulla y vemos a dos chavales en el parque del Pare Antoni. Uno se levanta y nos apunta con la pistola. Le decimos que la tire al suelo y dice que es de juguete. La intervenimos y contactamos con la madre, que se hace cargo de él.":relatoGuia();
   $$('#cardOut .tabs [data-t=calle]').forEach(b=>b.classList.toggle("hidden",p&&!jiSi()));
   ["#lblCont","#expCont"].forEach(q=>{const e=$(q);if(e)e.classList.toggle("hidden",p);});
-  const td=$('#cardOut .tabs [data-t=doc]');if(td)td.textContent=p?"Diligencias":"Atestado";
+  const td=$('#cardOut .tabs [data-t=doc]');if(td)td.textContent=isInf()?"Informe":p?"Diligencias":"Atestado";
+  const inf=isInf();$("#lblDocs").textContent=inf?"Documentos del informe":p?"Diligencias, en orden":"Diligencias del atestado, en orden";
+  $("#notaCalle").classList.toggle("hidden",inf);$("#chSep").textContent=inf?"Por separado (informe y fotos)":"Por diligencias (un archivo cada una)";
+  $("#hintToca").textContent=inf?"Toca cualquier texto del informe":"Toca cualquier texto de una diligencia";
+  $$('#cardOut .tabs [data-t=nov]').forEach(b=>b.classList.toggle("hidden",inf));
   if(p&&$$('#cardOut .tabs .on').some(b=>b.classList.contains("hidden"))){const t=$('#cardOut .tabs [data-t=tg]');if(t)t.click();}
 }
 $$(".chips[data-k] .chip").forEach(b=>b.addEventListener("click",()=>{

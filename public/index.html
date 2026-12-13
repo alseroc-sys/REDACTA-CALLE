@@ -150,7 +150,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v48</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v49</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -242,6 +242,7 @@ details.grp .cnt.falta{color:var(--warn)}
       <h2><span class="n">2</span><span id="t2">Tipo de atestado</span></h2>
       <div id="guiaBox"></div>
       <div id="jidlBox"></div>
+      <div id="fotoBox"></div>
       <div id="wTipoAtes"><div class="lbl">Delito</div>
       <div class="chips" data-k="delito">
         <button class="chip" data-v="379">379.2 · Alcoholemia</button>
@@ -1587,7 +1588,23 @@ function bindForm(){
   }));
 }
 let tmr;
-function jidlBoxUpd(){const jw=$("#jidlBox");if(!jw)return;const h=jidlAviso();$$('#cardOut .tabs [data-t=calle]').forEach(b=>b.classList.toggle("hidden",isPrev()&&!jiSi()));if(jw.dataset.h===h)return;jw.dataset.h=h;jw.innerHTML=h;const bp=$("#bJiPrev");if(bp)bp.addEventListener("click",()=>{st.delito="prev";if(!has(d.motivo))d.motivo="presunto delito leve de hurto en "+(d.jiEstab||"establecimiento comercial");syncChips();renderForm();renderOut();saveSession();});}
+function fotoBoxOn(){return isPrev()&&st.delito!=="req";}
+function fotoBoxUpd(){
+  const fb=$("#fotoBox");if(!fb)return;
+  if(!fotoBoxOn()){fb.innerHTML="";fb.dataset.h="";return;}
+  const L=(d.fotosImg||[]).filter(f=>FOTOS[f.id]);
+  const h=L.map(f=>f.id).join(",")+"|"+st.delito+"|"+d.jiDenuncia;
+  if(fb.dataset.h===h)return;fb.dataset.h=h;
+  const que=isJidl()?"de lo sustraído":isFD()?"del documento falso":isInf()?"del informe":"de lo ocurrido";
+  fb.innerHTML=`<div class="warnbox" style="background:#fff7e6;border:1.5px solid #f0b44c">
+    <b>📷 Reportaje fotográfico ${que}</b> <span class="hint" style="margin:0">${L.length?"· "+L.length+" foto"+(L.length>1?"s":"")+" añadida"+(L.length>1?"s":""):"· aún sin fotos"}</span>
+    <p class="hint" style="margin:4px 0 8px">En este tipo de diligencias se suele adjuntar. Haz las fotos desde aquí y saldrán en el PDF y en el Word, con su texto.</p>
+    ${L.length?`<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:8px">${L.map(f=>`<img src="${FOTOS[f.id]}" style="width:64px;height:64px;object-fit:cover;border-radius:6px;flex:none">`).join("")}</div>`:""}
+    <div class="row"><label class="btn">📷 Hacer foto<input type="file" accept="image/*" capture="environment" hidden data-fadd2></label><label class="btn sec">🖼 Galería<input type="file" accept="image/*" multiple hidden data-fadd2></label>${L.length?'<button type="button" class="btn sec" id="bFotoTxt">✏️ Texto de las fotos</button>':""}</div></div>`;
+  fb.querySelectorAll("[data-fadd2]").forEach(i=>i.addEventListener("change",()=>{const fs=[...i.files];i.value="";fotosAnadir(fs);}));
+  const bt=fb.querySelector("#bFotoTxt");if(bt)bt.addEventListener("click",()=>{const g=[...document.querySelectorAll("#form details")].find(x=>/fotogr|Fotos/i.test(x.querySelector("summary").textContent));if(g){g.open=true;g.scrollIntoView({behavior:"smooth",block:"start"});}});
+}
+function jidlBoxUpd(){fotoBoxUpd();const jw=$("#jidlBox");if(!jw)return;const h=jidlAviso();$$('#cardOut .tabs [data-t=calle]').forEach(b=>b.classList.toggle("hidden",isPrev()&&!jiSi()));if(jw.dataset.h===h)return;jw.dataset.h=h;jw.innerHTML=h;const bp=$("#bJiPrev");if(bp)bp.addEventListener("click",()=>{st.delito="prev";if(!has(d.motivo))d.motivo="presunto delito leve de hurto en "+(d.jiEstab||"establecimiento comercial");syncChips();renderForm();renderOut();saveSession();});}
 function changed(rerender){ if(rerender){renderForm();if(is379())prevUI();} jidlBoxUpd(); clearTimeout(tmr); tmr=setTimeout(renderOut,250); saveSession(); }
 
 /* ================= análisis del relato ================= */
@@ -2770,7 +2787,7 @@ async function fotoGet(id){try{const db=await fdb();return await new Promise(ok=
 function fotosLista(){return (d.fotosImg||[]).filter(f=>FOTOS[f.id]);}
 function fotosHay(){return fotosLista().length>0||lineas("fotos").length>0;}
 function fotosAsegurar(){const ids=(d.fotosImg||[]).map(f=>f.id).filter(id=>!(id in FOTOS));if(!ids.length||fotosPend)return;fotosPend=true;
-  Promise.all(ids.map(async id=>{FOTOS[id]=await fotoGet(id);})).then(()=>{fotosPend=false;renderForm();renderOut();});}
+  Promise.all(ids.map(async id=>{FOTOS[id]=await fotoGet(id);})).then(()=>{fotosPend=false;renderForm();renderOut();fotoBoxUpd();});}
 async function fotoDesdeArchivo(file){
   const url=URL.createObjectURL(file);
   const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error("no se puede abrir la foto"));i.src=url;});

@@ -1946,7 +1946,8 @@ const INSTR_CIRC=[["sint","la presencia de síntomas evidentes de encontrarse ba
 function numTasa(x){const n=parseFloat(String(x||"").replace(",","."));return isFinite(n)?n:null;}
 function tasaRef(){const a=[numTasa(d.tasa1),numTasa(d.tasa2)].filter(n=>n!==null);return a.length?Math.min(...a):null;}
 // null: no procede (sin tasa, ≥0,60 o ≤0,25); "media": 0,40–0,60; "baja": 0,25–0,40
-function tasaZona(){if(!is379())return null;const t=tasaRef();if(t===null||t>=0.60||t<=0.25)return null;return t>=0.40?"media":"baja";}
+// solo entre 0,40 y 0,60: por debajo de 0,40 la Instrucción lo deja para casos excepcionales y aquí no se ofrece
+function tasaZona(){if(!is379())return null;const t=tasaRef();if(t===null||t>=0.60||t<0.40)return null;return "media";}
 // las marcadas por el agente; si aún no ha tocado nada, se proponen según el caso
 function circKeys(){if(edited.has("instrCirc"))return new Set(d.instrCirc||[]);const S=new Set(d.instrCirc||[]);
   if((d.sintomas||[]).length)S.add("sint");if(st.supuesto==="accidente")S.add("acc");if(st.supuesto==="anomala")S.add("peligro");if(st.supuesto==="infraccion")S.add("infr");return S;}
@@ -2549,8 +2550,8 @@ function renderOut(force){
   const cad=is379()&&verifCaducada()?`<div class="warnbox" style="background:#fde7e7;color:#9b1c1c"><b>Atención:</b> la verificación del etilómetro evidencial venció el ${esc(cfg.evidValido)}. Revisa Ajustes antes de usar este atestado.</div>`:"";
   $("#missWarn").innerHTML=cad+(miss?`<div class="warnbox">Faltan datos obligatorios (en amarillo). Pulsa uno para ir a rellenarlo. Los opcionales vacíos quedan en blanco sin marcar.<div class="mchips">${fl2.map(([id,l])=>`<button data-go="${id}">${esc(l)}</button>`).join("")}</div></div>`:"");
   $$("#missWarn [data-go]").forEach(b=>b.addEventListener("click",()=>irA(b.dataset.go)));
-  const iw=$("#instrWarn");if(iw){const z=tasaZona();
-    iw.innerHTML=z&&d.instr3!=="si"?'<div class="warnbox" style="background:#eef3ff"><b>Tasa inferior a 0,60 mg/l.</b> No llega a la tasa objetiva del 379.2. Si el conductor conducía bajo la influencia (síntomas, conducción peligrosa, infracción o accidente), puedes aplicar la <b>Instrucción 3/2006 FGE</b>.<div class="row" style="margin-top:8px"><button class="btn" id="bInstr">Aplicar Instrucción 3/2006</button></div></div>':"";
+  const iw=$("#instrWarn");if(iw){const z=tasaZona();const tr=is379()?tasaRef():null;
+    iw.innerHTML=tr!==null&&tr>0.25&&tr<0.40?'<div class="warnbox" style="background:#fff4d6"><b>Tasa inferior a 0,40 mg/l.</b> Con esta tasa la Instrucción 3/2006 FGE solo admite la vía penal en casos excepcionales: lo normal es la vía administrativa. Si hay algo excepcional, consúltalo antes con el Juzgado de guardia o el Fiscal.</div>':z&&d.instr3!=="si"?'<div class="warnbox" style="background:#eef3ff"><b>Tasa inferior a 0,60 mg/l.</b> No llega a la tasa objetiva del 379.2. Si el conductor conducía bajo la influencia (síntomas, conducción peligrosa, infracción o accidente), puedes aplicar la <b>Instrucción 3/2006 FGE</b>.<div class="row" style="margin-top:8px"><button class="btn" id="bInstr">Aplicar Instrucción 3/2006</button></div></div>':"";
     const bi=$("#bInstr");if(bi)bi.addEventListener("click",()=>{d.instr3="si";edited.add("instr3");renderForm();renderOut();saveSession();irA("instr3");});}
   const dw=$("#detWarn");if(dw){const ver=isPrev()&&isDet();
     if(!ver)dw.innerHTML="";else if(!dw.children.length){

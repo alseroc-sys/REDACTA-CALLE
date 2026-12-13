@@ -149,7 +149,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v39</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v40</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -165,6 +165,7 @@ details.grp .cnt.falta{color:var(--warn)}
       <div class="mopts">
         <button class="mop" data-ates="379"><b>Alcoholemia</b><span>Art. 379.2 C.P.</span></button>
         <button class="mop" data-ates="384"><b>Conducir sin permiso</b><span>Art. 384 C.P.</span></button>
+        <button class="mop" data-ates="jidl"><b>Juicio inmediato por delito leve</b><span>Hurto en supermercado con denuncia en el momento (Mercadona…)</span></button>
         <button class="mop" data-ates="fd"><b>Falsedad documental</b><span>Permisos, stickers, seguros, documentos falsos</span></button>
         <button class="mop soon" disabled><b>Drogas</b><span>Art. 379.2 C.P. · Próximamente</span></button>
         <button class="mop soon" disabled><b>Negativa a las pruebas</b><span>Art. 383 C.P. · Próximamente</span></button>
@@ -234,6 +235,7 @@ details.grp .cnt.falta{color:var(--warn)}
     <div class="card">
       <h2><span class="n">2</span><span id="t2">Tipo de atestado</span></h2>
       <div id="guiaBox"></div>
+      <div id="jidlBox"></div>
       <div id="wTipoAtes"><div class="lbl">Delito</div>
       <div class="chips" data-k="delito">
         <button class="chip" data-v="379">379.2 · Alcoholemia</button>
@@ -1119,7 +1121,7 @@ const SINT=[["ojos","ojos enrojecidos y brillantes"],["halito","fuerte hálito a
 const SINT_TXT=Object.fromEntries(SINT);
 const SINT_LBL={ojos:"Ojos enrojecidos",halito:"Hálito alcohólico",habla:"Habla pastosa",descoord:"Descoordinación",vertical:"Verticalidad",deamb:"Deambulación titubeante",euforia:"Euforia",somnol:"Somnolencia"};
 
-const is379=()=>st.delito==="379", is384=()=>st.delito==="384", esMix=()=>st.delito==="379"&&st.mix==="si", con384=()=>is384()||esMix(), isDet=()=>st.situacion==="detenido", isPrev=()=>["prev","fd","req"].includes(st.delito), isFD=()=>st.delito==="fd", isReq=()=>st.delito==="req", noPrev=()=>!isPrev();
+const is379=()=>st.delito==="379", is384=()=>st.delito==="384", esMix=()=>st.delito==="379"&&st.mix==="si", con384=()=>is384()||esMix(), isDet=()=>st.situacion==="detenido", isPrev=()=>["prev","fd","req","jidl"].includes(st.delito), isJidl=()=>st.delito==="jidl", isFD=()=>st.delito==="fd", isReq=()=>st.delito==="req", noPrev=()=>!isPrev();
 const SN=[["","Sin marcar"],["si","Sí"],["no","No"]];
 /* esquema del formulario: [id, etiqueta, tipo, opciones|null, visible(), ancho2?, placeholder] */
 const GROUPS=[
@@ -1130,11 +1132,11 @@ const GROUPS=[
   ["lugar","Lugar de los hechos","text",null,null,1,"la Plaza Mayor"],
   ["fechaInstr","Fecha de las diligencias","date"],
   ["horaInstr","Hora de inicio de las diligencias","time"],
-  ["juzgado","Juzgado nº","text",null,()=>!isPrev()||(isFD()&&!isDet()),0,"1"],
-  ["sedeJuz","Sede del juzgado (cédula)","select",[["","Sin marcar"],["jpm","C/ José Pérez Martínez S/N"],["mlv","C/ Manuel López Varela nº 10"]],()=>!isPrev()||(isFD()&&!isDet())],
+  ["juzgado","Juzgado nº","text",null,()=>!isPrev()||isJidl()||(isFD()&&!isDet()),0,"1"],
+  ["sedeJuz","Sede del juzgado (cédula)","select",[["","Sin marcar"],["jpm","C/ José Pérez Martínez S/N"],["mlv","C/ Manuel López Varela nº 10"]],()=>!isPrev()||isJidl()||(isFD()&&!isDet())],
   ["proc","Procedimiento","select",[["JRSD","J.R.S.D. (sin detenido)"],["JRD","J.R.D. (con detenido)"]],noPrev],
-  ["jrFecha","Citación: fecha","date",null,()=>!isPrev()||(isFD()&&!isDet())],
-  ["jrHora","Citación: hora","time",null,()=>!isPrev()||(isFD()&&!isDet())],
+  ["jrFecha","Citación: fecha","date",null,()=>!isPrev()||isJidl()||(isFD()&&!isDet())],
+  ["jrHora","Citación: hora","time",null,()=>!isPrev()||isJidl()||(isFD()&&!isDet())],
   ["horaHechosDummy","","hidden",null,()=>false]
  ]},
  {t:"Cómo empezó",show:noPrev,f:[
@@ -1160,9 +1162,10 @@ const GROUPS=[
   ["lugarEst","Dónde queda inmovilizado","text",null,()=>d.medidas==="estacionado",1],
   ["llaves","Llaves y documentación","text",null,()=>d.medidas!=="ninguna",1,"quedan en poder del conductor"]
  ]},
- {t:"Conductor",tt:()=>isPrev()?(isDet()?"Persona detenida":"Persona implicada principal"):"Conductor",po:3,f:[
-  ["condicion","Condición","select",[["investigado","Investigado"],["denunciado","Denunciado"],["identificado","Identificado"],["victima","Víctima"],["perjudicado","Perjudicado"]],()=>isPrev()&&!isDet()],
+ {t:"Conductor",tt:()=>isJidl()?"Persona denunciada (presunto autor)":isPrev()?(isDet()?"Persona detenida":"Persona implicada principal"):"Conductor",po:3,f:[
+  ["condicion","Condición","select",[["investigado","Investigado"],["denunciado","Denunciado"],["identificado","Identificado"],["victima","Víctima"],["perjudicado","Perjudicado"]],()=>isPrev()&&!isDet()&&!isJidl()],
   ["nombre","Nombre y apellidos","text",null,null,1],
+  ["nacionalidad","Nacionalidad","text",null,isJidl,0,"Española"],
   ["docTipo","Documento","select",[["DNI","DNI"],["NIE","NIE"],["Pasaporte","Pasaporte"]]],
   ["dni","Nº de documento","text"],
   ["fnac","Fecha de nacimiento","date"],["lugarNac","Lugar de nacimiento","text"],
@@ -1217,11 +1220,39 @@ const GROUPS=[
   ["folios","Folios útiles del cuerpo del atestado","number",null,null,0,"12"],
   ["anexosSel","Anexos que se adjuntan","anexos",null,noPrev],
   ["anexosOtros","Otros anexos (separados por comas)","text",null,null,1,"informe del seguro, parte de asistencia médica…"],
-  ["juntoCon","Se remiten junto con","text",null,isPrev,1,"los objetos intervenidos"]
+  ["juntoCon","Se remiten junto con","text",null,()=>isPrev()&&!isJidl(),1,"los objetos intervenidos"]
  ]},
  {t:"Antecedentes policiales",show:noPrev,f:[
   ["telAnt","Nº del libro de telefonemas","text"],
   ["antecedentes","Resultado","textarea",null,null,1,"NO LE CONSTAN ANTECEDENTES"]
+ ]},
+ {t:"¿Juicio inmediato o prevención?",show:isJidl,po:0.3,nodict:1,f:[
+  ["jiDenuncia","¿El establecimiento formula la denuncia en el momento?","select",[["si","Sí: nos dan la denuncia firmada (Mercadona…)"],["no","No: no dan denuncia en el momento (Lidl…)"]]],
+  ["jiImporte","Valor de lo sustraído (€)","text",null,null,0,"4,44"],
+  ["jiMulti","¿Le constan 3 o más condenas por hurto?","select",[["no","No / no consta"],["si","Sí (multirreincidencia)"]]]
+ ]},
+ {t:"El hurto",show:()=>isJidl()&&d.jiDenuncia!=="no",po:0.5,nodict:1,f:[
+  ["jiDelito","Hecho","select",[["hurto","Hurto (consumado)"],["tentativa","Hurto en grado de tentativa (se le para antes de irse)"],["otro","Otro delito leve del art. 962 LECrim"]]],
+  ["jiDelitoOtro","¿Cuál?","text",null,()=>d.jiDelito==="otro",1,"delito leve de lesiones"],
+  ["jiEstab","Establecimiento","text",null,null,1,"Mercadona"],
+  ["jiDirEstab","Dirección del establecimiento","text",null,null,1,"Calle Duc de Llíria, 81 de Llíria"],
+  ["jiAviso","Cómo llega el aviso","select",[["central","Llamada del vigilante a la Central de la Policía Local"],["gc","Llamada desde el Cuartel de la Guardia Civil"],["patrulla","Requerida la patrulla en el lugar"]]],
+  ["jiProductos","Qué sustrajo","text",null,null,1,"varias botellas de perfume y un protector labial"],
+  ["jiRecupera","¿Se recupera la mercancía?","select",[["si","Sí"],["no","No"]]],
+  ["jiCacheo","Cacheo superficial","select",[["no","No se realiza / no se menciona"],["neg","Sí, sin hallar nada más"],["pos","Sí, y se halla algo (escríbelo)"]]],
+  ["jiCacheoTxt","Qué se halla y qué se hace","text",null,()=>d.jiCacheo==="pos",1,"un trozo de hachís, que se aprehende y se denuncia por la LO 4/2015"],
+  ["jiAdmite","¿Admite los hechos?","select",[["nada","No se hace constar"],["si","Sí, los admite"],["no","No, los niega"]]],
+  ["jiAntec","Antecedentes consultados (opcional)","text",null,null,1,"consultados en el Puesto de la Guardia Civil de Llíria, le constan hechos por hurtos"]
+ ]},
+ {t:"Denunciante (vigilante de seguridad)",show:()=>isJidl()&&d.jiDenuncia!=="no",po:3.5,nodict:1,f:[
+  ["jiVNombre","Nombre y apellidos","text",null,null,1],
+  ["jiVDni","DNI / NIE","text"],["jiVTip","TIP de vigilante","text",null,null,0,"251243"],
+  ["jiVEmpresa","Empresa de seguridad","text",null,null,0,"Prosegur"],
+  ["jiVCalidad","Actúa","select",[["rep","En representación de la empresa perjudicada"],["si","Por sí mismo"]]],
+  ["jiVPerjudicada","Empresa perjudicada","text",null,()=>d.jiVCalidad!=="si",1,"MERCADONA S.A."],
+  ["jiVDom","Domicilio (a efectos de notificaciones)","text",null,null,1,"Calle Valencia, 5, Tavernes Blanques"],
+  ["jiVTel","Teléfono","tel"],
+  ["jiTestigos","Testigos a citar (uno por línea: nombre, DNI, domicilio, teléfono)","textarea",null,null,1,"Ana Gómez Ruiz, DNI 12345678Z, C/ Mayor 1 de Llíria, 600000000"]
  ]},
  {t:"Requisitoria",show:isReq,po:0.5,nodict:1,f:[
   ["reqOrgano","Órgano judicial que la emite","text",null,null,1,"Juzgado de Instrucción núm. 46 de Madrid"],
@@ -1242,7 +1273,7 @@ const GROUPS=[
   ["fdInterv","El documento queda","select",[["sobre","intervenido en sobre cerrado y se remite con las diligencias"],["custodia","intervenido y custodiado en dependencias policiales"],["copia","en poder del interesado (se adjunta copia y fotografías)"]]],
   ["fd384","Además conducía sin haber obtenido nunca permiso (384)","select",[["no","No"],["si","Sí: también 384"]]]
  ]},
- {t:"Motivo y destino",show:isPrev,po:1,nodict:1,f:[
+ {t:"Motivo y destino",show:()=>isPrev()&&!isJidl(),po:1,nodict:1,f:[
   ["motivo","Instruidas por (motivo)","text",null,null,1,"presunto delito de robo con fuerza en vivienda"],
   ["autoridad","Autoridad receptora","select",[["gc","Puesto Principal de la Guardia Civil de Llíria"],["fiscm","Fiscalía de Menores de Valencia"],["juz","Juzgado de guardia de Llíria"],["otra","Otra"]]],
   ["autoridadOtra","Autoridad receptora (escríbela)","text",null,()=>d.autoridad==="otra",1,"Decanato de los Juzgados de Llíria"],
@@ -1251,7 +1282,7 @@ const GROUPS=[
  {t:"Exposición de los hechos",show:isPrev,po:2,nodict:1,f:[
   ["hechosPrev","Un párrafo «Que…» por línea","textarea",null,null,1,"Cuenta lo ocurrido en el paso 3 y pulsa «Pasar a lenguaje policial», o escríbelo aquí directamente"]
  ]},
- {t:"Más implicados",tt:()=>"Más implicados"+(personas().length?" ("+personas().length+")":""),show:isPrev,po:4,nodict:1,f:[
+ {t:"Más implicados",tt:()=>"Más implicados"+(personas().length?" ("+personas().length+")":""),show:()=>isPrev()&&!isJidl(),po:4,nodict:1,f:[
   ["personas","","personas"],
   ["otrasPersonas","Otras (una por línea, empezando por su condición)","textarea",null,()=>has(d.otrasPersonas),1,"TESTIGO: María López Pérez, DNI 12345678Z"]
  ]},
@@ -1265,7 +1296,7 @@ const ALL=GROUPS.flatMap(g=>g.f.map(f=>f[0]));
 
 function defaults(){
   return {fechaHechos:todayIso(),fechaInstr:todayIso(),horaInstr:"",juzgado:cfg.juzgado,proc:"JRSD",tipoVeh:"turismo",docTipo:"DNI",medidas:"grua",contraste:"no",cota:"no",sintomas:[],
-    llaves:"quedan en poder del conductor",claseNec:"B",antecedentes:"",anexos:"",condicion:"investigado",autoridad:"gc",envio:"entrega",viaAdm:"si",reqOrdena:"det",reqConsulta:"cos",fdTipo:"permiso",fdConcl:"falso",fdAtenas:"no",fdInterv:"sobre",fd384:"no",fdIndicios:[]};
+    llaves:"quedan en poder del conductor",claseNec:"B",antecedentes:"",anexos:"",condicion:"investigado",autoridad:"gc",envio:"entrega",viaAdm:"si",reqOrdena:"det",reqConsulta:"cos",jiDenuncia:"si",jiMulti:"no",jiDelito:"hurto",jiEstab:"Mercadona",jiAviso:"central",jiRecupera:"si",jiCacheo:"no",jiAdmite:"nada",jiVCalidad:"rep",jiVPerjudicada:"MERCADONA S.A.",fdTipo:"permiso",fdConcl:"falso",fdAtenas:"no",fdInterv:"sobre",fd384:"no",fdIndicios:[]};
 }
 function apDef(id){
   const s=new Set(d.sintomas||[]);
@@ -1396,7 +1427,8 @@ function bindForm(){
   }));
 }
 let tmr;
-function changed(rerender){ if(rerender)renderForm(); clearTimeout(tmr); tmr=setTimeout(renderOut,250); saveSession(); }
+function jidlBoxUpd(){const jw=$("#jidlBox");if(!jw)return;const h=jidlAviso();if(jw.dataset.h===h)return;jw.dataset.h=h;jw.innerHTML=h;const bp=$("#bJiPrev");if(bp)bp.addEventListener("click",()=>{st.delito="prev";if(!has(d.motivo))d.motivo="presunto delito leve de hurto en "+(d.jiEstab||"establecimiento comercial");syncChips();renderForm();renderOut();saveSession();});}
+function changed(rerender){ if(rerender)renderForm(); jidlBoxUpd(); clearTimeout(tmr); tmr=setTimeout(renderOut,250); saveSession(); }
 
 /* ================= análisis del relato ================= */
 const U={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,"dieciséis":16,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,"veintiún":21,"veintidós":22,veintidos:22,"veintitrés":23,veintitres:23,veinticuatro:24,veinticinco:25,"veintiséis":26,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29};
@@ -1809,7 +1841,7 @@ const DELITO={
 const del=()=>is379()?DELITO["379"]:DELITO[st.sub384];
 const delArt=()=>esMix()?"arts. 379.2 y 384 C.P.":del().art;
 const delCorto=()=>esMix()?DELITO["379"].corto+" y por "+DELITO[st.sub384].corto:del().corto;
-const artCorto=()=>isPrev()?({prev:"prevencion",fd:"falsedad",req:"requisitoria"})[st.delito]:esMix()?"379.2 y 384":is379()?"379.2":"384";
+const artCorto=()=>isPrev()?({prev:"prevencion",jidl:"jidl",fd:"falsedad",req:"requisitoria"})[st.delito]:esMix()?"379.2 y 384":is379()?"379.2":"384";
 function agentes(){return "—"+v(cfg.instrEmpleo)+" con NIP "+v(cfg.instrNip)+" y "+v(cfg.secEmpleo)+" con NIP "+v(cfg.secNip)+"—";}
 function vehDesc(){return (d.tipoVeh||"vehículo")+" marca "+v(d.marca)+", modelo "+v(d.modelo)+", color "+v(d.color)+", con matrícula "+v(d.matricula);}
 function lugar(){return v(d.lugar);}
@@ -2309,13 +2341,14 @@ const AUT={gc:"Puesto Principal de la Guardia Civil de Llíria",fiscm:"Fiscalía
 function autoridadTxt(){return d.autoridad==="otra"?v(d.autoridadOtra):AUT[d.autoridad||"gc"];}
 function alAut(t){t=String(t);return (/^(fiscal[ií]a|guardia|comisar[ií]a|polic[ií]a|jefatura|oficina|unidad)/i.test(plain(t))?"a la ":"al ")+t;}
 const COND={investigado:"INVESTIGADO",denunciado:"DENUNCIADO",identificado:"IDENTIFICADO",victima:"VÍCTIMA",perjudicado:"PERJUDICADO"};
-function condPrin(){return isDet()?"DETENIDO":COND[d.condicion||"investigado"];}
+function condPrin(){if(isJidl())return "DENUNCIADO";return isDet()?"DETENIDO":COND[d.condicion||"investigado"];}
 function lineas(k){return String(d[k]||"").split(/\n+/).map(t=>t.trim().replace(/^[-•·*]\s*/,"")).filter(Boolean);}
 function otras(){return personas().map(p=>({c:condTxt(p),x:personaTxt(p),p})).concat(lineas("otrasPersonas").map(t=>{const m=t.match(/^([^:]{2,40}):\s*(.+)$/);return m?{c:m[1].trim().toUpperCase(),x:m[2].trim()}:{c:"IMPLICADO",x:t};}));}
 function cortoPersona(o){if(o.p)return ((has(o.p.nombre)?up(o.p.nombre):MISS)+(has(o.p.dni)?" "+up(o.p.dni):""))+" ("+cap(o.c.toLowerCase())+")";const nom=o.x.split(/,/)[0].trim();const dn=(o.x.match(/\b[XYZ]?\d{7,8}[A-Z]\b/i)||[""])[0].toUpperCase();return (nom.toUpperCase()+" "+dn).trim()+" ("+cap(o.c.toLowerCase())+")";}
 function datosPortadaPrev(){
   const det=isDet();const pri=has(d.nombre)?up(d.nombre)+(has(d.dni)?" "+up(d.dni):""):MISS;
-  const impl=det?[pri]:[pri+" ("+cap(condPrin().toLowerCase())+")",...otras().map(cortoPersona)];
+  const impl=isJidl()?[pri+" (Denunciado)",up(d.jiVNombre)+(has(d.jiVDni)?" "+up(d.jiVDni):"")+" (Denunciante-perjudicado)",...jiTestigos().map(t=>up(t.nombre)+" (Testigo)")]:det?[pri]:[pri+" ("+cap(condPrin().toLowerCase())+")",...otras().map(cortoPersona)];
+  if(isJidl())return {expte:v(d.expte),fecha:fl(d.fechaInstr),motivo:"INSTRUIDO POR "+up(motivoTxt()),boxes:[["INSTRUCTORES:",["POLICÍA LOCAL Nº "+v(cfg.instrNip),"POLICÍA LOCAL Nº "+v(cfg.secNip)]],["IMPLICADOS:",impl],["AUTORIDAD JUDICIAL RECEPTORA:",["JUZGADO DE PRIMERA INSTANCIA E INSTRUCCIÓN Nº "+v(d.juzgado)+" DE LLÍRIA (EN FUNCIONES DE GUARDIA)"]]]};
   return {expte:v(d.expte),fecha:fl(d.fechaInstr),motivo:(isFD()?"INSTRUIDO POR ":"INSTRUIDAS POR ")+up(motivoTxt()),
     boxes:[["INSTRUCTORES:",["POLICÍA LOCAL Nº "+v(cfg.instrNip),"POLICÍA LOCAL Nº "+v(cfg.secNip)]],[det?"DETENIDO:":"IMPLICADOS:",impl],...(isFD()?[["RESULTADO:",["- FALSEDAD DOCUMENTAL"].concat(d.fd384==="si"?["- CONDUCIR SIN HABER OBTENIDO NUNCA EL PERMISO O LICENCIA"]:[])]]:[]),[isFD()&&d.autoridad==="juz"?"AUTORIDAD JUDICIAL RECEPTORA:":"AUTORIDAD RECEPTORA:",[up(autoridadTxt())]]]};
 }
@@ -2324,7 +2357,7 @@ function P_portada(){const p=datosPortadaPrev();
   return {id:"portada",n:"Portada",nohdr:1,cover:1,sp:"portada",b:[{k:"center",x:tituloPortada().filter(Boolean).join(" ")},{k:"kv",l:"EXPTE Nº",x:p.expte},{k:"kv",l:"FECHA",x:p.fecha},{k:"center",x:p.motivo},...p.boxes.map(([l,ls])=>({k:"kv",l:l.replace(/:$/,""),x:ls.join(" / ")}))]};}
 function P_hechos(){
   const L=lineas("hechosPrev");
-  const auto=isFD()?frasesFD():isReq()?frasesReq():[];
+  const auto=isJidl()?(L.length?frasesJidlFin():frasesJidl()):isFD()?frasesFD():isReq()?frasesReq():[];
   const P=[aperturaPrev(),...(L.length?L.map(t=>"---"+t.replace(/^---/,"")):auto.length?[]:[MISS]),...auto.map(t=>"---"+t)];
   frasesActas().forEach(({T,a})=>P.push("---Que asimismo, durante la intervención, "+(has(a.hechos)?a.hechos.replace(/\.$/,"").replace(/^\w/,c=>c.toLowerCase()):MISS)+", por lo que se procedió a levantar acta-denuncia por infracción "+T.grav+" del artículo "+T.art+" de la Ley Orgánica 4/2015, de 30 de marzo, de Protección de la Seguridad Ciudadana, que se tramita por la vía administrativa."));
   P.push(CIERRE);
@@ -2471,11 +2504,12 @@ function reqOrdenaTxt(){return d.reqOrdena==="otro"?v(d.reqOrdenaOtra):d.reqOrde
 function reqConsultaTxt(){return ({cos:"el C.O.S. (Central Operativa de Servicios) de la Guardia Civil",sip:"las bases de datos policiales",central:"la Central de la Policía Local"})[d.reqConsulta||"cos"];}
 function motivoTxt(){
   if(has(d.motivo))return d.motivo.trim();
+  if(isJidl())return jiDelitoTxt();
   if(isFD())return "presunto delito de falsedad documental"+(d.fd384==="si"?" y conducir sin haber obtenido nunca el permiso o licencia":"");
   if(isReq())return "requisitoria judicial ordenando "+reqOrdenaTxt();
   return MISS;
 }
-function tituloPortada(){return isFD()?["ATESTADO",""]:isReq()?["DILIGENCIAS","POR REQUISITORIA"]:["DILIGENCIAS","A PREVENCIÓN"];}
+function tituloPortada(){return isJidl()?["ATESTADO","J.I.D.L."]:isFD()?["ATESTADO",""]:isReq()?["DILIGENCIAS","POR REQUISITORIA"]:["DILIGENCIAS","A PREVENCIÓN"];}
 function frasesFD(){
   const P=[],tipo=FD_TIPO[d.fdTipo||"permiso"],exp=has(d.fdExperto)?"del agente con NIP "+d.fdExperto:"de uno de los agentes";
   P.push("Que requerido el interesado, exhibe "+tipo+(has(d.fdDesc)?": "+d.fdDesc.trim().replace(/\.$/,""):"")+".");
@@ -2505,13 +2539,162 @@ const GUIA={
 <li><b>Interviene el documento</b> (en sobre cerrado) y deja constancia de dónde queda.</li>
 <li>Si además conduce sin haber obtenido nunca permiso, márcalo: se añade el 384.</li>
 <li>Sin detenido: derechos del investigado no detenido y citación a juicio rápido. Con detenido: derechos del detenido, asistencia jurídica gratuita y copia para el detenido.</li></ul>`,
+ jidl:`<b>Guía rápida · juicio inmediato por delito leve</b><ul>
+<li><b>Solo si el establecimiento formula la denuncia en el momento</b> (Mercadona lo hace: el vigilante la trae impresa con el ticket). Si no dan denuncia en el acto (Lidl, por ejemplo), se hacen <b>diligencias a prevención</b> y la empresa denuncia después.</li>
+<li>Hurto flagrante de <b>hasta 400 €</b> y sin multirreincidencia (3 o más condenas por hurto). Si se pasa, es delito: atestado ordinario.</li>
+<li>Pide al Juzgado de guardia <b>día y hora</b> del juicio y cita a todos para el mismo momento.</li>
+<li>En el lugar: <b>cédula y acta de derechos al denunciado</b> y <b>cédula y acta de derechos al perjudicado</b> (el vigilante, en representación de la empresa). Si hay testigos, una cédula para cada uno.</li>
+<li>Adjunta la <b>denuncia de la empresa</b> y el <b>ticket</b>, y si puedes, fotos de lo sustraído.</li>
+<li>En comisaría: portada, documento resumen, exposición de hechos y terminación y entrega al Juzgado de guardia.</li></ul>`,
  req:`<b>Guía rápida · detención por requisitoria</b><ul>
 <li>Identifica a la persona y consulta en el <b>C.O.S. de la Guardia Civil</b> (o base de datos): anota el <b>órgano judicial</b>, el <b>nº SIDAJ</b> y <b>qué ordena</b>.</li>
 <li>Confirma que la requisitoria <b>sigue en vigor</b> antes de detener.</li>
 <li>Detención: informa verbalmente de los motivos y derechos (art. 520 LECrim) y traslado a dependencias.</li>
 <li>Diligencias: exposición de hechos, <b>detención e información de derechos</b> (calificación e indicios: «Requisitoria judicial»), <b>asistencia jurídica gratuita y Habeas Corpus</b>, <b>reseña de objetos personales</b> y <b>remisión a la Guardia Civil junto con el detenido</b>.</li>
 <li>Entrega al detenido copia de sus derechos y de la asistencia jurídica gratuita.</li></ul>`};
+
+/* ================= juicio inmediato por delito leve (JIDL) ================= */
+function jiImp(){const n=parseFloat(String(d.jiImporte||"").replace(/\./g,"").replace(",","."));return isNaN(n)?null:n;}
+function jiEuros(){const n=jiImp();return n===null?MISS:n.toFixed(2).replace(".",",")+" euros";}
+function jiDelitoTxt(){return d.jiDelito==="otro"?v(d.jiDelitoOtro):d.jiDelito==="tentativa"?"delito leve de hurto en grado de tentativa":"delito leve de hurto";}
+function jiEstabTxt(){return "el establecimiento "+v(d.jiEstab)+(has(d.jiDirEstab)?", sito en "+d.jiDirEstab.trim():"");}
+function jiJuz(){return "Juzgado de Primera Instancia e Instrucción nº "+v(d.juzgado)+" de los de Llíria (Valencia), en funciones de guardia";}
+function jiFechaJ(){return has(d.jrFecha)?fl(d.jrFecha):MISS;}
+function jiVig(){return up(d.jiVNombre)+(has(d.jiVDni)?", con DNI/NIE "+up(d.jiVDni):"")+(has(d.jiVTip)?", vigilante de seguridad con TIP núm. "+d.jiVTip:"")+(has(d.jiVEmpresa)?" de la empresa de seguridad "+d.jiVEmpresa.trim():"")+(has(d.jiVDom)?", con domicilio a efectos de notificaciones en "+d.jiVDom.trim():"")+(has(d.jiVTel)?" y teléfono "+d.jiVTel:"");}
+function jiTestigos(){return lineas("jiTestigos").map(t=>{const p=t.split(/\s*,\s*/);return {nombre:p[0]||t,dni:(p[1]||"").replace(/^(DNI|NIE)\s*/i,""),dom:p[2]||"",tel:p.slice(3).join(", ")};});}
+function jiAviso(){
+  const h="siendo las "+hh(d.horaHechos)+" horas del día "+fl(d.fechaHechos);
+  if(d.jiAviso==="gc")return "Que "+h+", se recibe llamada del Cuartel de la Guardia Civil de Llíria, informando de que no disponían de patrulla y habían recibido aviso desde "+jiEstabTxt()+" por un presunto hurto.";
+  if(d.jiAviso==="patrulla")return "Que "+h+", los agentes son requeridos por el vigilante de seguridad de "+jiEstabTxt()+", por un presunto hurto.";
+  return "Que "+h+", se recibe aviso en la Central de la Policía Local de Llíria del vigilante de seguridad de "+jiEstabTxt()+", informando de que una persona había sustraído varios productos de dicho establecimiento.";
+}
+function frasesJidlIni(){
+  const P=[jiAviso()];
+  P.push("Que personados los agentes en el lugar, se entrevistan con el vigilante de seguridad, que se identifica como "+jiVig()+".");
+  P.push("Que el vigilante manifiesta a los agentes que había observado a una persona "+(d.jiDelito==="tentativa"?"que intentaba salir del establecimiento con ":"que sustraía del establecimiento ")+v(d.jiProductos)+", rebasando la línea de cajas sin abonar su importe, por un valor total de "+jiEuros()+", según ticket, siendo interceptada por el vigilante"+(d.jiRecupera==="no"?".":" y recuperándose la mercancía."));
+  return P;
+}
+function frasesJidlFin(){
+  const P=[],n=up(d.nombre);
+  if(d.jiCacheo==="neg")P.push("Que los agentes proceden al cacheo superficial del presunto autor, sin hallar ningún otro artículo en su posesión ni nada ilegal.");
+  if(d.jiCacheo==="pos")P.push("Que los agentes proceden al cacheo superficial del presunto autor, hallando "+v(d.jiCacheoTxt).replace(/\.$/,"")+".");
+  P.push("Que el presunto autor es identificado mediante su documento de identidad como "+n+", con "+(d.docTipo||"DNI")+" núm. "+up(d.dni)+(has(d.nacionalidad)?", de nacionalidad "+d.nacionalidad.trim():"")+(has(d.lugarNac)?", nacido/a en "+d.lugarNac.trim():"")+(has(d.fnac)?" el día "+fl(d.fnac):"")+(has(d.domicilio)?", con domicilio en "+d.domicilio.trim():"")+(has(d.telefono)?" y teléfono "+d.telefono:"")+".");
+  if(d.jiAdmite==="si")P.push("Que el presunto autor admite los hechos ante los agentes.");
+  if(d.jiAdmite==="no")P.push("Que el presunto autor niega los hechos ante los agentes.");
+  if(has(d.jiAntec))P.push("Que en cuanto a los antecedentes del presunto autor, "+d.jiAntec.trim().replace(/\.$/,"")+".");
+  P.push("Que por todo ello se informa a "+n+" de los hechos en que consiste la denuncia y de que va a ser denunciado por un presunto "+jiDelitoTxt()+", siendo informado de forma comprensible de los derechos que le asisten como denunciado por un delito leve, haciéndole entrega de la cédula de citación para juicio inmediato por delito leve ante el "+jiJuz()+", el día "+jiFechaJ()+" a las "+hh(d.jrHora)+" horas.");
+  P.push("Que asimismo se cita para el mismo día y hora a "+up(d.jiVNombre)+", como denunciante-perjudicado"+(d.jiVCalidad!=="si"?" en representación de la mercantil "+v(d.jiVPerjudicada):"")+", siendo instruido de los derechos que le asisten como ofendido o perjudicado.");
+  const T=jiTestigos();if(T.length)P.push("Que se cita igualmente en calidad de testigo"+(T.length>1?"s":"")+" a "+lista(T.map(t=>up(t.nombre)))+".");
+  P.push("Que se adjunta a las presentes la denuncia formulada in situ por el vigilante de seguridad, así como el ticket con el valor de los productos presuntamente sustraídos"+(lineas("fotos").length?" y el reportaje fotográfico de los mismos":"")+".");
+  return P;
+}
+function frasesJidl(){return frasesJidlIni().concat(frasesJidlFin());}
+const ROL={den:"Denunciado",perj:"Perjudicado",test:"Testigo"};
+function J_cedula(rol,p,h,id){
+  const sede=d.sedeJuz||"";const fj=has(d.jrFecha)?(()=>{const[y,mo,dd]=d.jrFecha.split("-").map(Number);return dd+" de "+MESES[mo-1].toUpperCase()+" de "+y;})():"______";
+  return {id:id||"j_ced_"+rol,n:"Cédula de citación JIDL ("+ROL[rol].toLowerCase()+(rol==="test"?": "+p.nombre:"")+")",folio:1,b:[
+    {k:"title",x:"CÉDULA DE CITACIÓN PARA JUICIOS INMEDIATOS POR DELITO LEVE.-"},
+    {k:"chks",lead:"En calidad de:",items:[["Denunciado",rol==="den"],["Perjudicado",rol==="perj"],["Testigo",rol==="test"],["Perito o facultativo",false]]},
+    {k:"p",x:"en el Atestado nº "+v(d.expte)+" de fecha "+fl(d.fechaHechos)+" de la Policía Local de Llíria (Valencia), por la presente se le comunica que deberá personarse el día **"+fj+"** a las **"+hh(d.jrHora)+"** horas, en el Juzgado de Primera Instancia e Instrucción número **"+v(d.juzgado)+"** de los de Llíria (Valencia) sito en:"},
+    {k:"chks",col:1,items:[["Calle José Pérez Martínez de Llíria S/N",sede==="jpm"],["Calle Manuel López Varela nº 10 de Llíria",sede==="mlv"]]},
+    {k:"p",x:"Se le informa de su derecho a comparecer en dicho Juzgado asistido de Abogado:"},
+    {k:"chks",items:[["**DENUNCIADO:**",rol==="den"]]},
+    {k:"p",x:"• Se le informa sucintamente de los hechos en que consiste la denuncia.",ind:1},
+    {k:"p",x:"• Se le informa, asimismo, del derecho que le asiste a comparecer ante el Juzgado asistido de abogado.",ind:1},
+    {k:"chks",items:[["**DENUNCIANTE, PERJUDICADO U OFENDIDO:** (se le informa de los siguientes derechos)",rol==="perj"]]},
+    {k:"p",x:"• Personarse en la causa sin necesidad de formular querella.",ind:1},
+    {k:"p",x:"• Derecho a designar abogado.",ind:1},
+    {k:"p",x:"• Tomar conocimiento de lo actuado e instar lo que a su derecho convenga.",ind:1},
+    {k:"p",x:"**APERCIBIMIENTO:**"},
+    {k:"chks",items:[["**DENUNCIADO:**",rol==="den"]]},
+    {k:"p",x:"• Que el juicio podrá celebrarse de forma inmediata, aun en caso de su incomparecencia.",ind:1},
+    {k:"p",x:"• Que a la celebración del mismo deberá personarse con todos los medios de prueba de los que intente valerse.",ind:1},
+    {k:"p",x:"• Que en caso de incomparecencia, sin justa causa, podrá ser sancionado con multa de 200 a 2.000 euros, según el art. 967.2 de la Ley de Enjuiciamiento Criminal.",ind:1},
+    {k:"chks",items:[["**DENUNCIANTE, PERJUDICADO U OFENDIDO:**",rol==="perj"]]},
+    {k:"p",x:"• Que el juicio podrá celebrarse de forma inmediata, aun en caso de su incomparecencia.",ind:1},
+    {k:"p",x:"• Que a la celebración del mismo deberá personarse con todos los medios de prueba de los que intente valerse.",ind:1},
+    {k:"p",x:"• Que en caso de incomparecencia, sin justa causa, podrá ser sancionado con multa de 200 a 2.000 euros, según el art. 967.2 de la Ley de Enjuiciamiento Criminal.",ind:1},
+    {k:"p",x:"• Que de no personarse en la causa y no haber renuncia ni reserva de acciones civiles, el Ministerio Fiscal las ejercitará si correspondiere.",ind:1},
+    {k:"chks",items:[["**TESTIGO O PERITO:**",rol==="test"]]},
+    {k:"p",x:"• Que en caso de incomparecencia, sin justa causa, podrá ser sancionado con multa de 200 a 2.000 euros, según el art. 967.2 de la Ley de Enjuiciamiento Criminal.",ind:1},
+    {k:"center",x:"En Llíria (Valencia) a las "+hh(h)+" horas del día "+fl(d.fechaHechos)},
+    {k:"sign",c:["El Agente"]},
+    {k:"p",x:"**ENTERADO:**"},{k:"gap0"},
+    {k:"p",x:"**Fdo.: D/Dª** "+up(p.nombre)+", **DNI/NIE:** "+up(p.dni)},
+    {k:"p",x:"**Domicilio:** "+up(p.dom)+", **Teléfono:** "+vo(p.tel)}]};
+}
+function J_actaDen(h){
+  return {id:"j_acta_den",n:"Acta de información de denuncia y derechos al denunciado",folio:1,b:[
+    {k:"title",x:"ACTA DE INFORMACIÓN DE DENUNCIA Y DE LOS DERECHOS AL DENUNCIADO POR DELITO LEVE.-"},
+    {k:"p",x:"En Llíria (Valencia), siendo las "+hh(h)+" horas del día "+fl(d.fechaHechos)+", en virtud de lo previsto en el artículo 962 de la Ley de Enjuiciamiento Criminal, se extiende la presente acta por el agente con número de carnet profesional "+v(cfg.instrNip)+", que instruye, y por el agente con número de carnet profesional "+v(cfg.secNip)+", que certifica, para hacer constar que, estando presente:"},
+    {k:"p",x:"**Apellidos y nombre:** "+up(d.nombre)+". **"+(d.docTipo||"DNI")+":** "+up(d.dni)+". **Nacionalidad:** "+vo(d.nacionalidad)+". **Fecha de nacimiento:** "+(has(d.fnac)?fl(d.fnac):"______")+". **Lugar de nacimiento:** "+vo(d.lugarNac)+".",ind:1},
+    {k:"p",x:"**Nombre de los padres:** "+vo(d.padres)+". **Domicilio:** "+up(d.domicilio)+". **Teléfono:** "+vo(d.telefono)+".",ind:1},
+    {k:"p",x:"Que ha sido denunciado por su presunta participación en los siguientes hechos: **"+(jiDelitoTxt().toUpperCase())+" EN "+up(d.jiEstab)+(jiImp()!==null?" ("+jiEuros().toUpperCase()+")":"")+".**"},
+    {k:"p",x:"Asimismo, de conformidad con lo dispuesto en los artículos 962, 796 y 520.2 de la Ley de Enjuiciamiento Criminal, es informado de los derechos constitucionales que le asisten desde este momento, consistentes en:"},
+    {k:"p",x:"• **Derecho a guardar silencio** no declarando si no quiere, a no contestar alguna o algunas de las preguntas que le formulen, o a manifestar que solo declarará ante el Juez.",ind:1},
+    {k:"p",x:"• **Derecho a no declarar contra sí mismo y a no confesarse culpable.**",ind:1},
+    {k:"p",x:"• **Derecho a designar un abogado** y solicitar su presencia para que asista a las diligencias policiales y judiciales de declaración e intervenga en todo reconocimiento de identidad de que sea objeto.",ind:1},
+    {k:"p",x:"• **Derecho a ser asistido gratuitamente por un intérprete**, cuando se trate de extranjero que no comprenda o no hable castellano.",ind:1},
+    {k:"p",x:"En uso de los expresados derechos, el denunciado manifiesta su deseo de:"},
+    {k:"chks",col:1,items:[["Prestar declaración",false],["No prestar declaración",false],["Ser asistido por el letrado/a D/Dª ______________________",false],["Ser asistido por intérprete de ______________",false]]},
+    {k:"p",x:"Y para que conste, se extiende la presente acta, que firma el denunciado tras haberla leído por sí, en unión del Instructor y de mí, el Secretario, que CERTIFICO."},
+    {k:"sign",c:["El Instructor","El Secretario","El denunciado"]}]};
+}
+function J_actaPerj(h){
+  return {id:"j_acta_perj",n:"Acta de información de derechos al perjudicado u ofendido",folio:1,b:[
+    {k:"title",x:"ACTA DE INFORMACIÓN DE DERECHOS AL PERJUDICADO U OFENDIDO POR DELITO LEVE.-"},
+    {k:"p",x:"En Llíria (Valencia), siendo las "+hh(h)+" horas del día "+fl(d.fechaHechos)+", en virtud de lo previsto en el artículo 771.1ª de la Ley de Enjuiciamiento Criminal, se extiende la presente acta por el agente con número de carnet profesional "+v(cfg.instrNip)+", que instruye, y por el agente con número de carnet profesional "+v(cfg.secNip)+", que certifica, para hacer constar que, estando presente D/Dª **"+up(d.jiVNombre)+"**, con DNI/NIE **"+up(d.jiVDni)+"**, que actúa:"},
+    {k:"chks",items:[["Por sí",d.jiVCalidad==="si"],["En representación"+(d.jiVCalidad!=="si"&&has(d.jiVPerjudicada)?" de "+d.jiVPerjudicada.trim():""),d.jiVCalidad!=="si"]]},
+    {k:"p",x:"cuyos demás datos constan en su denuncia, e inmediatamente después de recibir esta, se le instruye de los derechos que le asisten como ofendido, perjudicado o víctima de un delito leve, a tenor de lo dispuesto en los artículos 771.1ª, 109 y 110 de la Ley de Enjuiciamiento Criminal."},
+    {k:"p",x:"**LOS DERECHOS QUE SE CITAN SON:**"},
+    {k:"p",x:"• Derecho a mostrarse parte en el proceso, mediante el nombramiento de abogado y procurador o que le sean nombrados de oficio en caso de ser titular del derecho de asistencia jurídica gratuita según la Ley 1/1996, y ejercitar las acciones civiles y penales que procedan, o solamente unas u otras, según le convenga. Este derecho deberá ejercitarse antes de la apertura del juicio oral.",ind:1},
+    {k:"p",x:"• Derecho, una vez personado en la causa, a tomar conocimiento de lo actuado e instar lo que a su derecho convenga.",ind:1},
+    {k:"p",x:"• Se le comunica que, aunque no haga uso del anterior derecho, el Ministerio Fiscal ejercitará, además de las acciones penales que procedan, las acciones civiles que correspondan, salvo renuncia expresa por su parte.",ind:1},
+    {k:"p",x:"• Derecho a renunciar a la restitución de la cosa, reparación del daño e indemnización del perjuicio causado (art. 110 de la Ley de Enjuiciamiento Criminal).",ind:1},
+    {k:"p",x:"Dándose por instruido e informado, firma, de lo que como Secretario CERTIFICO."},
+    {k:"sign",c:["El Instructor","El Secretario","El perjudicado (o su representante)"]}]};
+}
+function J_resumen(){
+  const fj=has(d.jrFecha)?d.jrFecha.split("-").reverse().join("/"):MISS,hj=has(d.jrHora)?d.jrHora:MISS;
+  const cit=[[up(d.nombre),"PRESUNTO AUTOR – DENUNCIADO"],[up(d.jiVNombre),"DENUNCIANTE – PERJUDICADO"],...jiTestigos().map(t=>[up(t.nombre),"TESTIGO"])];
+  return {id:"j_resumen",n:"Documento resumen",b:[
+    {k:"title",x:"DOCUMENTO RESUMEN DE ATESTADO INSTRUIDO POR "+jiDelitoTxt().toUpperCase()},
+    {k:"p",x:"**ATESTADO Nº** "+v(d.expte)},
+    {k:"chks",col:1,items:[["JUICIO RÁPIDO POR DELITO CON DETENIDO (J.R.D.)",false],["JUICIO RÁPIDO POR DELITO SIN DETENIDO (J.R.S.D.)",false],["**JUICIO INMEDIATO POR DELITO LEVE (J.I.D.L.)**",true]]},
+    {k:"kv",l:"FECHA",x:fl(d.fechaInstr)},
+    {k:"kv",l:"TIPO DE INFRACCIÓN PENAL",x:jiDelitoTxt().toUpperCase()+" EN ESTABLECIMIENTO "+up(d.jiEstab)},
+    {k:"kv",l:"FECHA Y LUGAR DE COMISIÓN DEL HECHO",x:fl(d.fechaHechos)+", "+up(d.jiEstab)+(has(d.jiDirEstab)?", "+up(d.jiDirEstab):"")},
+    {k:"kv",l:"CITACIONES",x:"ENCARTADOS / DÍA / HORA / SITUACIÓN – CIRCUNSTANCIA"},
+    ...cit.map(([n,c])=>({k:"p",x:n+" / "+fj+" / "+hj+" / "+c,ind:1})),
+    {k:"kv",l:"JUZGADO",x:"JUZGADO DE PRIMERA INSTANCIA E INSTRUCCIÓN Nº "+v(d.juzgado)+" DE LLÍRIA"},
+    {k:"sign",c:["Instructor","Secretario"]}]};
+}
+function J_terminacion(){
+  const f=letras(d.folios);const anx=["la denuncia del establecimiento","el ticket de lo sustraído"].concat(String(d.anexosOtros||"").split(/\s*,\s*/).filter(Boolean));
+  return {id:"j_term",n:"Terminación y entrega",b:[{k:"title",x:"DILIGENCIA DE TERMINACIÓN Y ENTREGA."},{k:"p",x:aperturaVinfo()},
+    {k:"p",x:"---Que el presente atestado, instruido por "+jiDelitoTxt()+", consta de una portada y "+(f||MISS)+" folios útiles, adjuntándose "+lista(anx)+", quedando a disposición del/de la Juez titular del "+jiJuz()+", a donde se remite bajo acuse de recibo."},
+    {k:"p",x:"---Y para que así conste, se extiende la presente diligencia dando por finalizado el presente atestado y firmándola los Agentes actuantes como Instructor y Secretario."},
+    {k:"sign",c:["Instructor","Secretario"]}]};
+}
+function jiPersDen(){return {nombre:d.nombre,dni:d.dni,dom:d.domicilio,tel:d.telefono};}
+function jiPersPerj(){return {nombre:d.jiVNombre,dni:d.jiVDni,dom:d.jiVDom,tel:d.jiVTel};}
+function jidlCalleDocs(){return [["j_ced_den","Cédula de citación (denunciado)",h=>J_cedula("den",jiPersDen(),h)],["j_acta_den","Acta de derechos al denunciado",J_actaDen],
+  ["j_ced_perj","Cédula de citación (perjudicado)",h=>J_cedula("perj",jiPersPerj(),h)],["j_acta_perj","Acta de derechos al perjudicado",J_actaPerj],
+  ...jiTestigos().map((t,i)=>["j_ced_t"+i,"Cédula de citación (testigo: "+t.nombre+")",h=>J_cedula("test",t,h,"j_ced_t"+i)])];}
+function diligenciasJidl(){
+  const h=val("horaInstr")||nowHm();
+  return [P_portada(),J_resumen(),P_hechos(),...jidlCalleDocs().map(([,,f])=>f(h)),P_fotos(),J_terminacion()].filter(Boolean);
+}
+function jidlAviso(){
+  if(!isJidl())return "";
+  if(d.jiDenuncia==="no")return '<div class="warnbox" style="background:#fff4d6"><b>Sin denuncia en el momento no hay juicio inmediato.</b> Cuando el establecimiento no formula la denuncia en el acto (por ejemplo, en Lidl), se hacen <b>diligencias a prevención</b> y la empresa denuncia después por su cuenta. <button type="button" class="btn" style="margin-top:8px" id="bJiPrev">Pasar a diligencias a prevención</button></div>';
+  const w=[];const n=jiImp();
+  if(n!==null&&n>400)w.push("<b>Más de 400 €:</b> ya no es delito leve de hurto (art. 234.1 C.P.). No va por juicio inmediato: atestado por delito.");
+  if(d.jiMulti==="si")w.push("<b>Multirreincidencia:</b> con al menos 3 condenas anteriores por hurto, aunque no llegue a 400 € deja de ser delito leve (art. 234.2 C.P., reformado por la LO 1/2026). Consulta con el Juzgado de guardia antes de citar por juicio inmediato.");
+  return w.length?'<div class="warnbox" style="background:#ffe1e1">'+w.join("<br>")+"</div>":"";
+}
 function diligenciasPrev(){
+  if(isJidl())return diligenciasJidl();
   const L=[P_portada(),P_hechos(),P_ident()];
   if(isDet())L.push(P_detencion(),P_ajg());
   else if(isFD()){L.push(C_derechos(val("horaInstr")||nowHm()),C_cedula(val("horaInstr")||nowHm()));}
@@ -2523,18 +2706,20 @@ function diligenciasPrev(){
 }
 function resumenTgPrev(fmt,conDni){
   const per=has(d.nombre)?d.nombre+(conDni&&has(d.dni)?" ("+(d.docTipo||"DNI")+" "+d.dni+")":""):"";
-  const hechos=(lineas("hechosPrev").length?lineas("hechosPrev"):isFD()?frasesFD():isReq()?frasesReq().slice(1,2):[]).map(t=>t.replace(/^Que\s+/i,"").replace(/^\w/,c=>c.toUpperCase())).join(" ");
-  const tit=(isFD()?"ATESTADO – FALSEDAD DOCUMENTAL":isReq()?"DETENCIÓN POR REQUISITORIA":"DILIGENCIAS A PREVENCIÓN")+(isReq()?" – "+v(d.reqOrgano)+(has(d.reqNum)?" ("+d.reqNum+")":""):(has(motivoTxt())&&motivoTxt()!==MISS&&!isFD()?" – "+motivoTxt().replace(/^\w/,c=>c.toUpperCase()):""));
+  const hechos=(lineas("hechosPrev").length?lineas("hechosPrev"):isJidl()?frasesJidlIni().slice(2):isFD()?frasesFD():isReq()?frasesReq().slice(1,2):[]).map(t=>t.replace(/^Que\s+/i,"").replace(/^\w/,c=>c.toUpperCase())).join(" ");
+  const tit=(isJidl()?"JUICIO INMEDIATO POR DELITO LEVE – "+up(d.jiEstab):isFD()?"ATESTADO – FALSEDAD DOCUMENTAL":isReq()?"DETENCIÓN POR REQUISITORIA":"DILIGENCIAS A PREVENCIÓN")+(isReq()?" – "+v(d.reqOrgano)+(has(d.reqNum)?" ("+d.reqNum+")":""):(has(motivoTxt())&&motivoTxt()!==MISS&&!isFD()&&!isJidl()?" – "+motivoTxt().replace(/^\w/,c=>c.toUpperCase()):""));
   const sit=isDet()?"Con detenido"+(has(d.horaDet)?" (detenido a las "+d.horaDet+" h)":""):"Sin detenido";
   if(fmt==="ficha"){const L=[tit];
     L.push("Fecha y hora: "+(fc(d.fechaHechos)||"")+(has(d.horaHechos)?", "+d.horaHechos+" h":""));
-    if(has(d.lugar))L.push("Lugar: "+d.lugar.replace(/^(la|el)\s+/i,"").replace(/^\w/,c=>c.toUpperCase()));
+    if(isJidl())L.push("Lugar: "+(d.jiEstab||"")+(has(d.jiDirEstab)?", "+d.jiDirEstab:""));
+    else if(has(d.lugar))L.push("Lugar: "+d.lugar.replace(/^(la|el)\s+/i,"").replace(/^\w/,c=>c.toUpperCase()));
     if(per)L.push(cap(condPrin().toLowerCase())+": "+per);
+    if(isJidl()&&has(d.jiVNombre))L.push("Denunciante-perjudicado: "+d.jiVNombre+(has(d.jiVTip)?" (vigilante TIP "+d.jiVTip+")":""));
     otras().filter(o=>!o.p||has(o.p.nombre)).forEach(o=>L.push(cap(o.c.toLowerCase())+": "+(o.p?(o.p.nombre||"")+(conDni&&has(o.p.dni)?" ("+(o.p.docTipo||"DNI")+" "+o.p.dni+")":"")+(has(o.p.telefono)?", tel. "+o.p.telefono:""):(conDni?o.x:o.x.replace(/,?\s*(DNI|NIE)?:?\s*[XYZ]?\d{7,8}[A-Z]/gi,"")))));
-    L.push("Situación: "+sit);
+    L.push("Situación: "+(isJidl()?"Sin detenido. Citados a juicio inmediato el "+(has(d.jrFecha)?fc(d.jrFecha):"__")+" a las "+(d.jrHora||"__")+" h (Juzgado nº "+(d.juzgado||"__")+")":sit));
     if(hechos)L.push("Hechos: "+hechos);
     frasesActas().forEach(({T})=>L.push("Acta: art. "+T.art+" LO 4/2015 ("+T.n.toLowerCase()+")"));
-    L.push("Remitidas "+plain(alAut(autoridadTxt())));
+    L.push(isJidl()?"Remitido al Juzgado de guardia de Llíria":"Remitidas "+plain(alAut(autoridadTxt())));
     if(has(cfg.instrNip)||has(cfg.secNip))L.push("Agentes: "+[cfg.instrNip,cfg.secNip].filter(has).join(" / "));
     return L.join("\n");}
   return (tit+". El "+(fc(d.fechaHechos)||"")+(has(d.horaHechos)?" a las "+d.horaHechos+" h":"")+(has(d.lugar)?", en "+d.lugar:"")+". "+(per?cap(condPrin().toLowerCase())+": "+per+". ":"")+sit+". "+hechos+" Remitidas "+plain(alAut(autoridadTxt()))+".").replace(/\s{2,}/g," ").trim();
@@ -2714,9 +2899,10 @@ function novIntervencion(){
 function U2(x){return has(x)?String(x).trim().toUpperCase():"";}
 function novLugar(){return has(d.lugar)?U2(sinArt(d.lugar))+". 46160 LLIRIA (VALENCIA)":"";}
 function novActuacion(){
-  if(isPrev()){const P=(lineas("hechosPrev").length?lineas("hechosPrev"):isFD()?frasesFD():isReq()?frasesReq():[]).map(t=>/^que\b/i.test(t)?t:"Que "+t);
+  if(isPrev()){const P=(lineas("hechosPrev").length?lineas("hechosPrev"):isJidl()?frasesJidl():isFD()?frasesFD():isReq()?frasesReq():[]).map(t=>/^que\b/i.test(t)?t:"Que "+t);
     frasesActas().forEach(({T,a})=>P.push("Que asimismo se levanta acta-denuncia por infracción del art. "+T.art+" de la LO 4/2015 ("+T.n.toLowerCase()+")"+(has(a.hechos)?": "+a.hechos.replace(/\.$/,""):"")+"."));
-    P.push("Que se instruyen "+(isFD()?"atestado":"diligencias"+(st.delito==="prev"?" a prevención":""))+" por "+motivoTxt().replace(/\.$/,"")+(has(d.expte)?", nº "+d.expte:"")+", siendo remitidas "+plain(alAut(autoridadTxt()))+".");
+    if(isJidl())P.push("Que se instruye atestado por "+jiDelitoTxt()+" (juicio inmediato), con citación para el "+jiFechaJ()+" a las "+hh(d.jrHora)+" horas en el Juzgado de guardia.");
+    else P.push("Que se instruyen "+(isFD()?"atestado":"diligencias"+(st.delito==="prev"?" a prevención":""))+" por "+motivoTxt().replace(/\.$/,"")+(has(d.expte)?", nº "+d.expte:"")+", siendo remitidas "+plain(alAut(autoridadTxt()))+".");
     return P.join("\n\n");}
   const P=[];const sup=st.supuesto;
   const veh=[d.marca,d.modelo].filter(has).join(" ");
@@ -3069,7 +3255,7 @@ function docsIncluidos(){
   });
   return out;
 }
-function baseName(){if(isPrev())return ({prev:"Diligencias prevencion ",fd:"Atestado falsedad documental ",req:"Diligencias requisitoria "})[st.delito]+(has(d.expte)?d.expte.replace(/[^\w-]/g,"-")+" ":"")+(d.fechaHechos||todayIso());return "Atestado "+artCorto().replace(".","-")+" "+(has(d.matricula)?d.matricula.replace(/[^\w-]/g,"")+" ":"")+(d.fechaHechos||todayIso());}
+function baseName(){if(isPrev())return ({prev:"Diligencias prevencion ",jidl:"Atestado JIDL ",fd:"Atestado falsedad documental ",req:"Diligencias requisitoria "})[st.delito]+(has(d.expte)?d.expte.replace(/[^\w-]/g,"-")+" ":"")+(d.fechaHechos||todayIso());return "Atestado "+artCorto().replace(".","-")+" "+(has(d.matricula)?d.matricula.replace(/[^\w-]/g,"")+" ":"")+(d.fechaHechos||todayIso());}
 function limpiaNombre(s){return s.normalize("NFC").replace(/[^\p{L}\p{N} ._-]/gu,"").replace(/\s+/g," ").trim();}
 function archivos(){
   const docs=docsIncluidos();if(!docs.length)return [];
@@ -3394,7 +3580,7 @@ function C_cedula(h){
     {k:"p",x:"**Fdo.: D/Dª** "+up(d.nombre)+", **"+(d.docTipo||"DNI")+":** "+up(d.dni)},
     {k:"p",x:"**Domicilio:** "+up(d.domicilio)+", **Teléfono:** "+vo(d.telefono)}]};
 }
-const CALLE_DOCS=()=>{const der=isDet()?[["c_detencion","Detención e información de derechos (copia para el detenido)",()=>P_detencion()],["c_ajgdoc","Asistencia jurídica gratuita y «Habeas Corpus» (copia para el detenido)",()=>P_ajg()]]
+const CALLE_DOCS=()=>{if(isJidl())return jidlCalleDocs();const der=isDet()?[["c_detencion","Detención e información de derechos (copia para el detenido)",()=>P_detencion()],["c_ajgdoc","Asistencia jurídica gratuita y «Habeas Corpus» (copia para el detenido)",()=>P_ajg()]]
     :[["c_derechos","Información de derechos al investigado no detenido",C_derechos],["c_ajgdoc","Asistencia jurídica gratuita y «Habeas Corpus» (opcional)",()=>P_ajg()]];
   return (is379()?[["c_garantias","Derechos y garantías de las pruebas de alcoholemia",C_garantias],["c_impregnacion","Grado de impregnación alcohólica (etilómetro)",C_impregnacion]]:[]).concat(der,[["c_cedula","Cédula de citación",C_cedula]]);};
 let calleSel={},calleHora={};
@@ -3405,7 +3591,7 @@ function renderCalle(){
     return `<div class="crow"><label><input type="checkbox" data-cs="${id}" ${calleSel[id]?"checked":""}> ${n}</label><input type="time" data-ch="${id}" value="${calleHora[id]}"></div>`;}).join("");
   $$("#calleList [data-cs]").forEach(c=>c.addEventListener("change",()=>{calleSel[c.dataset.cs]=c.checked;prevCalle();}));
   $$("#calleList [data-ch]").forEach(c=>c.addEventListener("input",()=>{calleHora[c.dataset.ch]=c.value;prevCalle();}));
-  $("#calleWarn").innerHTML=isDet()?'<div class="warnbox" style="background:#fff4d6"><b>Hay detenido:</b> entrégale copia de la diligencia de detención e información de derechos (con los elementos esenciales) y de la asistencia jurídica gratuita y «Habeas Corpus».</div>':"";
+  $("#calleWarn").innerHTML=isJidl()?'<div class="warnbox" style="background:#eef3ff">Imprime en el sitio las cédulas y las actas: firma cada uno la suya y se le entrega su copia. Así el denunciado y el vigilante se van ya citados.</div>':isDet()?'<div class="warnbox" style="background:#fff4d6"><b>Hay detenido:</b> entrégale copia de la diligencia de detención e información de derechos (con los elementos esenciales) y de la asistencia jurídica gratuita y «Habeas Corpus».</div>':"";
   prevCalle();
 }
 function docsCalle(){return CALLE_DOCS().filter(([id])=>calleSel[id]).map(([id,,f])=>f(calleHora[id]||nowHm()));}
@@ -3596,7 +3782,8 @@ function faltan(){
   if(!has(cfg.secNip))L.push(["ag_secNip","NIP del secretario"]);
   GROUPS.forEach(g=>{ if(g.show&&!g.show())return;
     g.f.forEach(f=>{ if(f[4]&&!f[4]())return; if(!OBLIG.has(f[0]))return;
-      if(f[0]==="hechosPrev"&&(isFD()||isReq()))return;
+      if(f[0]==="hechosPrev"&&(isFD()||isReq()||isJidl()))return;
+      if(isJidl()&&f[0]==="lugar"&&has(d.jiDirEstab))return;
       if(!has(val(f[0])))L.push([f[0],f[1]]); }); });
   return L;
 }
@@ -3647,6 +3834,9 @@ function prevUI(){
   const gw=$("#guiaBox");if(gw){const g=GUIA[st.delito];gw.innerHTML=g?'<div class="warnbox" style="background:#eef3ff">'+g.replace(/^<b>([^<]*)<\/b>/,'<b>$1</b> <button type="button" class="ibtn" data-guia="1" aria-label="Ver la guía">i</button><div class="gcuerpo hidden">')+'</div></div>':"";
     const gb=gw.querySelector("[data-guia]");if(gb)gb.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();gw.querySelector(".gcuerpo").classList.toggle("hidden");});}
   if(isReq()&&st.situacion!=="detenido"){st.situacion="detenido";}
+  if(isJidl()&&st.situacion==="detenido"){st.situacion="investigado";}
+  $$('.chips[data-k=situacion] [data-v=detenido]').forEach(b=>b.classList.toggle("hidden",isJidl()));
+  jidlBoxUpd();
   $("#chSinDet").classList.toggle("hidden",isReq());if(!window._relPh)window._relPh=$("#relato").placeholder;
   $("#wTipoAtes").classList.toggle("hidden",p);
   $("#t2").textContent=p?"Situación":"Tipo de atestado";
@@ -3655,9 +3845,11 @@ function prevUI(){
   $$('.chips[data-k=situacion] [data-v=detenido]').forEach(b=>b.textContent=p?"Con detenido":"Detenido");
   $("#bAnal").textContent=p?"Pasar a lenguaje policial":"Analizar relato";
   if(isFD()||isReq())$("#lblSit").textContent=isReq()?"Situación (siempre con detenido)":"¿Hay detenido?";
-  if(isFD()||isReq())$("#relato").placeholder=isFD()?"Ej.: Sobre las 16:00 vemos un Kia Picanto negro 9158 DDV que para en mitad del carril en la avenida Blasco Ibáñez. Le damos el alto. Nos enseña una licencia de conducir de Colombia. Comprobamos en la DGT que no tiene permiso en España. (Lo de la falsedad lo rellenas en «Documento y falsedad»)":"Ej.: Sobre las 11:35 identificamos en la calle Duque de Llíria con Colón a Luis Pérez García, DNI 12345678Z. Consultamos en el COS y le consta una requisitoria del Juzgado de Instrucción 46 de Madrid. Pide que avisen a su hermano, que le espera en un BMW en la calle Abriat Canto.";
+  if(isJidl())$("#lblSit").textContent="Situación (juicio inmediato: sin detenido)";
+  if(isJidl())$("#relato").placeholder="Opcional. Ej.: Sobre las 20:45 nos llaman de la central porque el vigilante del Mercadona de la calle Duc de Llíria ha cogido a un chico que se llevaba unas colonias en la mochila. Vamos y el vigilante nos cuenta que lo ha visto guardarse las colonias y pasar por caja sin pagar. (Si no escribes nada, la exposición se redacta sola con los datos.)";
+  else if(isFD()||isReq())$("#relato").placeholder=isFD()?"Ej.: Sobre las 16:00 vemos un Kia Picanto negro 9158 DDV que para en mitad del carril en la avenida Blasco Ibáñez. Le damos el alto. Nos enseña una licencia de conducir de Colombia. Comprobamos en la DGT que no tiene permiso en España. (Lo de la falsedad lo rellenas en «Documento y falsedad»)":"Ej.: Sobre las 11:35 identificamos en la calle Duque de Llíria con Colón a Luis Pérez García, DNI 12345678Z. Consultamos en el COS y le consta una requisitoria del Juzgado de Instrucción 46 de Madrid. Pide que avisen a su hermano, que le espera en un BMW en la calle Abriat Canto.";
   else $("#relato").placeholder=p?"Ej.: Sobre las 17:00 nos llaman de la central porque un chaval va por la calle del Remei con una pistola. Vamos con la patrulla y vemos a dos chavales en el parque del Pare Antoni. Uno se levanta y nos apunta con la pistola. Le decimos que la tire al suelo y dice que es de juguete. La intervenimos y contactamos con la madre, que se hace cargo de él.":relatoGuia();
-  $$('#cardOut .tabs [data-t=calle]').forEach(b=>b.classList.toggle("hidden",p));
+  $$('#cardOut .tabs [data-t=calle]').forEach(b=>b.classList.toggle("hidden",p&&!isJidl()));
   ["#lblCont","#expCont"].forEach(q=>{const e=$(q);if(e)e.classList.toggle("hidden",p);});
   const td=$('#cardOut .tabs [data-t=doc]');if(td)td.textContent=p?"Diligencias":"Atestado";
   if(p&&$$('#cardOut .tabs .on').some(b=>b.classList.contains("hidden"))){const t=$('#cardOut .tabs [data-t=tg]');if(t)t.click();}
@@ -3753,7 +3945,7 @@ $("#relato").addEventListener("input",saveSession);
 // al cambiar de app o cerrar, se guarda en el acto (sin esperar)
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("#vAtes").classList.contains("hidden"))histGuardar(true);});
 window.addEventListener("pagehide",()=>{if(!$("#vAtes").classList.contains("hidden"))histGuardar(true);});
-function tipoTxt(dl){return ({prev:"Diligencias a prevención",fd:"Falsedad documental",req:"Detención por requisitoria","384":"Atestado 384"})[dl]||"Atestado 379.2";}
+function tipoTxt(dl){return ({prev:"Diligencias a prevención",jidl:"Juicio inmediato por delito leve",fd:"Falsedad documental",req:"Detención por requisitoria","384":"Atestado 384"})[dl]||"Atestado 379.2";}
 function hace(ms){const m=Math.round((Date.now()-ms)/60000);return m<1?"hace un momento":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"el "+fechaHora(ms);}
 function ultimoDe(dl){return Object.values(histAll()).filter(r=>r.data&&r.data.st&&r.data.st.delito===dl).sort((a,b)=>b.mod-a.mod)[0];}
 (function init(){

@@ -140,12 +140,16 @@ details.grp .cnt.falta{color:var(--warn)}
 .ibtn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:6px;border-radius:50%;border:1.5px solid #1f45d6;background:#fff;color:#1f45d6;font:700 13px/1 Georgia,serif;font-style:italic;vertical-align:middle;cursor:pointer;padding:0}
 .ibox{margin:6px 0 4px;padding:10px 12px;border-radius:10px;background:#eef3ff;border:1px solid #c9d6ff;color:#14213d;font-size:13.5px;line-height:1.45}
 .ibox ul{margin:6px 0 6px 18px;padding:0}.ibox li{margin:3px 0}
+.mcamb{position:fixed;inset:0;background:rgba(10,20,50,.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:18px}
+.mcamb.hidden{display:none}.mcamb .mbox{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:18px 16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.mcamb h3{margin:0 0 6px;font-size:18px;color:#14213d}.mcamb p{margin:0 0 14px;color:#444;font-size:14.5px;line-height:1.45}
+.mcamb .mbtns{display:flex;flex-direction:column;gap:8px}.mcamb .mbtns .btn{width:100%}
 </style>
 </head>
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v35</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v36</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -2995,13 +2999,31 @@ function histGuardar(ya){
 function histTitulo(rec){const x=rec.data.d||{},s=rec.data.st||{};
   return [x.expte?"Exp. "+x.expte:"",x.matricula||"",x.nombre?String(x.nombre).toUpperCase():""].filter(Boolean).join(" · ");}
 function fechaHora(ms){const t=new Date(ms);return String(t.getDate()).padStart(2,"0")+"/"+String(t.getMonth()+1).padStart(2,"0")+"/"+t.getFullYear()+" "+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");}
+
+/* ================= cambios sobre un caso guardado: preguntar antes de salir ================= */
+// Se sigue guardando solo (por si se cierra la app), pero se recuerda cómo estaba al abrirlo
+// para poder descartar lo escrito por error.
+let snapOrig=null,snapFirma="";
+function firmaCaso(){try{return JSON.stringify(snapshot());}catch(e){return "";}}
+function marcarOriginal(rec){snapOrig=rec?JSON.parse(JSON.stringify(rec)):null;snapFirma=rec?firmaCaso():"";}
+function cambiosPendientes(){return !!(snapOrig&&curId===snapOrig.id&&firmaCaso()!==snapFirma);}
+function siCambios(seguir){
+  if(!cambiosPendientes()){seguir();return;}
+  const m=$("#mCambios");$("#mCambiosTxt").textContent="Has modificado "+((snapOrig.data&&snapOrig.data.st&&snapOrig.data.st.delito)==="prev"?"unas diligencias guardadas":"un atestado guardado")+(histTitulo(snapOrig)?" ("+histTitulo(snapOrig)+")":"")+". ¿Qué quieres hacer con los cambios?";
+  m.classList.remove("hidden");
+  const fin=()=>{m.classList.add("hidden");["#mGuardar","#mDescartar","#mSeguir"].forEach(q=>{const b=$(q);b.replaceWith(b.cloneNode(true));});};
+  $("#mGuardar").addEventListener("click",()=>{histGuardar(true);snapOrig=null;fin();toast("Cambios guardados");seguir();});
+  $("#mDescartar").addEventListener("click",()=>{const all=histAll();all[snapOrig.id]=snapOrig;histPut(all);snapOrig=null;fin();toast("Cambios descartados: queda como estaba");seguir();});
+  $("#mSeguir").addEventListener("click",fin);
+}
 function cargarCaso(rec){
   const o=rec.data;d=Object.assign(defaults(),o.d);st=o.st;ov=o.ov||{};novEdit=o.novEdit||{};excl=new Set(o.excl||[]);autoSet=new Set(o.auto||[]);edited=new Set(o.edited||[]);
   $("#relato").value=o.relato||"";$("#found").innerHTML="";curId=rec.id;
   try{sessionStorage.setItem("diligenciador_cur",curId);}catch(e){}
   $("#novBlocks").innerHTML="";syncChips();renderForm();renderOut();renderActas();show("ates");
+  marcarOriginal(rec);
 }
-function casoNuevo(){dniCaras=0;personaAbierta=null;personaMsg={};dniMsgTxt="";for(const k in dniSrc)delete dniSrc[k];
+function casoNuevo(){snapOrig=null;dniCaras=0;personaAbierta=null;personaMsg={};dniMsgTxt="";for(const k in dniSrc)delete dniSrc[k];
   d=defaults();autoSet=new Set();edited=new Set();excl=new Set();novEdit={};ov={};$("#relato").value="";$("#found").innerHTML="";curId=null;
   st={delito:st.delito,sub384:"nunca",supuesto:"control",situacion:"investigado"};
   try{sessionStorage.removeItem("diligenciador_cur");}catch(e){}
@@ -3513,7 +3535,8 @@ $$(".mop[data-ates]").forEach(b=>b.addEventListener("click",()=>{histGuardar(tru
   const u=ultimoDe(b.dataset.ates);
   if(u&&Date.now()-u.mod<48*3600e3&&confirm("Tienes "+tipoTxt(b.dataset.ates).toLowerCase()+" a medias ("+(histTitulo(u)||"sin datos")+", "+hace(u.mod)+").\n\nAceptar: continuar con ellas.\nCancelar: empezar unas nuevas (las anteriores quedan guardadas en Inicio).")){cargarCaso(u);return;}
   casoNuevo();st.delito=b.dataset.ates;syncChips();renderForm();renderOut();show("ates");}));
-$("#bHome").addEventListener("click",()=>{histGuardar(true);renderHist();show("home");});
+$("#bHome").addEventListener("click",()=>{const irInicio=()=>{renderHist();show("home");};
+  if(cambiosPendientes())siCambios(irInicio);else{histGuardar(true);irInicio();}});
 $("#bAnal").addEventListener("click",()=>{
   const txt=$("#relato").value.trim(); if(!txt){toast("Escribe o dicta primero el relato");return;}
   if(isPrev()){
@@ -3573,7 +3596,7 @@ $("#fRestore").addEventListener("change",e=>{if(e.target.files[0])importarCopia(
 $("#bAbrir").addEventListener("click",()=>$("#fAbrir").click());
 $("#fAbrir").addEventListener("change",e=>{if(e.target.files[0])abrirAtestado(e.target.files[0]);e.target.value="";});
 $("#bGoOut").addEventListener("click",()=>$("#cardOut").scrollIntoView({behavior:"smooth"}));
-$("#bNew").addEventListener("click",()=>{const habia=!casoVacio();histGuardar(true);casoNuevo();window.scrollTo(0,0);toast(habia?"Nuevo caso: el anterior queda guardado":"Nuevo caso");});
+$("#bNew").addEventListener("click",()=>{const pend=cambiosPendientes();const habia=!casoVacio();if(!pend)histGuardar(true);(pend?siCambios:(f=>f()))(()=>{casoNuevo();window.scrollTo(0,0);toast(habia?"Nuevo caso: el anterior queda guardado":"Nuevo caso");});});
 let newArmed=0;
 function confirmNew(){ if(Date.now()-newArmed<3000)return true; newArmed=Date.now(); toast("Pulsa otra vez para borrar el caso"); return false; }
 // ajustes
@@ -3611,5 +3634,8 @@ function ultimoDe(dl){return Object.values(histAll()).filter(r=>r.data&&r.data.s
   if(cur){const r=histAll()[cur];if(r)cargarCaso(r);}
 })();
 </script>
+<div class="mcamb hidden" id="mCambios"><div class="mbox"><h3>¿Guardar los cambios?</h3>
+<p id="mCambiosTxt">Has modificado un caso que ya estaba guardado.</p>
+<div class="mbtns"><button class="btn" id="mGuardar">Guardar cambios</button><button class="btn sec" id="mDescartar" style="color:#b42318">Descartar cambios (dejarlo como estaba)</button><button class="btn sec" id="mSeguir">Seguir editando</button></div></div></div>
 </body>
 </html>

@@ -149,7 +149,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v37</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v38</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -236,6 +236,8 @@ details.grp .cnt.falta{color:var(--warn)}
         <button class="chip" data-v="379">379.2 · Alcoholemia</button>
         <button class="chip" data-v="384">384 · Sin permiso</button>
       </div>
+      <div id="wMix"><div class="lbl">¿Además conducía sin permiso? (384)</div>
+      <div class="chips" data-k="mix"><button class="chip" data-v="no">No</button><button class="chip" data-v="si">Sí: 379.2 + 384</button></div></div>
       <div id="w384">
         <div class="lbl">Modalidad del 384</div>
         <div class="chips" data-k="sub384">
@@ -1114,7 +1116,7 @@ const SINT=[["ojos","ojos enrojecidos y brillantes"],["halito","fuerte hálito a
 const SINT_TXT=Object.fromEntries(SINT);
 const SINT_LBL={ojos:"Ojos enrojecidos",halito:"Hálito alcohólico",habla:"Habla pastosa",descoord:"Descoordinación",vertical:"Verticalidad",deamb:"Deambulación titubeante",euforia:"Euforia",somnol:"Somnolencia"};
 
-const is379=()=>st.delito==="379", is384=()=>st.delito==="384", isDet=()=>st.situacion==="detenido", isPrev=()=>st.delito==="prev", noPrev=()=>!isPrev();
+const is379=()=>st.delito==="379", is384=()=>st.delito==="384", esMix=()=>st.delito==="379"&&st.mix==="si", con384=()=>is384()||esMix(), isDet=()=>st.situacion==="detenido", isPrev=()=>st.delito==="prev", noPrev=()=>!isPrev();
 const SN=[["","Sin marcar"],["si","Sí"],["no","No"]];
 /* esquema del formulario: [id, etiqueta, tipo, opciones|null, visible(), ancho2?, placeholder] */
 const GROUPS=[
@@ -1166,7 +1168,7 @@ const GROUPS=[
   ["domicilio","Domicilio","text",null,null,1,"C/ Mayor, 1, Llíria"],
   ["permisoClase","Permiso: clase","text",null,is379,0,"B"],
   ["permisoNum","Permiso: número","text",null,is379],
-  ["claseNec","Clase de permiso necesaria","text",null,is384,0,"B"]
+  ["claseNec","Clase de permiso necesaria","text",null,con384,0,"B"]
  ]},
  {t:"Pruebas de alcoholemia",show:is379,f:[
   ["sintomas","Síntomas","checks"],
@@ -1177,12 +1179,14 @@ const GROUPS=[
   ["cota","COTA: prohibición o retirada","select",[["no","No le consta"],["si","Le consta"]]],
   ["instr3","Tasa inferior a 0,60: ¿aplicar la Instrucción 3/2006 FGE?","select",[["","No"],["si","Sí: conducía bajo la influencia (379.2, primer inciso)"]],()=>tasaZona()!==null,1],
   ["instrCirc","Circunstancias que concurren","circs",null,()=>d.instr3==="si",1],
-  ["instrTxt","Explícalo con tus palabras (opcional)","textarea",null,()=>d.instr3==="si",1,"condujo junto a una falla con varias familias, poniendo en peligro a los peatones"]
+  ["instrTxt","Explícalo con tus palabras (opcional)","textarea",null,()=>d.instr3==="si",1,"condujo junto a una falla con varias familias, poniendo en peligro a los peatones"],
+  ["viaAdm","Abrir también la vía administrativa (por si no prospera la penal)","select",[["si","Sí: denuncia administrativa (art. 20 RGC)"],["no","No"]],()=>d.instr3==="si"&&tasaZona(),1],
+  ["boletin","Nº del boletín de denuncia","text",null,()=>d.instr3==="si"&&tasaZona()&&d.viaAdm!=="no",0,"062404"]
  ]},
  {t:"Signos y reacciones externas",show:is379,f:[
   ["signos","","signos"]
  ]},
- {t:"Permiso de conducción (384)",show:is384,f:[
+ {t:"Permiso de conducción (384)",show:con384,f:[
   ["manifiesta","Qué manifiesta el conductor","textarea",null,null,1,"no haber obtenido nunca el permiso de conducción"],
   ["dgtTxt","Resultado de la consulta a la DGT","textarea",null,null,1],
   ["cotaTxt","Resultado de la consulta al COTA","textarea",null,null,1],
@@ -1239,7 +1243,7 @@ const ALL=GROUPS.flatMap(g=>g.f.map(f=>f[0]));
 
 function defaults(){
   return {fechaHechos:todayIso(),fechaInstr:todayIso(),horaInstr:"",juzgado:cfg.juzgado,proc:"JRSD",tipoVeh:"turismo",docTipo:"DNI",medidas:"grua",contraste:"no",cota:"no",sintomas:[],
-    llaves:"quedan en poder del conductor",claseNec:"B",antecedentes:"",anexos:"",condicion:"investigado",autoridad:"gc",envio:"entrega"};
+    llaves:"quedan en poder del conductor",claseNec:"B",antecedentes:"",anexos:"",condicion:"investigado",autoridad:"gc",envio:"entrega",viaAdm:"si"};
 }
 function apDef(id){
   const s=new Set(d.sintomas||[]);
@@ -1269,7 +1273,7 @@ const ANEXOS=[
  ["cert","copia del certificado de verificación del etilómetro evidencial",is379],
  ["dgtc","informe de la Dirección General de Tráfico del conductor",()=>true],
  ["dgtv","informe de la Dirección General de Tráfico del vehículo",()=>true],
- ["capt","captura de pantalla de la consulta a la DGT",is384],
+ ["capt","captura de pantalla de la consulta a la DGT",con384],
  ["inmo","copia del acta de inmovilización del vehículo",()=>true],
  ["perm","copia del permiso de conducción",()=>true],
  ["dni","copia del DNI/NIE del investigado",()=>true],
@@ -1776,7 +1780,9 @@ const DELITO={
  judicial:{corto:"conducir un vehículo a motor o ciclomotor tras haber sido privado cautelar o definitivamente del permiso o licencia por decisión judicial",art:"art. 384 C.P.",port:"CONDUCIR TRAS HABER SIDO PRIVADO DEL PERMISO POR DECISIÓN JUDICIAL",res:"(DCSV 384 C.P.)",ttl:"PRIVACIÓN JUDICIAL DEL PERMISO"}
 };
 const del=()=>is379()?DELITO["379"]:DELITO[st.sub384];
-const artCorto=()=>isPrev()?"prevencion":is379()?"379.2":"384";
+const delArt=()=>esMix()?"arts. 379.2 y 384 C.P.":del().art;
+const delCorto=()=>esMix()?DELITO["379"].corto+" y por "+DELITO[st.sub384].corto:del().corto;
+const artCorto=()=>isPrev()?"prevencion":esMix()?"379.2 y 384":is379()?"379.2":"384";
 function agentes(){return "—"+v(cfg.instrEmpleo)+" con NIP "+v(cfg.instrNip)+" y "+v(cfg.secEmpleo)+" con NIP "+v(cfg.secNip)+"—";}
 function vehDesc(){return (d.tipoVeh||"vehículo")+" marca "+v(d.marca)+", modelo "+v(d.modelo)+", color "+v(d.color)+", con matrícula "+v(d.matricula);}
 function lugar(){return v(d.lugar);}
@@ -1805,7 +1811,8 @@ function datosPortada(){
     res,juz:[up(cfg.juzgadoNombre||"Juzgado de Primera Instancia e Instrucción")+" Nº "+v(d.juzgado)+" DE LLÍRIA"]};
 }
 function obsTramite(){
-  if(is379())return "EL CONDUCTOR ARROJÓ UNAS TASAS DE "+tasa(d.tasa1)+" Y "+tasa(d.tasa2)+" MG/L DE ALCOHOL EN AIRE ESPIRADO.";
+  const O384={nunca:"EL CONDUCTOR CONDUCÍA SIN HABER OBTENIDO NUNCA PERMISO O LICENCIA.",puntos:"EL CONDUCTOR CONDUCÍA CON EL PERMISO SIN VIGENCIA POR PÉRDIDA TOTAL DE LOS PUNTOS.",judicial:"EL CONDUCTOR CONDUCÍA ESTANDO PRIVADO DEL PERMISO POR DECISIÓN JUDICIAL."};
+  if(is379())return "EL CONDUCTOR ARROJÓ UNAS TASAS DE "+tasa(d.tasa1)+" Y "+tasa(d.tasa2)+" MG/L DE ALCOHOL EN AIRE ESPIRADO."+(esMix()?" "+O384[st.sub384]:"");
   return {nunca:"EL CONDUCTOR CONDUCÍA SIN HABER OBTENIDO NUNCA PERMISO O LICENCIA.",puntos:"EL CONDUCTOR CONDUCÍA CON EL PERMISO SIN VIGENCIA POR PÉRDIDA TOTAL DE LOS PUNTOS.",judicial:"EL CONDUCTOR CONDUCÍA ESTANDO PRIVADO DEL PERMISO POR DECISIÓN JUDICIAL."}[st.sub384];
 }
 function datosResumen(){
@@ -1813,7 +1820,7 @@ function datosResumen(){
   const circ=is379()?"ALCOHOLEMIA POSITIVA":{nunca:"SIN PERMISO DE CONDUCIR",puntos:"PÉRDIDA DE VIGENCIA DEL PERMISO",judicial:"PRIVACIÓN JUDICIAL DEL PERMISO"}[st.sub384];
   const f=has(d.jrFecha)?d.jrFecha.split("-").reverse().join("-"):MISS;
   return {proc:(d.proc==="JRD"?"JUICIO RÁPIDO CON DETENIDO (JRD)":"JUICIO RÁPIDO SIN DETENIDO (JRSD)"),expte:v(d.expte),fecha:fl(d.fechaInstr),
-    campos:[["TIPO DE INFRACCIÓN PENAL:","DELITO CONTRA LA SEGURIDAD VIAL ("+del().art.toUpperCase()+")"],["FECHA DE COMISIÓN DEL HECHO:",fl(d.fechaHechos)],["LUGAR DE COMISIÓN DEL HECHO:",up(sinArt(d.lugar))+". 46160 LLÍRIA (VALENCIA)"]],
+    campos:[["TIPO DE INFRACCIÓN PENAL:","DELITO CONTRA LA SEGURIDAD VIAL ("+delArt().toUpperCase()+")"],["FECHA DE COMISIÓN DEL HECHO:",fl(d.fechaHechos)],["LUGAR DE COMISIÓN DEL HECHO:",up(sinArt(d.lugar))+". 46160 LLÍRIA (VALENCIA)"]],
     obs:obsTramite(),
     cit:[up(d.nombre)+" / "+(det?"DETENIDO-PUESTO EN LIBERTAD":"INVESTIGADO")+"-"+circ+" / "+f+" / "+(has(d.jrHora)?d.jrHora:MISS)]};
 }
@@ -1980,7 +1987,9 @@ function frasesInstr(){
     +(z==="media"?"para tasas comprendidas entre 0,40 y 0,60 mg/l en aire espirado hace depender la acusación de las circunstancias concurrentes, tales como los signos o síntomas de embriaguez, la conducción peligrosa o descuidada, la comisión de infracciones o el haber provocado un accidente."
       :"para tasas inferiores a 0,40 mg/l en aire espirado admite la acción penal en supuestos excepcionales en los que concurran con claridad elementos probatorios de la influencia del alcohol en la conducción.")];
   const c=circsInstr();
-  P.push("---Que en el presente caso concurren las siguientes circunstancias: "+(c.length?lista(c):MISS)+(has(d.instrTxt)?". "+d.instrTxt.trim().replace(/\.$/,"").replace(/^\w/,x=>x.toUpperCase()):"")+".");
+  const P2=[];P2.push("---Que en el presente caso concurren las siguientes circunstancias: "+(c.length?lista(c):MISS)+(has(d.instrTxt)?". "+d.instrTxt.trim().replace(/\.$/,"").replace(/^\w/,x=>x.toUpperCase()):"")+".");
+  P.push(...P2);
+  if(viaAdmOn())P.push("---Que, sin perjuicio de lo anterior, se formula denuncia administrativa por infracción del artículo 20 del Reglamento General de Circulación, de forma que, en caso de no prosperar la vía penal, se continuará por la vía administrativa, según consta en diligencia aparte.");
   return P;
 }
 function D_hechos(){
@@ -2014,17 +2023,21 @@ function D_hechos(){
       P.push("---Que seguidamente se le informó de la obligación de someterse a las pruebas legalmente establecidas para la comprobación del grado de impregnación alcohólica con etilómetro evidencial, así como de los derechos y garantías que le asisten en relación con las mismas, manifestando su voluntariedad, según consta en las diligencias que se adjuntan.");
       P.push(evid);P.push(contr);
     }
-    P.push("---Que el conductor es titular del permiso de conducción de la clase "+v(d.permisoClase)+" y, según la base de datos de la Guardia Civil (COTA), "+(d.cota==="si"?"LE CONSTA":"NO LE CONSTA")+" prohibición o retirada del permiso para conducir vehículos a motor.");
+    if(esMix()){
+      P.push("---Que requerido el conductor para que exhibiera el permiso de conducción, siendo necesario el de la clase "+v(d.claseNec)+", éste manifestó "+v(val("manifiesta"))+".");
+      P.push("---Que se procedió a realizar las pertinentes comprobaciones a través de la base de datos de la Dirección General de Tráfico (DGT), constando que "+v(val("dgtTxt"))+", adjuntándose captura de pantalla en diligencia aparte"+(has(d.cotaTxt)?". Asimismo, consultado el Centro Operativo de Tráfico de la Guardia Civil (COTA), "+d.cotaTxt.replace(/\.$/,""):"")+".");
+      P.push("---Que por tales hechos el conductor sería además presunto autor de un delito contra la seguridad vial del artículo 384 del Código Penal, por "+DELITO[st.sub384].corto+".");
+    }else P.push("---Que el conductor es titular del permiso de conducción de la clase "+v(d.permisoClase)+" y, según la base de datos de la Guardia Civil (COTA), "+(d.cota==="si"?"LE CONSTA":"NO LE CONSTA")+" prohibición o retirada del permiso para conducir vehículos a motor.");
     frasesInstr().forEach(x=>P.push(x));
   }else{
     P.push("---Que requerido el conductor para que exhibiera el permiso de conducción, siendo necesario el de la clase "+v(d.claseNec)+", éste manifestó "+v(val("manifiesta"))+".");
     P.push("---Que se procedió a realizar las pertinentes comprobaciones a través de la base de datos de la Dirección General de Tráfico (DGT), constando que "+v(val("dgtTxt"))+", adjuntándose captura de pantalla en diligencia aparte. Asimismo, se efectuó consulta al Centro Operativo de Tráfico de la Guardia Civil (COTA), donde "+v(val("cotaTxt"))+(has(d.telefonema)?", quedando registrado en el libro de telefonemas con el número "+d.telefonema:"")+".");
-    if(isDet()) P.push("---Que por todo ello, siendo las "+hh(d.horaDet)+" horas, se procedió a la detención del conductor como presunto autor de un delito contra la seguridad vial del artículo 384 del Código Penal, por "+del().corto+", siendo informado de forma clara y comprensible de los derechos que le asisten conforme a lo establecido en el artículo 520 de la Ley de Enjuiciamiento Criminal.");
+    if(isDet()) P.push("---Que por todo ello, siendo las "+hh(d.horaDet)+" horas, se procedió a la detención del conductor como presunto autor de un delito contra la seguridad vial del artículo 384 del Código Penal, por "+delCorto()+", siendo informado de forma clara y comprensible de los derechos que le asisten conforme a lo establecido en el artículo 520 de la Ley de Enjuiciamiento Criminal.");
   }
   if(isDet()){
     P.push("---Que finalizadas las diligencias, siendo las "+hh(d.horaLib)+" horas, se procedió a su puesta en libertad conforme al artículo 492 de la Ley de Enjuiciamiento Criminal, previa notificación de su obligación de comparecer "+citacion()+", debiendo aportar su permiso de conducción, con el apercibimiento de que en caso de incomparecencia la orden de comparecencia podrá convertirse en orden de detención (art. 487 LECrim).");
   }else{
-    P.push("---Que dados los hechos expuestos, se procedió a informar al conductor de los derechos que le asisten en calidad de investigado no detenido, conforme a lo dispuesto en los artículos 520 y 771.2 de la Ley de Enjuiciamiento Criminal, por la presunta comisión de un delito contra la seguridad vial por "+del().corto+" ("+del().art+"), entregándole copia de la información de derechos, de la solicitud de asistencia jurídica gratuita y de la cédula de citación para juicio rápido, quedando citado para comparecer "+citacion()+", sin que fuera necesaria su detención al no concurrir riesgo de fuga ni falta de colaboración.");
+    P.push("---Que dados los hechos expuestos, se procedió a informar al conductor de los derechos que le asisten en calidad de investigado no detenido, conforme a lo dispuesto en los artículos 520 y 771.2 de la Ley de Enjuiciamiento Criminal, por la presunta comisión de un delito contra la seguridad vial por "+delCorto()+" ("+delArt()+"), entregándole copia de la información de derechos, de la solicitud de asistencia jurídica gratuita y de la cédula de citación para juicio rápido, quedando citado para comparecer "+citacion()+", sin que fuera necesaria su detención al no concurrir riesgo de fuga ni falta de colaboración.");
   }
   const mf=medidaFrase();
   if(mf)P.push("---Que respecto al vehículo, propiedad "+deL(v(d.propietario))+", "+mf+", según consta en diligencia aparte.");
@@ -2307,14 +2320,14 @@ const DER520=[
  "j) Derecho a solicitar asistencia jurídica gratuita, procedimiento para hacerlo y condiciones para obtenerla.",
  "k) Derecho a ser expresamente informado acerca del plazo máximo legal de la duración de la detención hasta la puesta a disposición de la autoridad judicial, que será el tiempo mínimo imprescindible para la realización de las actuaciones legales necesarias, con un máximo de 72 horas, así como del derecho a solicitar el «Habeas Corpus» como procedimiento por medio del cual puede impugnar la legalidad de su detención."];
 function resumenDetAuto(){const L=lineas("hechosPrev").map(t=>t.replace(/^Que\s+/i,""));if(!L.length)return MISS;let t=L.join(" ");if(t.length>420)t=t.slice(0,420).replace(/\s+\S*$/,"")+"…";return t.charAt(0).toUpperCase()+t.slice(1);}
-function califDet(){if(has(d.califPenal))return d.califPenal;if(isPrev())return MISS;return "presunto delito contra la seguridad vial ("+del().art+"), por "+del().corto;}
+function califDet(){if(has(d.califPenal))return d.califPenal;if(isPrev())return MISS;return "presunto delito contra la seguridad vial ("+delArt()+"), por "+delCorto();}
 function indiciosDet(){if(has(d.indicios))return d.indicios;if(isPrev())return MISS;
   if(is379()){const t=[d.tasa1,d.tasa2].filter(has).map(tasa);return "sintomatología observada por los agentes y resultado de las pruebas de detección alcohólica"+(t.length?" ("+t.join(" y ")+" mg/l de alcohol en aire espirado)":"");}
   return "consulta de la base de datos de la Dirección General de Tráfico y manifestaciones del propio conductor";}
 function resumenDetTxt(){if(has(d.resumenDet))return d.resumenDet;if(isPrev())return resumenDetAuto();
   const veh=[d.marca,d.modelo].filter(has).join(" ")+(has(d.matricula)?" con matrícula "+d.matricula:"");
   return "Conducía el vehículo "+(veh||MISS)+(has(d.lugar)?" por "+d.lugar.replace(/^(la|el)\s+/i,m=>m.toLowerCase()):"")
-    +(is379()?", presentando síntomas de haber ingerido bebidas alcohólicas y arrojando en las pruebas de alcoholemia una tasa de "+[d.tasa1,d.tasa2].filter(has).map(tasa).join(" y ")+" mg/l de alcohol en aire espirado.":", "+del().corto.replace(/^conducir\s+(un\s+veh[ií]culo\s+a\s+motor\s+o\s+ciclomotor\s+)?/i,"")+".");}
+    +(is379()?", presentando síntomas de haber ingerido bebidas alcohólicas y arrojando en las pruebas de alcoholemia una tasa de "+[d.tasa1,d.tasa2].filter(has).map(tasa).join(" y ")+" mg/l de alcohol en aire espirado.":", "+delCorto().replace(/^conducir\s+(un\s+veh[ií]culo\s+a\s+motor\s+o\s+ciclomotor\s+)?/i,"")+".");}
 function P_detencion(){
   const si=k=>d[k]==="si";
   return {id:"detencion",n:"Detención e información de derechos",b:[
@@ -2447,15 +2460,30 @@ function resumenTgPrev(fmt,conDni){
 
 const C=(id,n)=>({id:"c_"+id,n,calle:1,tag:"CALLE"});
 const R=(id,n)=>({id:"r_"+id,n,calle:1,tag:"RETÉN"});
+
+function D_viaAdm(){
+  return {id:"viaadm",n:"Denuncia administrativa por alcoholemia",b:[
+    {k:"title",x:"DILIGENCIA DE INFORMACIÓN DE CONFECCIÓN DE DENUNCIA ADMINISTRATIVA POR ALCOHOLEMIA POSITIVA."},
+    {k:"p",x:"---En "+v(cfg.municipio)+", siendo las "+hh(val("horaInstr"))+" horas del día "+fl(d.fechaInstr)+", se procede por esta Instrucción a la práctica de la presente diligencia, para **HACER CONSTAR:**"},
+    {k:"p",x:"---Que "+up(d.nombre)+", con "+(d.docTipo||"DNI")+" núm. "+up(d.dni)+", ha sido propuesto para sanción administrativa por infracción del artículo 20 del Reglamento General de Circulación, aprobado por Real Decreto 1428/2003, de 21 de noviembre, **por conducir un vehículo con una tasa de alcohol superior a la establecida en la citada norma**. Se documenta la denuncia en el boletín con núm. de referencia "+v(d.boletin)+", que es remitido a la unidad administrativa para que se instruya el correspondiente procedimiento sancionador hasta la fase de resolución."},
+    {k:"p",x:"---Que con el fin de dar cumplimiento al artículo 85 del Real Decreto Legislativo 6/2015, de 30 de octubre, por el que se aprueba el texto articulado de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial, se solicita respetuosamente al titular del órgano jurisdiccional que, en su caso, dicte resolución, que comunique el tenor de la misma a la Unidad Administrativa de la Policía Local, sita en "+(cfg.sedeAdm||"la Calle Pla de l'Arc, 56 de Llíria (Valencia)")+", según el sentido del pronunciamiento jurisdiccional."},
+    {k:"p",x:"3. Si la sentencia es absolutoria o el procedimiento penal finaliza con otra resolución que le ponga fin sin declaración de responsabilidad, y siempre que la misma no esté fundada en la inexistencia del hecho, se podrá iniciar o continuar el procedimiento sancionador contra quien no haya sido condenado en vía penal."},
+    {k:"p",x:"**IMPORTANTE: SE RUEGA QUE EN CASO DE NO PROSPERAR LA VÍA JUDICIAL DEN AVISO A ESTA POLICÍA O AL DEPARTAMENTO DE RECAUDACIÓN DEL M.I. AJUNTAMENT DE LLÍRIA.**"},
+    {k:"p",x:"---Que no teniendo nada más que hacer constar se da por terminada la práctica de la presente diligencia, de lo que como Secretario CERTIFICO."},
+    {k:"gap",h:150,x:"Pegar aquí la copia del boletín de denuncia"},
+    {k:"sign",c:["Instructor","Secretario"]}]};
+}
+const viaAdmOn=()=>is379()&&d.instr3==="si"&&!!tasaZona()&&d.viaAdm!=="no";
 function diligencias(){
   if(isPrev())return diligenciasPrev();
   const L=[D_portada(),D_resumen(),D_hechos(),D_ident()];
-  if(is379())L.push(C("garantias","Derechos y garantías de las pruebas de alcoholemia"),C("impregnacion","Grado de impregnación alcohólica (etilómetro)"),D_aprec(),R("protocolos","Protocolos del etilómetro evidencial"));
+  if(is379()){L.push(C("garantias","Derechos y garantías de las pruebas de alcoholemia"),C("impregnacion","Grado de impregnación alcohólica (etilómetro)"),D_aprec(),R("protocolos","Protocolos del etilómetro evidencial"));if(esMix())L.push(D_dgt());}
   else L.push(D_dgt());
   if(isDet())L.push(P_detencion(),P_ajg(),C("cedula","Cédula de citación"));
   else L.push(C("derechos","Información de derechos al investigado no detenido"),C("ajg","Asistencia jurídica gratuita"),C("cedula","Cédula de citación"));
   L.push(D_antecedentes());
   const m=D_medidas(); if(m)L.push(m);
+  if(viaAdmOn())L.push(D_viaAdm());
   L.push(D_remision());
   return L;
 }
@@ -2473,7 +2501,7 @@ function resumenTg(){
   const cita=(has(d.jrFecha)?"citado a juicio rápido el "+fc(d.jrFecha)+(has(d.jrHora)?" a las "+d.jrHora+" h":"")+(has(d.juzgado)?" (Juzgado nº "+d.juzgado+")":""):"");
   const sit=isDet()?"Detenido"+(has(d.horaDet)?" a las "+d.horaDet+" h":"")+", puesto en libertad"+(cita?" y "+cita:""):"Investigado no detenido"+(cita?", "+cita:"");
   const veh2={grua:"inmovilizado y a depósito con la grúa",entregado:"entregado a "+(has(d.entregadoA)?d.entregadoA:"conductor habilitado"),estacionado:"inmovilizado en el lugar",ninguna:""}[d.medidas||"grua"];
-  const titulo="ATESTADO "+artCorto()+" C.P. – "+(is379()?"Alcoholemia":{nunca:"Conducir sin haber obtenido nunca el permiso",puntos:"Conducir con pérdida de vigencia (puntos)",judicial:"Conducir con privación judicial"}[st.sub384]);
+  const titulo="ATESTADO "+artCorto()+" C.P. – "+(esMix()?"Alcoholemia y sin permiso":is379()?"Alcoholemia":{nunca:"Conducir sin haber obtenido nunca el permiso",puntos:"Conducir con pérdida de vigencia (puntos)",judicial:"Conducir con privación judicial"}[st.sub384]);
   if(fmt==="ficha"){
     const L=[titulo];
     L.push("Fecha y hora: "+(fc(d.fechaHechos)||"")+(has(d.horaHechos)?", "+d.horaHechos+" h":""));
@@ -2483,7 +2511,7 @@ function resumenTg(){
     if(cond)L.push("Conductor: "+cond);
     if(is379()&&sint.length)L.push("Síntomas: "+sint.join(", "));
     if(prue)L.push("Pruebas: "+prue+(d.contraste==="si"?" · pide contraste":""));
-    if(is384())L.push("DGT: "+val("dgtTxt"));
+    if(con384())L.push("DGT: "+val("dgtTxt"));
     L.push("Situación: "+sit);
     if(veh2)L.push("Vehículo: "+veh2);
     frasesActas().forEach(({T})=>L.push("Acta: art. "+T.art+" LO 4/2015 ("+T.n.toLowerCase()+")"));
@@ -2623,7 +2651,8 @@ function novActuacion(){
     P.push("Que al entrevistarnos con el conductor, identificado como "+nom+(s.length?", se observa que presenta "+lista(s)+", por lo cual":",")+" se procede a realizarle las correspondientes pruebas de alcoholemia.");
     if(has(d.tasaOrient)||has(d.tasa1))P.push("Que tras realizarle la prueba de aproximación en el etilómetro digital"+(has(d.tasaOrient)?", arroja una tasa de "+tasa(d.tasaOrient)+" mg/l":"")+", por lo que se procede a realizar las pruebas en el etilómetro evidencial, arrojando las siguientes tasas: "+tasa(d.tasa1)+" mg/l"+(has(d.hora1)?" a las "+d.hora1+" horas":"")+" y "+tasa(d.tasa2)+" mg/l"+(has(d.hora2)?" a las "+d.hora2+" horas":"")+".");
     if(d.contraste==="si")P.push("Que el conductor solicita la prueba de contraste mediante análisis de sangre.");
-    if(d.instr3==="si"&&tasaZona())P.push("Que aunque la tasa no supera 0,60 mg/l, se instruye atestado por conducción bajo la influencia de bebidas alcohólicas conforme a la Instrucción 3/2006 FGE, al concurrir "+(circsInstr().length?lista(circsInstr()):"las circunstancias descritas")+".");
+    if(esMix()){P.push("Que requerida la documentación, el conductor manifiesta "+val("manifiesta")+".");P.push("Que consultada la base de datos de la DGT, consta que "+val("dgtTxt")+", por lo que también se instruye por el art. 384 C.P.");}
+    if(d.instr3==="si"&&tasaZona())P.push("Que aunque la tasa no supera 0,60 mg/l, se instruye atestado por conducción bajo la influencia de bebidas alcohólicas conforme a la Instrucción 3/2006 FGE, al concurrir "+(circsInstr().length?lista(circsInstr()):"las circunstancias descritas")+"."+(viaAdmOn()?" Se formula además denuncia administrativa (art. 20 RGC"+(has(d.boletin)?", boletín "+d.boletin:"")+") por si no prospera la vía penal.":""));
   }else{
     P.push("Que requerida la documentación, el conductor, identificado como "+nom+", manifiesta "+val("manifiesta")+".");
     P.push("Que consultada la base de datos de la DGT, consta que "+val("dgtTxt")+".");
@@ -2635,7 +2664,7 @@ function novActuacion(){
   else if(md==="entregado")P.push("Que en el lugar se persona "+(has(d.entregadoA)?d.entregadoA:"un conductor habilitado")+", el cual se hace cargo del vehículo.");
   else if(md==="estacionado")P.push("Que el vehículo queda inmovilizado"+(has(d.lugarEst)?" en "+d.lugarEst:" en el lugar")+".");
   frasesActas().forEach(({T,a})=>P.push("Que asimismo se levanta acta-denuncia por infracción del art. "+T.art+" de la LO 4/2015 ("+T.n.toLowerCase()+")"+(has(a.hechos)?": "+a.hechos.replace(/\.$/,""):"")+"."));
-  P.push("Que se instruyen diligencias por un presunto delito contra la seguridad vial ("+del().art+")"+(has(d.expte)?", atestado nº "+d.expte:"")+".");
+  P.push("Que se instruyen diligencias por un presunto delito contra la seguridad vial ("+delArt()+")"+(has(d.expte)?", atestado nº "+d.expte:"")+".");
   return P.join("\n\n");
 }
 function personaLinea(dni,nom,fnac,dom,tel){
@@ -3025,7 +3054,7 @@ function cargarCaso(rec){
 }
 function casoNuevo(){snapOrig=null;dniCaras=0;personaAbierta=null;personaMsg={};dniMsgTxt="";for(const k in dniSrc)delete dniSrc[k];
   d=defaults();autoSet=new Set();edited=new Set();excl=new Set();novEdit={};ov={};$("#relato").value="";$("#found").innerHTML="";curId=null;
-  st={delito:st.delito,sub384:"nunca",supuesto:"control",situacion:"investigado"};
+  st={delito:st.delito,sub384:"nunca",supuesto:"control",situacion:"investigado",mix:"no"};
   try{sessionStorage.removeItem("diligenciador_cur");}catch(e){}
   $("#novBlocks").innerHTML="";syncChips();renderForm();renderOut();renderActas();
 }
@@ -3244,7 +3273,7 @@ function C_derechos(h){
     {k:"p",x:"Asimismo se le informa por escrito de los siguientes extremos:",ind:1},
     {k:"p",x:"1. Lugar, fecha y hora de la comisión del delito: **EL DÍA "+fh+" A LAS "+hh(d.horaHechos)+" EN "+lugarH+".**"},
     {k:"p",x:"2. Breve resumen de los hechos: **"+resumenDerechos()+"**"},
-    {k:"p",x:"3. Calificación penal provisional de los hechos: DELITO CONTRA LA SEGURIDAD VIAL, POR "+del().corto.toUpperCase()+" ("+del().art.toUpperCase()+")."},
+    {k:"p",x:"3. Calificación penal provisional de los hechos: DELITO CONTRA LA SEGURIDAD VIAL, POR "+delCorto().toUpperCase()+" ("+delArt().toUpperCase()+")."},
     {k:"p",x:"4. Relación de indicios de los que se deduce la participación del investigado en el hecho: **PRESUNTO/A AUTOR/A DEL DELITO.**"},
     {k:"p",x:"Seguidamente el investigado, de conformidad con lo dispuesto en el art. 520 de la LECrim, es informado de los derechos que le asisten y especialmente de los siguientes:"},
     {k:"p",x:"**a) Derecho a guardar silencio no declarando si no quiere, a no contestar alguna o algunas de las preguntas que le formulen, o a manifestar que sólo declarará ante el Juez.**"},
@@ -3515,7 +3544,7 @@ $("#agAp").addEventListener("click",()=>{
 });
 function syncChips(){
   $$(".chips[data-k]").forEach(c=>{const k=c.dataset.k;$$(`.chips[data-k=${k}] .chip`).forEach(b=>b.classList.toggle("on",b.dataset.v===st[k]));});
-  $("#w384").classList.toggle("hidden",!is384());
+  $("#w384").classList.toggle("hidden",!con384());$("#wMix").classList.toggle("hidden",!is379());
   prevUI();
 }
 

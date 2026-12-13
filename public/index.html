@@ -149,7 +149,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v38</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v39</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -165,6 +165,7 @@ details.grp .cnt.falta{color:var(--warn)}
       <div class="mopts">
         <button class="mop" data-ates="379"><b>Alcoholemia</b><span>Art. 379.2 C.P.</span></button>
         <button class="mop" data-ates="384"><b>Conducir sin permiso</b><span>Art. 384 C.P.</span></button>
+        <button class="mop" data-ates="fd"><b>Falsedad documental</b><span>Permisos, stickers, seguros, documentos falsos</span></button>
         <button class="mop soon" disabled><b>Drogas</b><span>Art. 379.2 C.P. · Próximamente</span></button>
         <button class="mop soon" disabled><b>Negativa a las pruebas</b><span>Art. 383 C.P. · Próximamente</span></button>
         <button class="mop soon" disabled><b>Conducción temeraria</b><span>Arts. 380 y 381 C.P. · Próximamente</span></button>
@@ -173,7 +174,8 @@ details.grp .cnt.falta{color:var(--warn)}
     </div>
     <div class="msec">
       <div class="mh"><span class="mi">📋</span><div><b>Diligencias a prevención</b><span>Cuentas lo ocurrido y la app lo redacta</span></div></div>
-      <div class="mopts"><button class="mop" data-ates="prev"><b>Diligencias a prevención</b><span>Con o sin detenido</span></button></div>
+      <div class="mopts"><button class="mop" data-ates="prev"><b>Diligencias a prevención</b><span>Con o sin detenido</span></button>
+        <button class="mop" data-ates="req"><b>Detención por requisitoria</b><span>Persona con requisitoria judicial en vigor</span></button></div>
     </div>
     <div class="msec">
       <div class="mh"><span class="mi">📝</span><div><b>Actas</b><span>Ley Orgánica 4/2015 de Seguridad Ciudadana y convivencia</span></div></div>
@@ -231,6 +233,7 @@ details.grp .cnt.falta{color:var(--warn)}
 
     <div class="card">
       <h2><span class="n">2</span><span id="t2">Tipo de atestado</span></h2>
+      <div id="guiaBox"></div>
       <div id="wTipoAtes"><div class="lbl">Delito</div>
       <div class="chips" data-k="delito">
         <button class="chip" data-v="379">379.2 · Alcoholemia</button>
@@ -1116,7 +1119,7 @@ const SINT=[["ojos","ojos enrojecidos y brillantes"],["halito","fuerte hálito a
 const SINT_TXT=Object.fromEntries(SINT);
 const SINT_LBL={ojos:"Ojos enrojecidos",halito:"Hálito alcohólico",habla:"Habla pastosa",descoord:"Descoordinación",vertical:"Verticalidad",deamb:"Deambulación titubeante",euforia:"Euforia",somnol:"Somnolencia"};
 
-const is379=()=>st.delito==="379", is384=()=>st.delito==="384", esMix=()=>st.delito==="379"&&st.mix==="si", con384=()=>is384()||esMix(), isDet=()=>st.situacion==="detenido", isPrev=()=>st.delito==="prev", noPrev=()=>!isPrev();
+const is379=()=>st.delito==="379", is384=()=>st.delito==="384", esMix=()=>st.delito==="379"&&st.mix==="si", con384=()=>is384()||esMix(), isDet=()=>st.situacion==="detenido", isPrev=()=>["prev","fd","req"].includes(st.delito), isFD=()=>st.delito==="fd", isReq=()=>st.delito==="req", noPrev=()=>!isPrev();
 const SN=[["","Sin marcar"],["si","Sí"],["no","No"]];
 /* esquema del formulario: [id, etiqueta, tipo, opciones|null, visible(), ancho2?, placeholder] */
 const GROUPS=[
@@ -1127,11 +1130,11 @@ const GROUPS=[
   ["lugar","Lugar de los hechos","text",null,null,1,"la Plaza Mayor"],
   ["fechaInstr","Fecha de las diligencias","date"],
   ["horaInstr","Hora de inicio de las diligencias","time"],
-  ["juzgado","Juzgado nº","text",null,noPrev,0,"1"],
-  ["sedeJuz","Sede del juzgado (cédula)","select",[["","Sin marcar"],["jpm","C/ José Pérez Martínez S/N"],["mlv","C/ Manuel López Varela nº 10"]],noPrev],
+  ["juzgado","Juzgado nº","text",null,()=>!isPrev()||(isFD()&&!isDet()),0,"1"],
+  ["sedeJuz","Sede del juzgado (cédula)","select",[["","Sin marcar"],["jpm","C/ José Pérez Martínez S/N"],["mlv","C/ Manuel López Varela nº 10"]],()=>!isPrev()||(isFD()&&!isDet())],
   ["proc","Procedimiento","select",[["JRSD","J.R.S.D. (sin detenido)"],["JRD","J.R.D. (con detenido)"]],noPrev],
-  ["jrFecha","Citación: fecha","date",null,noPrev],
-  ["jrHora","Citación: hora","time",null,noPrev],
+  ["jrFecha","Citación: fecha","date",null,()=>!isPrev()||(isFD()&&!isDet())],
+  ["jrHora","Citación: hora","time",null,()=>!isPrev()||(isFD()&&!isDet())],
   ["horaHechosDummy","","hidden",null,()=>false]
  ]},
  {t:"Cómo empezó",show:noPrev,f:[
@@ -1220,6 +1223,25 @@ const GROUPS=[
   ["telAnt","Nº del libro de telefonemas","text"],
   ["antecedentes","Resultado","textarea",null,null,1,"NO LE CONSTAN ANTECEDENTES"]
  ]},
+ {t:"Requisitoria",show:isReq,po:0.5,nodict:1,f:[
+  ["reqOrgano","Órgano judicial que la emite","text",null,null,1,"Juzgado de Instrucción núm. 46 de Madrid"],
+  ["reqNum","Nº SIDAJ / procedimiento","text",null,null,1,"280796310000183452"],
+  ["reqOrdena","Qué ordena","select",[["det","la detención y personación"],["prision","la detención e ingreso en prisión"],["otro","otra (escríbela)"]]],
+  ["reqOrdenaOtra","Qué ordena (escríbelo)","text",null,()=>d.reqOrdena==="otro",1,"la detención y puesta a disposición judicial"],
+  ["reqConsulta","Dónde se consultó","select",[["cos","C.O.S. (Central Operativa de Servicios) de la Guardia Civil"],["sip","SIP / base de datos policial"],["central","Central de la Policía Local"]]],
+  ["reqVerif","Comprobada su vigencia con","text",null,null,1,"C.O.S. de la Guardia Civil, que confirma que sigue en vigor"]
+ ]},
+ {t:"Documento y falsedad",show:isFD,po:0.5,nodict:1,f:[
+  ["fdTipo","Tipo de documento","select",[["permiso","Permiso o licencia de conducir extranjero"],["pic","Permiso internacional de conducir"],["sticker","Distintivo / sticker de ITV o de matrícula extranjera"],["seguro","Certificado o sticker de seguro"],["identidad","Documento de identidad, pasaporte o tarjeta de residencia"],["circulacion","Permiso de circulación"],["otro","Otro documento"]]],
+  ["fdDesc","Descripción del documento (número, a nombre de, quién lo expide, fechas, categorías…)","textarea",null,null,1,"Licencia de Conducir de la República de Colombia nº 1193041136, a nombre de …, expedida el 18/05/2023 por …, categoría B1, válida hasta el 18/05/2033"],
+  ["fdExperto","NIP del agente que lo examina (formación en documentoscopia)","text",null,null,0,"4610"],
+  ["fdIndicios","Indicios de falsedad observados","fdind",null,null,1],
+  ["fdIndOtros","Otros indicios o comprobaciones (uno por línea)","textarea",null,null,1,"Consultado el RUNT de Colombia, sus licencias constan vencidas\nEl pasaporte no presenta sellos de entrada en las fechas de expedición"],
+  ["fdConcl","Conclusión","select",[["falso","documento FALSO O FALSIFICADO"],["integro","documento ÍNTEGRAMENTE FALSO"],["manip","documento auténtico MANIPULADO"]]],
+  ["fdAtenas","Informe de Punto Atenas","select",[["no","No se ha solicitado"],["si","Se envía reportaje y se adjunta su informe"],["pend","Se solicita (pendiente de respuesta)"]]],
+  ["fdInterv","El documento queda","select",[["sobre","intervenido en sobre cerrado y se remite con las diligencias"],["custodia","intervenido y custodiado en dependencias policiales"],["copia","en poder del interesado (se adjunta copia y fotografías)"]]],
+  ["fd384","Además conducía sin haber obtenido nunca permiso (384)","select",[["no","No"],["si","Sí: también 384"]]]
+ ]},
  {t:"Motivo y destino",show:isPrev,po:1,nodict:1,f:[
   ["motivo","Instruidas por (motivo)","text",null,null,1,"presunto delito de robo con fuerza en vivienda"],
   ["autoridad","Autoridad receptora","select",[["gc","Puesto Principal de la Guardia Civil de Llíria"],["fiscm","Fiscalía de Menores de Valencia"],["juz","Juzgado de guardia de Llíria"],["otra","Otra"]]],
@@ -1243,7 +1265,7 @@ const ALL=GROUPS.flatMap(g=>g.f.map(f=>f[0]));
 
 function defaults(){
   return {fechaHechos:todayIso(),fechaInstr:todayIso(),horaInstr:"",juzgado:cfg.juzgado,proc:"JRSD",tipoVeh:"turismo",docTipo:"DNI",medidas:"grua",contraste:"no",cota:"no",sintomas:[],
-    llaves:"quedan en poder del conductor",claseNec:"B",antecedentes:"",anexos:"",condicion:"investigado",autoridad:"gc",envio:"entrega",viaAdm:"si"};
+    llaves:"quedan en poder del conductor",claseNec:"B",antecedentes:"",anexos:"",condicion:"investigado",autoridad:"gc",envio:"entrega",viaAdm:"si",reqOrdena:"det",reqConsulta:"cos",fdTipo:"permiso",fdConcl:"falso",fdAtenas:"no",fdInterv:"sobre",fd384:"no",fdIndicios:[]};
 }
 function apDef(id){
   const s=new Set(d.sintomas||[]);
@@ -1333,6 +1355,10 @@ function fieldHtml(f){
   else if(type==="hidden"){return "";}
   else if(type==="personas"){return `<div class="f w2">${personasHtml()}</div>`;}
   else if(type==="signos"){return `<div class="f w2">${sgHtml()}</div>`;}
+  else if(type==="fdind"){
+    const sel=new Set(d.fdIndicios||[]);
+    ctl=`<div class="checks">${FD_IND.map(([k,t])=>`<label class="${sel.has(k)?"on":""}"><input type="checkbox" data-fdi="${k}" ${sel.has(k)?"checked":""}>${t}</label>`).join("")}</div>`;
+  }
   else if(type==="circs"){
     const sel=circKeys();
     ctl=`<div class="checks">${INSTR_CIRC.map(([k,t])=>`<label class="${sel.has(k)?"on":""}"><input type="checkbox" data-ic="${k}" ${sel.has(k)?"checked":""}>${t}</label>`).join("")}</div>`
@@ -1347,6 +1373,7 @@ function fieldHtml(f){
 }
 function bindForm(){
   bindSg();bindPersonas();
+  $$("#form input[data-fdi]").forEach(c=>c.addEventListener("change",()=>{const S=new Set(d.fdIndicios||[]);c.checked?S.add(c.dataset.fdi):S.delete(c.dataset.fdi);d.fdIndicios=[...S];c.parentElement.classList.toggle("on",c.checked);changed(false);}));
   $$("#form input[data-ic]").forEach(c=>c.addEventListener("change",()=>{const S=circKeys();c.checked?S.add(c.dataset.ic):S.delete(c.dataset.ic);d.instrCirc=[...S];c.parentElement.classList.toggle("on",c.checked);edited.add("instrCirc");changed(false);}));
   const bdc=document.getElementById("bDniCam");if(bdc){bdc.addEventListener("click",e=>{e.preventDefault();$("#fDniCam").click();});$("#bDniGal").addEventListener("click",e=>{e.preventDefault();$("#fDniGal").click();});["#fDniCam","#fDniGal"].forEach(id=>$(id).addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)leerDni(fs);}));}
   $$("#form [data-anx]").forEach(cb=>cb.addEventListener("change",()=>{const cur=new Set(anexosSel());cb.checked?cur.add(cb.dataset.anx):cur.delete(cb.dataset.anx);d.anexosSel=ANEXOS.map(x=>x[0]).filter(k=>cur.has(k));cb.parentElement.classList.toggle("on",cb.checked);changed(false);}));
@@ -1782,7 +1809,7 @@ const DELITO={
 const del=()=>is379()?DELITO["379"]:DELITO[st.sub384];
 const delArt=()=>esMix()?"arts. 379.2 y 384 C.P.":del().art;
 const delCorto=()=>esMix()?DELITO["379"].corto+" y por "+DELITO[st.sub384].corto:del().corto;
-const artCorto=()=>isPrev()?"prevencion":esMix()?"379.2 y 384":is379()?"379.2":"384";
+const artCorto=()=>isPrev()?({prev:"prevencion",fd:"falsedad",req:"requisitoria"})[st.delito]:esMix()?"379.2 y 384":is379()?"379.2":"384";
 function agentes(){return "—"+v(cfg.instrEmpleo)+" con NIP "+v(cfg.instrNip)+" y "+v(cfg.secEmpleo)+" con NIP "+v(cfg.secNip)+"—";}
 function vehDesc(){return (d.tipoVeh||"vehículo")+" marca "+v(d.marca)+", modelo "+v(d.modelo)+", color "+v(d.color)+", con matrícula "+v(d.matricula);}
 function lugar(){return v(d.lugar);}
@@ -1841,7 +1868,7 @@ function D_resumen(){
 function spHtml(D){
   if(D.sp==="portada"&&isPrev()){const p=datosPortadaPrev();
     const box=(l,ls)=>`<div class="pbl" style="color:#111">${l}</div><div class="pbx" style="border-color:#111">${ls.map(rich).join("<br>")}</div>`;
-    return `<div class="portada"><img class="pesc" src="data:image/png;base64,${PLACA_B64}" alt=""><div class="pat" style="color:#111;font-size:44px;line-height:1.05">DILIGENCIAS<br>A PREVENCIÓN</div>
+    return `<div class="portada"><img class="pesc" src="data:image/png;base64,${PLACA_B64}" alt=""><div class="pat" style="color:#111;font-size:44px;line-height:1.05">${tituloPortada().filter(Boolean).join("<br>")}</div>
       <div class="pser">EXPTE Nº ${rich(p.expte)}</div><div class="pser">FECHA: ${rich(p.fecha)}</div><div class="pser">${rich(p.motivo)}</div>
       ${p.boxes.map(([l,ls])=>box(l,ls)).join("")}</div>`;}
   if(D.sp==="portada"){const p=datosPortada();
@@ -1868,8 +1895,7 @@ function spDocx(D,pbStr,imgIdRef){
   const TNR="Times New Roman";const pbk=!!pbStr;
   if(D.sp==="portada"&&isPrev()){const p=datosPortadaPrev();const N="111111";
     let x=pp(imgRun("rIdEsc",PLACA_WH,5.2,imgIdRef.n++),{jc:"center",pb:pbk,af:200});
-    x+=pp(rr("DILIGENCIAS",{f:TNR,b:1,sz:80,c:N}),{jc:"center",af:0});
-    x+=pp(rr("A PREVENCIÓN",{f:TNR,b:1,sz:80,c:N}),{jc:"center",af:120});
+    const tp=tituloPortada().filter(Boolean);tp.forEach((t,i)=>{x+=pp(rr(t,{f:TNR,b:1,sz:80,c:N}),{jc:"center",af:i===tp.length-1?120:0});});
     x+=pp(rr("EXPTE Nº "+p.expte,{f:TNR,b:1,sz:28}),{jc:"center",af:240});
     x+=pp(rr("FECHA: "+p.fecha,{f:TNR,b:1,sz:28}),{jc:"center",af:240});
     x+=pp(rr(p.motivo,{f:TNR,b:1,sz:28}),{jc:"center",af:280});
@@ -1908,7 +1934,7 @@ function spPdf(P,D,L,W,yStart){
   const ctr=(t,font,st,size,col)=>{P.setFont(font,st);P.setFontSize(size);if(col)P.setTextColor(...col);else P.setTextColor(17);P.text(plain(t),105,y,{align:"center"});};
   if(D.sp==="portada"&&isPrev()){const p=datosPortadaPrev();
     const ew=52,eh=ew*PLACA_WH[1]/PLACA_WH[0];P.addImage("data:image/png;base64,"+PLACA_B64,"PNG",105-ew/2,16,ew,eh);y=16+eh+20;
-    ctr("DILIGENCIAS","times","bold",36);y+=13;ctr("A PREVENCIÓN","times","bold",36);y+=10;
+    tituloPortada().filter(Boolean).forEach(t=>{ctr(t,"times","bold",36);y+=13;});y-=3;
     ctr("EXPTE Nº "+p.expte,"times","bold",14);y+=9;ctr("FECHA: "+p.fecha,"times","bold",14);y+=10;
     P.setFont("times","bold");P.setFontSize(14);P.splitTextToSize(plain(p.motivo),W-30).forEach(z=>{P.setTextColor(17);P.text(z,105,y,{align:"center"});y+=6.5;});y+=6;
     p.boxes.forEach(([l,ls])=>{
@@ -1966,7 +1992,7 @@ Se toma la <b>más baja</b> de las dos pruebas evidenciales. Si aplicas la Instr
 const INFO={instr3:INFO_INSTR,tasa2:INFO_INSTR};
 function infoBtn(k){return `<button type="button" class="ibtn" data-info="${k}" aria-label="Más información" title="Más información">i</button>`;}
 function infoBox(k){return `<div class="ibox hidden" data-ibox="${k}">${INFO[k]}</div>`;}
-document.addEventListener("click",e=>{const b=e.target.closest(".ibtn");if(!b)return;e.preventDefault();e.stopPropagation();
+document.addEventListener("click",e=>{const b=e.target.closest(".ibtn[data-info]");if(!b)return;e.preventDefault();e.stopPropagation();
   const box=b.closest(".f,.warnbox")?.querySelector(`[data-ibox="${b.dataset.info}"]`)||document.querySelector(`[data-ibox="${b.dataset.info}"]`);
   if(box)box.classList.toggle("hidden");},true);
 /* ================= Instrucción 3/2006 FGE (tasas inferiores a 0,60 mg/l) ================= */
@@ -2140,6 +2166,8 @@ const FORMAL=[
  [/\bnos (insulta|insult[oó])\b/gi,"insulta a los agentes"],
  [/\bnos (amenaza|amenaz[oó])\b/gi,"amenaza a los agentes"],
  [/\b(le|lo|la|les|los|las) (pedimos|pidimos|requerimos)\b/gi,"los agentes le requieren"],
+ [/\b(le|les) (damos|dimos|hemos dado) el alto\b/gi,"los agentes proceden a darle el alto"],
+ [/\b(damos|dimos|hemos dado) el alto a\b/gi,"los agentes proceden a dar el alto a"],
  [/\b(le|lo|la) identificamos como\b/gi,"se procede a su identificación, resultando ser"],
  [/\b(le|lo|la) identificamos\b/gi,"se procede a su identificación"],
  [/\b(va|iba|camina|caminaba)( andando)? por\b/gi,"transita por"],
@@ -2288,18 +2316,19 @@ function cortoPersona(o){if(o.p)return ((has(o.p.nombre)?up(o.p.nombre):MISS)+(h
 function datosPortadaPrev(){
   const det=isDet();const pri=has(d.nombre)?up(d.nombre)+(has(d.dni)?" "+up(d.dni):""):MISS;
   const impl=det?[pri]:[pri+" ("+cap(condPrin().toLowerCase())+")",...otras().map(cortoPersona)];
-  return {expte:v(d.expte),fecha:fl(d.fechaInstr),motivo:"INSTRUIDAS POR "+up(d.motivo),
-    boxes:[["INSTRUCTORES:",["POLICÍA LOCAL Nº "+v(cfg.instrNip),"POLICÍA LOCAL Nº "+v(cfg.secNip)]],[det?"DETENIDO:":"IMPLICADOS:",impl],["AUTORIDAD RECEPTORA:",[up(autoridadTxt())]]]};
+  return {expte:v(d.expte),fecha:fl(d.fechaInstr),motivo:(isFD()?"INSTRUIDO POR ":"INSTRUIDAS POR ")+up(motivoTxt()),
+    boxes:[["INSTRUCTORES:",["POLICÍA LOCAL Nº "+v(cfg.instrNip),"POLICÍA LOCAL Nº "+v(cfg.secNip)]],[det?"DETENIDO:":"IMPLICADOS:",impl],...(isFD()?[["RESULTADO:",["- FALSEDAD DOCUMENTAL"].concat(d.fd384==="si"?["- CONDUCIR SIN HABER OBTENIDO NUNCA EL PERMISO O LICENCIA"]:[])]]:[]),[isFD()&&d.autoridad==="juz"?"AUTORIDAD JUDICIAL RECEPTORA:":"AUTORIDAD RECEPTORA:",[up(autoridadTxt())]]]};
 }
 function aperturaPrev(){return "---En "+v(cfg.municipio)+", en las dependencias del Cuerpo de la Policía Local, siendo las "+hh(val("horaInstr"))+" horas del día "+fl(d.fechaInstr)+", se procede por la unidad instructora arriba indicada a la práctica de la presente diligencia, para **HACER CONSTAR:**";}
 function P_portada(){const p=datosPortadaPrev();
-  return {id:"portada",n:"Portada",nohdr:1,cover:1,sp:"portada",b:[{k:"center",x:"DILIGENCIAS A PREVENCIÓN"},{k:"kv",l:"EXPTE Nº",x:p.expte},{k:"kv",l:"FECHA",x:p.fecha},{k:"center",x:p.motivo},...p.boxes.map(([l,ls])=>({k:"kv",l:l.replace(/:$/,""),x:ls.join(" / ")}))]};}
+  return {id:"portada",n:"Portada",nohdr:1,cover:1,sp:"portada",b:[{k:"center",x:tituloPortada().filter(Boolean).join(" ")},{k:"kv",l:"EXPTE Nº",x:p.expte},{k:"kv",l:"FECHA",x:p.fecha},{k:"center",x:p.motivo},...p.boxes.map(([l,ls])=>({k:"kv",l:l.replace(/:$/,""),x:ls.join(" / ")}))]};}
 function P_hechos(){
   const L=lineas("hechosPrev");
-  const P=[aperturaPrev(),...(L.length?L.map(t=>"---"+t.replace(/^---/,"")):[MISS])];
+  const auto=isFD()?frasesFD():isReq()?frasesReq():[];
+  const P=[aperturaPrev(),...(L.length?L.map(t=>"---"+t.replace(/^---/,"")):auto.length?[]:[MISS]),...auto.map(t=>"---"+t)];
   frasesActas().forEach(({T,a})=>P.push("---Que asimismo, durante la intervención, "+(has(a.hechos)?a.hechos.replace(/\.$/,"").replace(/^\w/,c=>c.toLowerCase()):MISS)+", por lo que se procedió a levantar acta-denuncia por infracción "+T.grav+" del artículo "+T.art+" de la Ley Orgánica 4/2015, de 30 de marzo, de Protección de la Seguridad Ciudadana, que se tramita por la vía administrativa."));
   P.push(CIERRE);
-  return {id:"hechos",n:"Exposición de los hechos",b:[{k:"title",x:"DILIGENCIA DE EXPOSICIÓN DE LOS HECHOS."},...P.map(x=>({k:"p",x})),{k:"sign",c:["Instructor","Secretario"]}]};
+  return {id:"hechos",n:"Exposición de los hechos",b:[{k:"title",x:isReq()?"DILIGENCIAS INSTRUIDAS POR REQUISITORIA JUDICIAL. DILIGENCIA DE EXPOSICIÓN DE HECHOS.":"DILIGENCIA DE EXPOSICIÓN DE LOS HECHOS."},...P.map(x=>({k:"p",x})),{k:"sign",c:["Instructor","Secretario"]}]};
 }
 function P_ident(){
   const pri="**"+condPrin()+":** "+up(d.nombre)+", "+(d.docTipo||"DNI")+": "+up(d.dni)+", Domicilio: "+up(d.domicilio)+", F. Nacimiento: "+(has(d.fnac)?fl(d.fnac):MISS)+(has(d.lugarNac)?", Nacido/a en: "+up(d.lugarNac):"")+(has(d.padres)?", Hijo/a de: "+up(d.padres):"")+(has(d.telefono)?", Teléfono: "+d.telefono:"")+".";
@@ -2320,11 +2349,14 @@ const DER520=[
  "j) Derecho a solicitar asistencia jurídica gratuita, procedimiento para hacerlo y condiciones para obtenerla.",
  "k) Derecho a ser expresamente informado acerca del plazo máximo legal de la duración de la detención hasta la puesta a disposición de la autoridad judicial, que será el tiempo mínimo imprescindible para la realización de las actuaciones legales necesarias, con un máximo de 72 horas, así como del derecho a solicitar el «Habeas Corpus» como procedimiento por medio del cual puede impugnar la legalidad de su detención."];
 function resumenDetAuto(){const L=lineas("hechosPrev").map(t=>t.replace(/^Que\s+/i,""));if(!L.length)return MISS;let t=L.join(" ");if(t.length>420)t=t.slice(0,420).replace(/\s+\S*$/,"")+"…";return t.charAt(0).toUpperCase()+t.slice(1);}
-function califDet(){if(has(d.califPenal))return d.califPenal;if(isPrev())return MISS;return "presunto delito contra la seguridad vial ("+delArt()+"), por "+delCorto();}
-function indiciosDet(){if(has(d.indicios))return d.indicios;if(isPrev())return MISS;
+function califDet(){if(has(d.califPenal))return d.califPenal;if(isReq())return "Requisitoria judicial";if(isFD())return "presunto delito de falsedad documental (arts. 390 y ss. C.P.)"+(d.fd384==="si"?" y delito contra la seguridad vial (art. 384 C.P.)":"");if(isPrev())return MISS;return "presunto delito contra la seguridad vial ("+delArt()+"), por "+delCorto();}
+function indiciosDet(){if(has(d.indicios))return d.indicios;if(isReq())return "Requisitoria judicial";if(isFD())return "examen del documento por agente con formación en documentoscopia, que detecta indicios de falsedad"+(d.fdAtenas==="si"?", e informe de Punto Atenas":"");if(isPrev())return MISS;
   if(is379()){const t=[d.tasa1,d.tasa2].filter(has).map(tasa);return "sintomatología observada por los agentes y resultado de las pruebas de detección alcohólica"+(t.length?" ("+t.join(" y ")+" mg/l de alcohol en aire espirado)":"");}
   return "consulta de la base de datos de la Dirección General de Tráfico y manifestaciones del propio conductor";}
-function resumenDetTxt(){if(has(d.resumenDet))return d.resumenDet;if(isPrev())return resumenDetAuto();
+function resumenDetTxt(){if(has(d.resumenDet))return d.resumenDet;
+  if(isReq())return "Los agentes proceden a la identificación del detenido y tras consultar en la base de datos consta una requisitoria del "+v(d.reqOrgano)+(has(d.reqNum)?", SIDAJ núm. "+d.reqNum:"")+", ordenando "+reqOrdenaTxt()+".";
+  if(isFD())return "Exhibe "+FD_TIPO[d.fdTipo||"permiso"]+" que, examinado por agente con formación en documentoscopia, resulta ser "+FD_CONC[d.fdConcl||"falso"]+(d.fd384==="si"?", conduciendo además sin haber obtenido nunca permiso o licencia":"")+".";
+  if(isPrev())return resumenDetAuto();
   const veh=[d.marca,d.modelo].filter(has).join(" ")+(has(d.matricula)?" con matrícula "+d.matricula:"");
   return "Conducía el vehículo "+(veh||MISS)+(has(d.lugar)?" por "+d.lugar.replace(/^(la|el)\s+/i,m=>m.toLowerCase()):"")
     +(is379()?", presentando síntomas de haber ingerido bebidas alcohólicas y arrojando en las pruebas de alcoholemia una tasa de "+[d.tasa1,d.tasa2].filter(has).map(tasa).join(" y ")+" mg/l de alcohol en aire espirado.":", "+delCorto().replace(/^conducir\s+(un\s+veh[ií]culo\s+a\s+motor\s+o\s+ciclomotor\s+)?/i,"")+".");}
@@ -2430,19 +2462,69 @@ async function copiaDetenido(compartir){
   if(compartir){try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return;}}catch(e){if(e&&e.name==="AbortError")return;}}
   descargar(blob,name);if(compartir)toast("Se ha descargado: ábrelo y elige Imprimir");
 }
+
+/* ================= falsedad documental y requisitoria ================= */
+const FD_IND=[["alin","divergencias en las alineaciones"],["impr","fallos en los sistemas de impresión"],["fuente","diferencias en la fuente tipográfica utilizada"],["digital","impresión por medios digitales en lugar de la propia del documento auténtico"],["recorte","pre-recorte desigual del soporte"],["seg","ausencia o defecto de las medidas de seguridad (reacción UV, holograma, microimpresión…)"],["cumpl","errores en su cumplimentación con respecto a los documentos indubitados"],["rasg","dígitos rasgados o borrados aparentemente de forma intencionada"],["antidesc","ausencia de las medidas antidescolocado propias del distintivo"]];
+const FD_TIPO={permiso:"el permiso de conducción",pic:"el permiso internacional de conducir",sticker:"el distintivo adherido a la placa de matrícula",seguro:"el certificado de seguro",identidad:"el documento de identidad",circulacion:"el permiso de circulación",otro:"el documento"};
+const FD_CONC={falso:"un documento FALSO O FALSIFICADO",integro:"un documento ÍNTEGRAMENTE FALSO",manip:"un documento auténtico MANIPULADO"};
+function reqOrdenaTxt(){return d.reqOrdena==="otro"?v(d.reqOrdenaOtra):d.reqOrdena==="prision"?"la detención e ingreso en prisión":"la detención y personación";}
+function reqConsultaTxt(){return ({cos:"el C.O.S. (Central Operativa de Servicios) de la Guardia Civil",sip:"las bases de datos policiales",central:"la Central de la Policía Local"})[d.reqConsulta||"cos"];}
+function motivoTxt(){
+  if(has(d.motivo))return d.motivo.trim();
+  if(isFD())return "presunto delito de falsedad documental"+(d.fd384==="si"?" y conducir sin haber obtenido nunca el permiso o licencia":"");
+  if(isReq())return "requisitoria judicial ordenando "+reqOrdenaTxt();
+  return MISS;
+}
+function tituloPortada(){return isFD()?["ATESTADO",""]:isReq()?["DILIGENCIAS","POR REQUISITORIA"]:["DILIGENCIAS","A PREVENCIÓN"];}
+function frasesFD(){
+  const P=[],tipo=FD_TIPO[d.fdTipo||"permiso"],exp=has(d.fdExperto)?"del agente con NIP "+d.fdExperto:"de uno de los agentes";
+  P.push("Que requerido el interesado, exhibe "+tipo+(has(d.fdDesc)?": "+d.fdDesc.trim().replace(/\.$/,""):"")+".");
+  P.push("Que ante las dudas sobre su autenticidad, se solicita la comprobación del mismo por parte "+exp+", quien posee conocimientos, formación y experiencia en materia de documentoscopia y falsedad documental.");
+  const ind=FD_IND.filter(([k])=>(d.fdIndicios||[]).includes(k)).map(([,t])=>t).concat(lineas("fdIndOtros").map(t=>t.replace(/\.$/,"").replace(/^\w/,c=>c.toLowerCase())));
+  P.push("Que dicho documento a primera vista presenta el mismo aspecto formal que los documentos indubitados, si bien examinado con mayor precisión y con los medios técnicos disponibles (lupa de aumento, luz ultravioleta), presenta los siguientes indicios de falsedad e irregularidades: "+(ind.length?ind.join("; "):MISS)+".");
+  P.push("Que por todo ello, y tras comprobar el resto de medidas de seguridad del documento, se llega a la conclusión de que se trata de "+FD_CONC[d.fdConcl||"falso"]+", que para un neófito en la materia pasaría desapercibido como si de un documento genuino se tratase.");
+  if(d.fdAtenas==="si")P.push("Que se envía reportaje fotográfico del documento a Punto Atenas, que emite Informe Técnico Simplificado de Detección de Indicios Falsarios con el resultado de documento falso o falsificado, el cual se adjunta al presente.");
+  if(d.fdAtenas==="pend")P.push("Que se envía reportaje fotográfico del documento a Punto Atenas solicitando Informe Técnico Simplificado de Detección de Indicios Falsarios, quedando pendiente de su remisión.");
+  P.push("Que el documento queda "+({sobre:"intervenido en sobre cerrado, remitiéndose junto con las presentes diligencias",custodia:"intervenido y custodiado en dependencias de la Policía Local a disposición de la Autoridad Judicial",copia:"en poder del interesado, adjuntándose copia y reportaje fotográfico del mismo"})[d.fdInterv||"sobre"]+".");
+  if(d.fd384==="si")P.push("Que consultada la base de datos de la Dirección General de Tráfico, no consta que el conductor haya obtenido nunca permiso o licencia de conducción en España, por lo que conducía un vehículo a motor sin haber obtenido nunca permiso o licencia de conducción (art. 384 del Código Penal).");
+  P.push(isDet()?"Que por todo lo acontecido, se le informa de que se procede a su detención como presunto autor de un delito de falsedad documental"+(d.fd384==="si"?" y de un delito contra la seguridad vial por conducir sin haber obtenido nunca permiso o licencia":"")+", siendo informado de forma clara y comprensible de los derechos que le asisten de conformidad con el artículo 17 de la Constitución Española y 520 de la Ley de Enjuiciamiento Criminal."
+    :"Que por todo ello, se informa al ahora investigado de que se instruye atestado en su contra como presunto autor de un delito de falsedad documental"+(d.fd384==="si"?" y de un delito contra la seguridad vial por conducir sin haber obtenido nunca permiso o licencia":"")+", informándole de sus derechos como investigado no detenido y citándole para juicio rápido.");
+  return P;
+}
+function frasesReq(){
+  return ["Que siendo las "+hh(d.horaHechos)+" horas del día "+fl(d.fechaHechos)+", los agentes, estando realizando las labores propias de su empleo"+(has(d.lugar)?" por "+d.lugar:"")+", proceden a la identificación de "+up(d.nombre)+", con "+(d.docTipo||"DNI")+" núm. "+up(d.dni)+(has(d.lugarNac)?", nacido/a en "+d.lugarNac:"")+(has(d.padres)?", hijo/a de "+d.padres:"")+(has(d.domicilio)?", con domicilio en "+d.domicilio:"")+".",
+    "Que los agentes proceden a consultar antecedentes en "+reqConsultaTxt()+", comunicando que le consta una requisitoria del "+v(d.reqOrgano)+(has(d.reqNum)?", SIDAJ/procedimiento núm. "+d.reqNum:"")+", ordenando "+reqOrdenaTxt()+(has(d.reqVerif)?", comprobándose su vigencia a través de "+d.reqVerif.replace(/\.$/,""):"")+".",
+    ...(has(d.comunicarA)?["Que el ahora detenido solicita que se comunique su detención a "+d.comunicarA.replace(/\.$/,"")+", lo cual se realiza por parte de los agentes."]:[]),
+    "Que los agentes, ante los hechos descritos, proceden a la detención de esta persona, informándole en un primer momento de forma verbal, en un lenguaje sencillo y accesible, de las razones motivadoras de su privación de libertad, así como de los derechos que le asisten de conformidad con lo dispuesto en el artículo 520 de la Ley de Enjuiciamiento Criminal, siendo trasladado a las dependencias policiales para la realización de las presentes diligencias."];
+}
+const GUIA={
+ fd:`<b>Guía rápida · falsedad documental</b><ul>
+<li>Ante la duda, que examine el documento <b>un agente con formación en documentoscopia</b>: lupa, luz UV, alineaciones, impresión, tipografía, medidas de seguridad.</li>
+<li>Haz <b>fotos de los indicios</b> (reportaje fotográfico) y, si puedes, envíalas a <b>Punto Atenas</b> para su informe.</li>
+<li>Comprueba en origen si se puede: DGT/ATEX, EUCARIS, RUNT (Colombia), FVA (seguros Francia), sellos del pasaporte…</li>
+<li><b>Interviene el documento</b> (en sobre cerrado) y deja constancia de dónde queda.</li>
+<li>Si además conduce sin haber obtenido nunca permiso, márcalo: se añade el 384.</li>
+<li>Sin detenido: derechos del investigado no detenido y citación a juicio rápido. Con detenido: derechos del detenido, asistencia jurídica gratuita y copia para el detenido.</li></ul>`,
+ req:`<b>Guía rápida · detención por requisitoria</b><ul>
+<li>Identifica a la persona y consulta en el <b>C.O.S. de la Guardia Civil</b> (o base de datos): anota el <b>órgano judicial</b>, el <b>nº SIDAJ</b> y <b>qué ordena</b>.</li>
+<li>Confirma que la requisitoria <b>sigue en vigor</b> antes de detener.</li>
+<li>Detención: informa verbalmente de los motivos y derechos (art. 520 LECrim) y traslado a dependencias.</li>
+<li>Diligencias: exposición de hechos, <b>detención e información de derechos</b> (calificación e indicios: «Requisitoria judicial»), <b>asistencia jurídica gratuita y Habeas Corpus</b>, <b>reseña de objetos personales</b> y <b>remisión a la Guardia Civil junto con el detenido</b>.</li>
+<li>Entrega al detenido copia de sus derechos y de la asistencia jurídica gratuita.</li></ul>`};
 function diligenciasPrev(){
   const L=[P_portada(),P_hechos(),P_ident()];
   if(isDet())L.push(P_detencion(),P_ajg());
+  else if(isFD()){L.push(C_derechos(val("horaInstr")||nowHm()),C_cedula(val("horaInstr")||nowHm()));}
   [P_lista("objetos","Objetos intervenidos","DILIGENCIA PARA HACER CONSTAR LOS OBJETOS INTERVENIDOS.","---Que durante la intervención se procede a la intervención de los siguientes objetos:","objetos"),
-   isDet()?P_lista("pertenencias","Pertenencias del detenido","DILIGENCIA DE PERTENENCIAS DEL DETENIDO.","---Que el detenido, "+up(d.nombre)+", con "+(d.docTipo||"DNI")+" "+up(d.dni)+", tiene las siguientes pertenencias:","pertenencias"):null,
+   isDet()?P_lista("pertenencias",isReq()?"Reseña de objetos personales":"Pertenencias del detenido",isReq()?"DILIGENCIA RESEÑA DE OBJETOS PERSONALES.":"DILIGENCIA DE PERTENENCIAS DEL DETENIDO.",(isReq()?"---Que se informa al detenido de que todos los objetos personales serán entregados en el Cuartel de la Guardia Civil de Llíria. ":"")+"---Que se procede a revisar los objetos personales que porta el detenido, "+up(d.nombre)+", con "+(d.docTipo||"DNI")+" "+up(d.dni)+", siendo los siguientes:","pertenencias"):null,
    P_fotos()].forEach(x=>{if(x)L.push(x);});
   L.push(P_remision());
   return L;
 }
 function resumenTgPrev(fmt,conDni){
   const per=has(d.nombre)?d.nombre+(conDni&&has(d.dni)?" ("+(d.docTipo||"DNI")+" "+d.dni+")":""):"";
-  const hechos=lineas("hechosPrev").map(t=>t.replace(/^Que\s+/i,"").replace(/^\w/,c=>c.toUpperCase())).join(" ");
-  const tit="DILIGENCIAS A PREVENCIÓN"+(has(d.motivo)?" – "+d.motivo.trim().replace(/^\w/,c=>c.toUpperCase()):"");
+  const hechos=(lineas("hechosPrev").length?lineas("hechosPrev"):isFD()?frasesFD():isReq()?frasesReq().slice(1,2):[]).map(t=>t.replace(/^Que\s+/i,"").replace(/^\w/,c=>c.toUpperCase())).join(" ");
+  const tit=(isFD()?"ATESTADO – FALSEDAD DOCUMENTAL":isReq()?"DETENCIÓN POR REQUISITORIA":"DILIGENCIAS A PREVENCIÓN")+(isReq()?" – "+v(d.reqOrgano)+(has(d.reqNum)?" ("+d.reqNum+")":""):(has(motivoTxt())&&motivoTxt()!==MISS&&!isFD()?" – "+motivoTxt().replace(/^\w/,c=>c.toUpperCase()):""));
   const sit=isDet()?"Con detenido"+(has(d.horaDet)?" (detenido a las "+d.horaDet+" h)":""):"Sin detenido";
   if(fmt==="ficha"){const L=[tit];
     L.push("Fecha y hora: "+(fc(d.fechaHechos)||"")+(has(d.horaHechos)?", "+d.horaHechos+" h":""));
@@ -2632,9 +2714,9 @@ function novIntervencion(){
 function U2(x){return has(x)?String(x).trim().toUpperCase():"";}
 function novLugar(){return has(d.lugar)?U2(sinArt(d.lugar))+". 46160 LLIRIA (VALENCIA)":"";}
 function novActuacion(){
-  if(isPrev()){const P=lineas("hechosPrev").map(t=>/^que\b/i.test(t)?t:"Que "+t);
+  if(isPrev()){const P=(lineas("hechosPrev").length?lineas("hechosPrev"):isFD()?frasesFD():isReq()?frasesReq():[]).map(t=>/^que\b/i.test(t)?t:"Que "+t);
     frasesActas().forEach(({T,a})=>P.push("Que asimismo se levanta acta-denuncia por infracción del art. "+T.art+" de la LO 4/2015 ("+T.n.toLowerCase()+")"+(has(a.hechos)?": "+a.hechos.replace(/\.$/,""):"")+"."));
-    P.push("Que se instruyen diligencias a prevención"+(has(d.motivo)?" por "+d.motivo.trim().replace(/\.$/,""):"")+(has(d.expte)?", nº "+d.expte:"")+", siendo remitidas "+plain(alAut(autoridadTxt()))+".");
+    P.push("Que se instruyen "+(isFD()?"atestado":"diligencias"+(st.delito==="prev"?" a prevención":""))+" por "+motivoTxt().replace(/\.$/,"")+(has(d.expte)?", nº "+d.expte:"")+", siendo remitidas "+plain(alAut(autoridadTxt()))+".");
     return P.join("\n\n");}
   const P=[];const sup=st.supuesto;
   const veh=[d.marca,d.modelo].filter(has).join(" ");
@@ -2702,10 +2784,10 @@ function renderNov(){
 }
 function novTodo(){
   const t={};NOV_BLOCKS.forEach(([k])=>t[k]=$("#nov_"+k).value);
-  return (isPrev()?"NOVEDAD – DILIGENCIAS A PREVENCIÓN":"NOVEDAD – ATESTADO "+artCorto()+" C.P.")+"\n\n"+NOV_BLOCKS.filter(([k])=>t[k].trim()).map(([k,l])=>l.toUpperCase()+":\n"+t[k].trim()).join("\n\n");
+  return (isPrev()?"NOVEDAD – "+tipoTxt(st.delito).toUpperCase():"NOVEDAD – ATESTADO "+artCorto()+" C.P.")+"\n\n"+NOV_BLOCKS.filter(([k])=>t[k].trim()).map(([k,l])=>l.toUpperCase()+":\n"+t[k].trim()).join("\n\n");
 }
 function novDoc(){
-  const B=[{k:"title",x:isPrev()?"NOVEDAD PARA VINFOPOL – DILIGENCIAS A PREVENCIÓN":"NOVEDAD PARA VINFOPOL – ATESTADO "+artCorto()+" C.P."}];
+  const B=[{k:"title",x:isPrev()?"NOVEDAD PARA VINFOPOL – "+tipoTxt(st.delito).toUpperCase():"NOVEDAD PARA VINFOPOL – ATESTADO "+artCorto()+" C.P."}];
   NOV_BLOCKS.forEach(([k,l])=>{const x=$("#nov_"+k).value.trim();if(!x)return;B.push({k:"p",x:"**"+l.toUpperCase()+":**"});x.split(/\n+/).forEach(p=>B.push({k:"p",x:p}));});
   return [{id:"nov",n:"Novedad",nohdr:1,b:B}];
 }
@@ -2987,7 +3069,7 @@ function docsIncluidos(){
   });
   return out;
 }
-function baseName(){if(isPrev())return "Diligencias prevencion "+(has(d.expte)?d.expte.replace(/[^\w-]/g,"-")+" ":"")+(d.fechaHechos||todayIso());return "Atestado "+artCorto().replace(".","-")+" "+(has(d.matricula)?d.matricula.replace(/[^\w-]/g,"")+" ":"")+(d.fechaHechos||todayIso());}
+function baseName(){if(isPrev())return ({prev:"Diligencias prevencion ",fd:"Atestado falsedad documental ",req:"Diligencias requisitoria "})[st.delito]+(has(d.expte)?d.expte.replace(/[^\w-]/g,"-")+" ":"")+(d.fechaHechos||todayIso());return "Atestado "+artCorto().replace(".","-")+" "+(has(d.matricula)?d.matricula.replace(/[^\w-]/g,"")+" ":"")+(d.fechaHechos||todayIso());}
 function limpiaNombre(s){return s.normalize("NFC").replace(/[^\p{L}\p{N} ._-]/gu,"").replace(/\s+/g," ").trim();}
 function archivos(){
   const docs=docsIncluidos();if(!docs.length)return [];
@@ -3222,6 +3304,7 @@ function motivos(){const s=st.supuesto;return {acc:s==="accidente",sin:(d.sintom
 function minEntre(a,b){if(!has(a)||!has(b))return MISS;const f=x=>{const[h,m]=x.split(":").map(Number);return h*60+m;};let n=f(b)-f(a);if(n<0)n+=1440;return String(n);}
 function resumenDerechos(){
   if(has(d.resumenDer))return d.resumenDer;
+  if(isFD())return ("Exhibe "+FD_TIPO[d.fdTipo||"permiso"]+(has(d.fdDesc)?" ("+d.fdDesc.trim().replace(/\.$/,"")+")":"")+", que tras ser examinado resulta ser "+FD_CONC[d.fdConcl||"falso"]+(d.fd384==="si"?", conduciendo además sin haber obtenido nunca permiso o licencia":"")+".").toUpperCase();
   const veh=[d.marca,d.modelo].filter(has).join(" ");
   const base="CONDUCÍA EL VEHÍCULO "+(veh?veh.toUpperCase()+" ":"")+(has(d.matricula)?"CON MATRÍCULA "+d.matricula.toUpperCase():"");
   if(is379())return base+" BAJO LA INFLUENCIA DE BEBIDAS ALCOHÓLICAS"+(has(d.tasa1)?", ARROJANDO EN LAS PRUEBAS DE ALCOHOLEMIA UNAS TASAS DE "+tasa(d.tasa1)+" Y "+tasa(d.tasa2)+" MG/L DE ALCOHOL EN AIRE ESPIRADO":"")+".";
@@ -3273,7 +3356,7 @@ function C_derechos(h){
     {k:"p",x:"Asimismo se le informa por escrito de los siguientes extremos:",ind:1},
     {k:"p",x:"1. Lugar, fecha y hora de la comisión del delito: **EL DÍA "+fh+" A LAS "+hh(d.horaHechos)+" EN "+lugarH+".**"},
     {k:"p",x:"2. Breve resumen de los hechos: **"+resumenDerechos()+"**"},
-    {k:"p",x:"3. Calificación penal provisional de los hechos: DELITO CONTRA LA SEGURIDAD VIAL, POR "+delCorto().toUpperCase()+" ("+delArt().toUpperCase()+")."},
+    {k:"p",x:"3. Calificación penal provisional de los hechos: "+(isFD()?"DELITO DE FALSEDAD DOCUMENTAL (ARTS. 390 Y SS. C.P.)"+(d.fd384==="si"?" Y DELITO CONTRA LA SEGURIDAD VIAL POR CONDUCIR SIN HABER OBTENIDO NUNCA PERMISO O LICENCIA (ART. 384 C.P.)":"")+".":"DELITO CONTRA LA SEGURIDAD VIAL, POR "+delCorto().toUpperCase()+" ("+delArt().toUpperCase()+").")},
     {k:"p",x:"4. Relación de indicios de los que se deduce la participación del investigado en el hecho: **PRESUNTO/A AUTOR/A DEL DELITO.**"},
     {k:"p",x:"Seguidamente el investigado, de conformidad con lo dispuesto en el art. 520 de la LECrim, es informado de los derechos que le asisten y especialmente de los siguientes:"},
     {k:"p",x:"**a) Derecho a guardar silencio no declarando si no quiere, a no contestar alguna o algunas de las preguntas que le formulen, o a manifestar que sólo declarará ante el Juez.**"},
@@ -3505,7 +3588,7 @@ function show(view){
   $("#bHome").classList.toggle("hidden",view==="home");$("#bar").classList.toggle("hidden",view!=="ates");
   window.scrollTo(0,0);
 }
-const OBLIG=new Set(["motivo","hechosPrev","horaDet","folios","expte","fechaHechos","horaHechos","lugar","fechaInstr","horaInstr","juzgado","jrFecha","jrHora","detalle","avisoDe","matricula","marca","modelo","color","propietario","entregadoA","entregadoDni","lugarEst","nombre","dni","fnac","domicilio","permisoClase","claseNec","horaOrient","tasaOrient","hora1","tasa1","hora2","tasa2","horaDet","horaLib","manifiesta","dgtTxt"]);
+const OBLIG=new Set(["hechosPrev","horaDet","folios","expte","fechaHechos","horaHechos","lugar","fechaInstr","horaInstr","juzgado","jrFecha","jrHora","detalle","avisoDe","matricula","marca","modelo","color","propietario","entregadoA","entregadoDni","lugarEst","nombre","dni","fnac","domicilio","permisoClase","claseNec","horaOrient","tasaOrient","hora1","tasa1","hora2","tasa2","horaDet","horaLib","manifiesta","dgtTxt"]);
 const OPCIONAL=new Set(["infArt","resumenDer","sedeJuz","anexosOtros","propFnac","propTel","propDom","campana","lugarAlto","bastidor","propDni","seguro","itv","apObs","folios","anexos","telefonema"]);
 function faltan(){
   const L=[];
@@ -3513,6 +3596,7 @@ function faltan(){
   if(!has(cfg.secNip))L.push(["ag_secNip","NIP del secretario"]);
   GROUPS.forEach(g=>{ if(g.show&&!g.show())return;
     g.f.forEach(f=>{ if(f[4]&&!f[4]())return; if(!OBLIG.has(f[0]))return;
+      if(f[0]==="hechosPrev"&&(isFD()||isReq()))return;
       if(!has(val(f[0])))L.push([f[0],f[1]]); }); });
   return L;
 }
@@ -3559,14 +3643,20 @@ function relatoGuia(){
   }[st.sub384]||"");
 }
 function prevUI(){
-  const p=isPrev();if(!window._relPh)window._relPh=$("#relato").placeholder;
+  const p=isPrev();
+  const gw=$("#guiaBox");if(gw){const g=GUIA[st.delito];gw.innerHTML=g?'<div class="warnbox" style="background:#eef3ff">'+g.replace(/^<b>([^<]*)<\/b>/,'<b>$1</b> <button type="button" class="ibtn" data-guia="1" aria-label="Ver la guía">i</button><div class="gcuerpo hidden">')+'</div></div>':"";
+    const gb=gw.querySelector("[data-guia]");if(gb)gb.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();gw.querySelector(".gcuerpo").classList.toggle("hidden");});}
+  if(isReq()&&st.situacion!=="detenido"){st.situacion="detenido";}
+  $("#chSinDet").classList.toggle("hidden",isReq());if(!window._relPh)window._relPh=$("#relato").placeholder;
   $("#wTipoAtes").classList.toggle("hidden",p);
   $("#t2").textContent=p?"Situación":"Tipo de atestado";
   $("#lblSit").textContent=p?"¿Hay detenido?":"Situación del conductor";
   $("#chSinDet").textContent=p?"Sin detenido":"Investigado no detenido";
   $$('.chips[data-k=situacion] [data-v=detenido]').forEach(b=>b.textContent=p?"Con detenido":"Detenido");
   $("#bAnal").textContent=p?"Pasar a lenguaje policial":"Analizar relato";
-  $("#relato").placeholder=p?"Ej.: Sobre las 17:00 nos llaman de la central porque un chaval va por la calle del Remei con una pistola. Vamos con la patrulla y vemos a dos chavales en el parque del Pare Antoni. Uno se levanta y nos apunta con la pistola. Le decimos que la tire al suelo y dice que es de juguete. La intervenimos y contactamos con la madre, que se hace cargo de él.":relatoGuia();
+  if(isFD()||isReq())$("#lblSit").textContent=isReq()?"Situación (siempre con detenido)":"¿Hay detenido?";
+  if(isFD()||isReq())$("#relato").placeholder=isFD()?"Ej.: Sobre las 16:00 vemos un Kia Picanto negro 9158 DDV que para en mitad del carril en la avenida Blasco Ibáñez. Le damos el alto. Nos enseña una licencia de conducir de Colombia. Comprobamos en la DGT que no tiene permiso en España. (Lo de la falsedad lo rellenas en «Documento y falsedad»)":"Ej.: Sobre las 11:35 identificamos en la calle Duque de Llíria con Colón a Luis Pérez García, DNI 12345678Z. Consultamos en el COS y le consta una requisitoria del Juzgado de Instrucción 46 de Madrid. Pide que avisen a su hermano, que le espera en un BMW en la calle Abriat Canto.";
+  else $("#relato").placeholder=p?"Ej.: Sobre las 17:00 nos llaman de la central porque un chaval va por la calle del Remei con una pistola. Vamos con la patrulla y vemos a dos chavales en el parque del Pare Antoni. Uno se levanta y nos apunta con la pistola. Le decimos que la tire al suelo y dice que es de juguete. La intervenimos y contactamos con la madre, que se hace cargo de él.":relatoGuia();
   $$('#cardOut .tabs [data-t=calle]').forEach(b=>b.classList.toggle("hidden",p));
   ["#lblCont","#expCont"].forEach(q=>{const e=$(q);if(e)e.classList.toggle("hidden",p);});
   const td=$('#cardOut .tabs [data-t=doc]');if(td)td.textContent=p?"Diligencias":"Atestado";
@@ -3663,7 +3753,7 @@ $("#relato").addEventListener("input",saveSession);
 // al cambiar de app o cerrar, se guarda en el acto (sin esperar)
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("#vAtes").classList.contains("hidden"))histGuardar(true);});
 window.addEventListener("pagehide",()=>{if(!$("#vAtes").classList.contains("hidden"))histGuardar(true);});
-function tipoTxt(dl){return dl==="prev"?"Diligencias a prevención":dl==="384"?"Atestado 384":"Atestado 379.2";}
+function tipoTxt(dl){return ({prev:"Diligencias a prevención",fd:"Falsedad documental",req:"Detención por requisitoria","384":"Atestado 384"})[dl]||"Atestado 379.2";}
 function hace(ms){const m=Math.round((Date.now()-ms)/60000);return m<1?"hace un momento":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"el "+fechaHora(ms);}
 function ultimoDe(dl){return Object.values(histAll()).filter(r=>r.data&&r.data.st&&r.data.st.delito===dl).sort((a,b)=>b.mod-a.mod)[0];}
 (function init(){

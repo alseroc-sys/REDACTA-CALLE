@@ -150,7 +150,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v50</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v51</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -1179,7 +1179,7 @@ const drog=()=>st.delito==="379"&&d.sust379==="drogas", alcoh=()=>st.delito==="3
 const SN=[["","Sin marcar"],["si","Sí"],["no","No"]];
 /* esquema del formulario: [id, etiqueta, tipo, opciones|null, visible(), ancho2?, placeholder] */
 const GROUPS=[
- {t:"Datos del atestado",tt:()=>isPrev()?"Datos de las diligencias":"Datos del atestado",po:0,f:[
+ {t:"Datos del atestado",show:()=>!isInf(),tt:()=>isPrev()?"Datos de las diligencias":"Datos del atestado",po:0,f:[
   ["expte","Nº de atestado / expediente","text",null,null,0,"257/25"],
   ["fechaHechos","Fecha de los hechos","date"],
   ["horaHechos","Hora de los hechos","time"],
@@ -1304,7 +1304,7 @@ const GROUPS=[
   ["elemModo","Cómo ha accedido a ellos","text",null,()=>d.elementos==="si",1,"lectura de las diligencias en dependencias"],
   ["elemDeneg","Elementos denegados y motivo","text",null,()=>d.elementos==="si",1,"ninguno"]
  ]},
- {t:"Remisión y entrega",po:7,f:[
+ {t:"Remisión y entrega",show:()=>!isInf(),po:7,f:[
   ["folios","Folios útiles del cuerpo del atestado","number",null,null,0,"12"],
   ["anexosSel","Anexos que se adjuntan","anexos",null,noPrev],
   ["anexosOtros","Otros anexos (separados por comas)","text",null,null,1,"informe del seguro, parte de asistencia médica…"],
@@ -1320,7 +1320,7 @@ const GROUPS=[
   ["infLugar","Lugar","text",null,null,1,"calle Estrella nº 1"],
   ["infFechaH","Fecha del hecho o de la visita","date"],["infHoraH","Hora","time"],
   ["infOrigen","¿Cómo os llega?","select",[["requerimiento","Requerimiento o queja de un ciudadano"],["departamento","Solicitud de un departamento del Ayuntamiento"],["central","Aviso telefónico a la Central"],["e112","Aviso del 112"],["vigilancia","Vigilancia propia (lo veis vosotros)"],["jefatura","Orden de Jefatura"]]],
-  ["infExpte","Nº de expediente o registro (si lo hay)","text",null,()=>["requerimiento","departamento"].includes(d.infOrigen),0,"2024/00007764J"],
+  ["infExpte","Nº de registro o expediente (opcional)","text",null,null,0,"2024/00007764J"],
   ["infDepto","Departamento que lo pide","text",null,()=>d.infOrigen==="departamento",0,"Departamento de Servicios Sociales"],
   ["infRecl","Quién lo pide o avisa (nombre y DNI)","text",null,()=>["requerimiento","central"].includes(d.infOrigen),1,"José Marqués Clemente, con DNI 09320265K"],
   ["infMotivo","Qué se pide o qué se denuncia","text",null,null,1,()=>INF_T[d.infTipo||"libre"].ph],
@@ -1430,7 +1430,7 @@ const GROUPS=[
   ["autoridadOtra","Autoridad receptora (escríbela)","text",null,()=>d.autoridad==="otra",1,"Decanato de los Juzgados de Llíria"],
   ["envio","Forma de envío","select",[["entrega","Se entregan en mano"],["email","Por email (el original se entrega en la Guardia Civil)"]]]
  ]},
- {t:"Exposición de los hechos",show:isPrev,po:2,nodict:1,f:[
+ {t:"Exposición de los hechos",show:()=>isPrev()&&!isInf(),po:2,nodict:1,f:[
   ["hechosPrev","Un párrafo «Que…» por línea","textarea",null,null,1,"Cuenta lo ocurrido en el paso 3 y pulsa «Pasar a lenguaje policial», o escríbelo aquí directamente"]
  ]},
  {t:"Más implicados",tt:()=>(isInf()?"Personas identificadas":"Más implicados")+(personas().length?" ("+personas().length+")":""),show:()=>isPrev()&&!isJidl(),po:4,nodict:1,f:[
@@ -3164,7 +3164,7 @@ function infPl(sg,pl){return infDos()?pl:sg;}
 function infCuando(){return (has(d.infHoraH)?"a las "+hh(d.infHoraH)+" horas del ":"el ")+(has(d.infFechaH)?(d.infFechaH===(d.infFecha||todayIso())?"día arriba indicado":"día "+fl(d.infFechaH)):"día arriba indicado");}
 function infMot(){return has(d.infMotivo)?d.infMotivo.trim().replace(/\.$/,""):MISS;}
 function infOrigenP(){
-  const ex=has(d.infExpte)?" con número de expediente "+d.infExpte.trim():"",rc=has(d.infRecl)?d.infRecl.trim():"";
+  const ex=has(d.infExpte)&&["requerimiento","departamento"].includes(d.infOrigen||"requerimiento")?" con número de expediente "+d.infExpte.trim():"",rc=has(d.infRecl)?d.infRecl.trim():"";
   const lug=has(d.infLugar)?" en "+d.infLugar.trim():"";
   switch(d.infOrigen||"requerimiento"){
     case "departamento":return "Que "+(has(d.infFechaH)?"el día "+fl(d.infFechaH):"recientemente")+" se recibió solicitud del "+(has(d.infDepto)?d.infDepto.trim():"departamento correspondiente")+" del M.I. Ajuntament de Llíria"+ex+", solicitando "+infMot()+lug+".";
@@ -3487,6 +3487,7 @@ function renderOut(force){
 let novEdit={};
 const CODIGOS={det:"3.24-B - DETENIDOS",idp:"3.14-B - IDENTIFICACIÓN PERSONAS",idv:"3.9-B - IDENTIFICACIÓN VEHÍCULOS",dsv:"10.15-B - DELITOS CONTRA LA SEGURIDAD DEL TRÁFICO",dig:"1.21-B - ALCOHOLEMIA - SE REALIZA PRUEBA CON DIGITAL",evi:"1211-B - ALCOHOLEMIA - SE REALIZA PRUEBA CON EVIDENCIAL",pos:"1.23-B - ALCOHOLEMIA RESULTADO POSITIVO"};
 function novIntervencion(){
+  if(isInf()){const n=personas().filter(p=>has(p.nombre)).length;return n?CODIGOS.idp+" ("+n+")":"";}
   if(isPrev()){const c=[];if(isDet())c.push(CODIGOS.det);c.push(CODIGOS.idp);return c.map(x=>x+" ("+(x===CODIGOS.idp?1+personas().filter(p=>has(p.nombre)).length:1)+")").join(", ");}
   const c=[];if(isDet())c.push(CODIGOS.det);c.push(CODIGOS.idp,CODIGOS.idv,CODIGOS.dsv);
   if(alcoh())c.push(CODIGOS.dig,CODIGOS.evi,CODIGOS.pos);
@@ -3494,9 +3495,12 @@ function novIntervencion(){
   return c.map(x=>x+" (1)").join(", ");
 }
 function U2(x){return has(x)?String(x).trim().toUpperCase():"";}
-function novLugar(){return has(d.lugar)?U2(sinArt(d.lugar))+". 46160 LLIRIA (VALENCIA)":"";}
+function novLugar(){if(isInf())return has(d.infLugar)?U2(sinArt(d.infLugar))+". 46160 LLIRIA (VALENCIA)":"";return has(d.lugar)?U2(sinArt(d.lugar))+". 46160 LLIRIA (VALENCIA)":"";}
 function novActuacion(){
-  if(isInf())return "";
+  if(isInf()){const B=infCuerpo().filter(b=>b.k==="p").map(b=>plain(infLimpia(b.x)));
+    const P=B.slice(1).filter(x=>!/^Y para que así conste|^ATT\./.test(x)).map(x=>x.replace(/^- /,"· "));
+    P.push("Que se elabora el correspondiente informe"+(has(d.infExpte)?" (registro "+d.infExpte.trim()+")":"")+(has(d.infAtt)?", dirigido al "+d.infAtt.trim().replace(/^(el|al) /i,""):"")+".");
+    return P.join("\n");}
   if(isPrev()){const P=(lineas("hechosPrev").length?lineas("hechosPrev"):isJidl()?frasesJidl():isFD()?frasesFD():isReq()?frasesReq():[]).map(t=>/^que\b/i.test(t)?t:"Que "+t);
     frasesActas().forEach(({T,a})=>P.push("Que asimismo se levanta acta-denuncia por infracción del art. "+T.art+" de la LO 4/2015 ("+T.n.toLowerCase()+")"+(has(a.hechos)?": "+a.hechos.replace(/\.$/,""):"")+"."));
     if(jiNo())P.push("Que se instruyen diligencias de prevención por presunto "+jiDelitoTxt()+", al no formular el establecimiento denuncia en el momento.");
@@ -3578,10 +3582,10 @@ function renderNov(){
 }
 function novTodo(){
   const t={};NOV_BLOCKS.forEach(([k])=>t[k]=$("#nov_"+k).value);
-  return (isPrev()?"NOVEDAD – "+tipoTxt(st.delito).toUpperCase():"NOVEDAD – ATESTADO "+artCorto()+" C.P.")+"\n\n"+NOV_BLOCKS.filter(([k])=>t[k].trim()).map(([k,l])=>l.toUpperCase()+":\n"+t[k].trim()).join("\n\n");
+  return (isInf()?"NOVEDAD – INFORME":isPrev()?"NOVEDAD – "+tipoTxt(st.delito).toUpperCase():"NOVEDAD – ATESTADO "+artCorto()+" C.P.")+"\n\n"+NOV_BLOCKS.filter(([k])=>t[k].trim()).map(([k,l])=>l.toUpperCase()+":\n"+t[k].trim()).join("\n\n");
 }
 function novDoc(){
-  const B=[{k:"title",x:isPrev()?"NOVEDAD PARA VINFOPOL – "+tipoTxt(st.delito).toUpperCase():"NOVEDAD PARA VINFOPOL – ATESTADO "+artCorto()+" C.P."}];
+  const B=[{k:"title",x:isInf()?"NOVEDAD PARA VINFOPOL – INFORME":isPrev()?"NOVEDAD PARA VINFOPOL – "+tipoTxt(st.delito).toUpperCase():"NOVEDAD PARA VINFOPOL – ATESTADO "+artCorto()+" C.P."}];
   NOV_BLOCKS.forEach(([k,l])=>{const x=$("#nov_"+k).value.trim();if(!x)return;B.push({k:"p",x:"**"+l.toUpperCase()+":**"});x.split(/\n+/).forEach(p=>B.push({k:"p",x:p}));});
   return [{id:"nov",n:"Novedad",nohdr:1,b:B}];
 }
@@ -4534,7 +4538,7 @@ function prevUI(){
   const inf=isInf();$("#lblDocs").textContent=inf?"Documentos del informe":p?"Diligencias, en orden":"Diligencias del atestado, en orden";
   $("#notaCalle").classList.toggle("hidden",inf);$("#chSep").textContent=inf?"Por separado (informe y fotos)":"Por diligencias (un archivo cada una)";
   $("#hintToca").textContent=inf?"Toca cualquier texto del informe":"Toca cualquier texto de una diligencia";
-  $$('#cardOut .tabs [data-t=nov]').forEach(b=>b.classList.toggle("hidden",inf));
+  $$('#cardOut .tabs [data-t=nov]').forEach(b=>b.classList.remove("hidden"));
   if(p&&$$('#cardOut .tabs .on').some(b=>b.classList.contains("hidden"))){const t=$('#cardOut .tabs [data-t=tg]');if(t)t.click();}
 }
 $$(".chips[data-k] .chip").forEach(b=>b.addEventListener("click",()=>{

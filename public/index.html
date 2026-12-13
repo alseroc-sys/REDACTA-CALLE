@@ -150,7 +150,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v55</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v56</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -190,7 +190,7 @@ details.grp .cnt.falta{color:var(--warn)}
         <button class="mop" data-ates="acta" data-actat="danosMun"><b>Daños a bienes municipales</b><span>Accidente con daños: causante y compromiso</span></button>
         <button class="mop" data-ates="acta" data-actat="danosPriv"><b>Daños a propiedad privada</b><span>Causante, perjudicado y compromiso</span></button>
         <button class="mop" data-ates="acta" data-actat="edictal"><b>Acta edictal</b><span>Notificación de privación o pérdida de vigencia del permiso</span></button>
-        <button class="mop" data-ates="acta" data-actat="iedmt"><b>Vehículo con matrícula extranjera</b><span>Impuesto de matriculación (IEDMT)</span></button>
+        <button class="mop" data-ates="acta" data-actat="iedmt"><b>LIE · Matrícula extranjera</b><span>Ley de Impuestos Especiales (impuesto de matriculación)</span></button>
         <button class="mop" data-ates="acta" data-actat="viogen"><b>Protocolo Cero VioGén</b><span>Primer contacto con la víctima (Instrucción 5/2021)</span></button>
         <button class="mop soon" disabled><b>Convivencia y ordenanzas municipales</b><span>Ruidos, molestias vecinales… · Próximamente</span></button>
       </div>
@@ -1189,7 +1189,7 @@ const ACTA_T={
  danosMun:{n:"Daños a bienes municipales",r1:"Causante de los daños",veh:1,fotos:1},
  danosPriv:{n:"Daños a propiedad privada",r1:"Causante de los daños",r2:"Perjudicado",veh:1,fotos:1},
  edictal:{n:"Acta edictal",r1:"Conductor",veh:1},
- iedmt:{n:"Vehículo con matrícula extranjera (IEDMT)",r1:"Conductor",veh:1},
+ iedmt:{n:"LIE · Vehículo con matrícula extranjera",r1:"Conductor",veh:1},
  viogen:{n:"Protocolo Cero VioGén",r1:"Presunto autor",r2:"Víctima",veh:0}
 };
 const acT=()=>ACTA_T[d.acTipo||"lo4"];
@@ -1402,7 +1402,7 @@ const GROUPS=[
   ["edPermJPT","Expedido por la Jefatura de","text",null,()=>d.edInterv!=="no",0,"Valencia"],["edPermFecha","Fecha de expedición","date",null,()=>d.edInterv!=="no"],
   ["edNoMotivo","No se interviene porque","text",null,()=>d.edInterv==="no",1,"no lo porta en ese momento"]
  ]},
- {t:"Matrícula extranjera",show:()=>isActa()&&d.acTipo==="iedmt",ac:()=>true,po:0.2,nodict:1,f:[
+ {t:"Matrícula extranjera (LIE)",show:()=>isActa()&&d.acTipo==="iedmt",ac:()=>true,po:0.2,nodict:1,f:[
   ["iePais","País de la matrícula","text",null,null,0,"Francia"],
   ["ieDias","Permanencia en España superior a","select",[["30","30 días"],["60","60 días"]]],
   ["iePrimera","Fecha de 1ª matriculación","date"],["ieCombustible","Combustible","text",null,null,0,"gasóleo"],
@@ -3392,7 +3392,7 @@ function A_edictal(){
     {k:"p",x:"**Normativa:** Texto Refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial (RDL 6/2015); Reglamento General de Conductores (RD 818/2009); Código Penal (LO 10/1995)."}]};
 }
 function A_iedmt(){
-  return {id:"acta",n:"Acta IEDMT (matrícula extranjera)",folio:1,b:[{k:"title",x:"ACTA DE COMPROBACIÓN DE VEHÍCULO CON MATRÍCULA EXTRANJERA (IMPUESTO ESPECIAL SOBRE DETERMINADOS MEDIOS DE TRANSPORTE)"},
+  return {id:"acta",n:"Acta LIE (matrícula extranjera)",folio:1,b:[{k:"title",x:"ACTA LIE · COMPROBACIÓN DE VEHÍCULO CON MATRÍCULA EXTRANJERA"},{k:"center",x:"Ley 38/1992, de 28 de diciembre, de Impuestos Especiales (Impuesto Especial sobre Determinados Medios de Transporte)"},
     {k:"p",x:"En Llíria (Valencia), siendo las "+hh(d.acHora)+" horas del día "+fl(d.acFecha||todayIso())+", por los Agentes de la Policía Local con "+acNips()+", como actuantes para la práctica de la presente, se hacen constar los extremos siguientes:"},
     {k:"p",x:"Que se procede a la identificación del conductor del vehículo, resultando ser:"},{k:"table",rows:acPersona(acP1())},
     {k:"p",x:"Que el vehículo que conducía resulta ser:"},

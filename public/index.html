@@ -150,7 +150,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v53</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v54</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -4714,6 +4714,7 @@ function nuevaActa(tipo){
   setTimeout(()=>{const el=document.querySelector('#actasList .acta:last-child textarea');if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.focus();}},150);
 }
 function renderActas(){
+  {const c=$("#cardActas");if(c)c.classList.toggle("hidden",isInf()||isActa()||!(Array.isArray(d.actas)&&d.actas.length));}
   const box=$("#actasList");if(!box)return;
   const L=actasDe();
   box.innerHTML=L.length?L.map((a,i)=>{const T=ACTAS[a.tipo];return `<div class="acta" data-i="${i}">
@@ -4822,7 +4823,7 @@ function relatoGuia(){
   }[st.sub384]||"");
 }
 function prevUI(){
-  {const c=$("#cardActas");if(c)c.classList.toggle("hidden",isInf()||isActa());}
+  {const c=$("#cardActas");if(c)c.classList.toggle("hidden",isInf()||isActa()||!(Array.isArray(d.actas)&&d.actas.length));}
   const p=isPrev();
   const gw=$("#guiaBox");if(gw){const g=GUIA[drog()?"379d":st.delito];if(isInf()){if(!has(d.infFecha))d.infFecha=todayIso();if(!has(d.infHora))d.infHora=nowHm();if(!has(d.infFechaH))d.infFechaH=d.infFecha;}gw.innerHTML=g?'<div class="warnbox" style="background:#eef3ff">'+g.replace(/^<b>([^<]*)<\/b>/,'<b>$1</b> <button type="button" class="ibtn" data-guia="1" aria-label="Ver la guía">i</button><div class="gcuerpo hidden">')+'</div></div>':"";
     const gb=gw.querySelector("[data-guia]");if(gb)gb.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();gw.querySelector(".gcuerpo").classList.toggle("hidden");});}

@@ -150,7 +150,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v42</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v43</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -166,6 +166,7 @@ details.grp .cnt.falta{color:var(--warn)}
       <div class="mopts">
         <button class="mop" data-ates="379"><b>Alcoholemia</b><span>Art. 379.2 C.P.</span></button>
         <button class="mop" data-ates="384"><b>Conducir sin permiso</b><span>Art. 384 C.P.</span></button>
+        <button class="mop" data-ates="383"><b>Negativa a las pruebas</b><span>Art. 383 C.P. · con o sin influencia (379.2)</span></button>
         <button class="mop" data-ates="jidl"><b>Hurto en supermercado (delito leve)</b><span>Con denuncia en el momento (Mercadona): juicio inmediato · Sin denuncia (Lidl, Consum…): diligencias</span></button>
         <button class="mop" data-ates="fd"><b>Falsedad documental</b><span>Permisos, stickers, seguros, documentos falsos</span></button>
         <button class="mop soon" disabled><b>Drogas</b><span>Art. 379.2 C.P. · Próximamente</span></button>
@@ -1138,7 +1139,7 @@ const SINT=[["ojos","ojos enrojecidos y brillantes"],["halito","fuerte hálito a
 const SINT_TXT=Object.fromEntries(SINT);
 const SINT_LBL={ojos:"Ojos enrojecidos",halito:"Hálito alcohólico",habla:"Habla pastosa",descoord:"Descoordinación",vertical:"Verticalidad",deamb:"Deambulación titubeante",euforia:"Euforia",somnol:"Somnolencia"};
 
-const is379=()=>st.delito==="379", is384=()=>st.delito==="384", esMix=()=>st.delito==="379"&&st.mix==="si", con384=()=>is384()||esMix(), isDet=()=>st.situacion==="detenido", isPrev=()=>["prev","fd","req","jidl"].includes(st.delito), isJidl=()=>st.delito==="jidl", jiNo=()=>st.delito==="jidl"&&d.jiDenuncia==="no", jiSi=()=>st.delito==="jidl"&&d.jiDenuncia!=="no", isFD=()=>st.delito==="fd", isReq=()=>st.delito==="req", noPrev=()=>!isPrev();
+const is383=()=>st.delito==="383", conc383=()=>st.delito==="383"&&d.negConc==="si", alc=()=>is379()||is383(), is379=()=>st.delito==="379", is384=()=>st.delito==="384", esMix=()=>st.delito==="379"&&st.mix==="si", con384=()=>is384()||esMix(), isDet=()=>st.situacion==="detenido", isPrev=()=>["prev","fd","req","jidl"].includes(st.delito), isJidl=()=>st.delito==="jidl", jiNo=()=>st.delito==="jidl"&&d.jiDenuncia==="no", jiSi=()=>st.delito==="jidl"&&d.jiDenuncia!=="no", isFD=()=>st.delito==="fd", isReq=()=>st.delito==="req", noPrev=()=>!isPrev();
 const SN=[["","Sin marcar"],["si","Sí"],["no","No"]];
 /* esquema del formulario: [id, etiqueta, tipo, opciones|null, visible(), ancho2?, placeholder] */
 const GROUPS=[
@@ -1189,8 +1190,8 @@ const GROUPS=[
   ["padres","Nombre de los padres","text",null,null,0,"Juan y María"],
   ["telefono","Teléfono","tel"],
   ["domicilio","Domicilio","text",null,null,1,"C/ Mayor, 1, Llíria"],
-  ["permisoClase","Permiso: clase","text",null,is379,0,"B"],
-  ["permisoNum","Permiso: número","text",null,is379],
+  ["permisoClase","Permiso: clase","text",null,alc,0,"B"],
+  ["permisoNum","Permiso: número","text",null,alc],
   ["claseNec","Clase de permiso necesaria","text",null,con384,0,"B"]
  ]},
  {t:"Pruebas de alcoholemia",show:is379,f:[
@@ -1206,7 +1207,20 @@ const GROUPS=[
   ["viaAdm","Abrir también la vía administrativa (por si no prospera la penal)","select",[["si","Sí: denuncia administrativa (art. 20 RGC)"],["no","No"]],()=>d.instr3==="si"&&tasaZona(),1],
   ["boletin","Nº del boletín de denuncia","text",null,()=>d.instr3==="si"&&tasaZona()&&d.viaAdm!=="no",0,"062404"]
  ]},
- {t:"Signos y reacciones externas",show:is379,f:[
+ {t:"Negativa a las pruebas (383)",show:is383,f:[
+  ["negSust","Pruebas que se niega a hacer","select",[["alcohol","Alcoholemia"],["drogas","Drogas (saliva)"],["ambas","Alcoholemia y drogas"]]],
+  ["negFase","¿En qué momento se niega?","select",[["orient","A la primera prueba (etilómetro de detección / saliva)"],["evid","Tras dar positivo en la orientativa, al evidencial"],["evid2","A la segunda prueba del evidencial (tras la primera)"],["simula","Simula hacer la prueba (no aporta aire o saliva suficiente)"]]],
+  ["horaOrient","Orientativa: hora","time",null,()=>["evid","evid2"].includes(d.negFase)],["tasaOrient","Orientativa: mg/l","text",null,()=>["evid","evid2"].includes(d.negFase),0,"0,52"],
+  ["hora1","Evidencial 1ª: hora","time",null,()=>d.negFase==="evid2"],["tasa1","Evidencial 1ª: mg/l","text",null,()=>d.negFase==="evid2",0,"0,48"],
+  ["negIntentos","Nº de intentos fallidos","text",null,()=>d.negFase==="simula",0,"5"],
+  ["negHora","Hora de la negativa","time"],
+  ["negVeces","Veces que se le requiere","select",[["3","Tres"],["2","Dos"],["4","Cuatro"],["varias","Varias"]]],
+  ["negManif","Qué dice al negarse (opcional)","text",null,null,1,"que no piensa soplar porque no ha bebido nada"],
+  ["negConc","¿Hay síntomas de que conducía bajo la influencia? (379.2)","select",[["no","No: solo 383"],["si","Sí: 383 + 379.2 en concurso real"]]],
+  ["sintomas","Síntomas","checks",null,conc383],
+  ["cota","COTA: prohibición o retirada","select",[["no","No le consta"],["si","Le consta"]]]
+ ]},
+ {t:"Signos y reacciones externas",show:()=>is379()||conc383(),f:[
   ["signos","","signos"]
  ]},
  {t:"Permiso de conducción (384)",show:con384,f:[
@@ -1315,7 +1329,7 @@ const ALL=GROUPS.flatMap(g=>g.f.map(f=>f[0]));
 
 function defaults(){
   return {fechaHechos:todayIso(),fechaInstr:todayIso(),horaInstr:"",juzgado:cfg.juzgado,proc:"JRSD",tipoVeh:"turismo",docTipo:"DNI",medidas:"grua",contraste:"no",cota:"no",sintomas:[],
-    llaves:"quedan en poder del conductor",claseNec:"B",antecedentes:"",anexos:"",condicion:"investigado",autoridad:"gc",envio:"entrega",viaAdm:"si",reqOrdena:"det",reqConsulta:"cos",jiDenuncia:"si",jiMulti:"no",jiDelito:"hurto",jiEstab:"Mercadona",jiAviso:"central",jiRecupera:"si",jiCacheo:"no",jiAdmite:"nada",jiActaEnt:"si",jiVCalidad:"rep",jiVPerjudicada:"MERCADONA S.A.",fdTipo:"permiso",fdConcl:"falso",fdAtenas:"no",fdInterv:"sobre",fd384:"no",fdIndicios:[]};
+    llaves:"quedan en poder del conductor",claseNec:"B",antecedentes:"",anexos:"",condicion:"investigado",negSust:"alcohol",negFase:"orient",negVeces:"3",negConc:"no",autoridad:"gc",envio:"entrega",viaAdm:"si",reqOrdena:"det",reqConsulta:"cos",jiDenuncia:"si",jiMulti:"no",jiDelito:"hurto",jiEstab:"Mercadona",jiAviso:"central",jiRecupera:"si",jiCacheo:"no",jiAdmite:"nada",jiActaEnt:"si",jiVCalidad:"rep",jiVPerjudicada:"MERCADONA S.A.",fdTipo:"permiso",fdConcl:"falso",fdAtenas:"no",fdInterv:"sobre",fd384:"no",fdIndicios:[]};
 }
 function apDef(id){
   const s=new Set(d.sintomas||[]);
@@ -1341,7 +1355,7 @@ function manifDef(){
   return {nunca:"no haber obtenido nunca el permiso de conducción",puntos:"no poseerlo en vigor",judicial:"no poseerlo"}[st.sub384];
 }
 const ANEXOS=[
- ["prot","protocolos del etilómetro evidencial",is379],
+ ["prot","protocolos del etilómetro evidencial",()=>is379()||(is383()&&["evid2","simula"].includes(d.negFase)&&d.negSust!=="drogas")],
  ["cert","copia del certificado de verificación del etilómetro evidencial",is379],
  ["dgtc","informe de la Dirección General de Tráfico del conductor",()=>true],
  ["dgtv","informe de la Dirección General de Tráfico del vehículo",()=>true],
@@ -1859,10 +1873,15 @@ const DELITO={
  puntos:{corto:"conducir un vehículo a motor o ciclomotor habiendo sufrido la pérdida de vigencia del permiso o licencia por pérdida total de los puntos asignados legalmente",art:"art. 384 C.P.",port:"CONDUCIR CON PÉRDIDA DE VIGENCIA DEL PERMISO POR PÉRDIDA TOTAL DE PUNTOS",res:"(DCSV 384 C.P.)",ttl:"PÉRDIDA DE VIGENCIA DEL PERMISO"},
  judicial:{corto:"conducir un vehículo a motor o ciclomotor tras haber sido privado cautelar o definitivamente del permiso o licencia por decisión judicial",art:"art. 384 C.P.",port:"CONDUCIR TRAS HABER SIDO PRIVADO DEL PERMISO POR DECISIÓN JUDICIAL",res:"(DCSV 384 C.P.)",ttl:"PRIVACIÓN JUDICIAL DEL PERMISO"}
 };
-const del=()=>is379()?DELITO["379"]:DELITO[st.sub384];
-const delArt=()=>esMix()?"arts. 379.2 y 384 C.P.":del().art;
-const delCorto=()=>esMix()?DELITO["379"].corto+" y por "+DELITO[st.sub384].corto:del().corto;
-const artCorto=()=>isPrev()?({prev:"prevencion",jidl:"jidl",fd:"falsedad",req:"requisitoria"})[st.delito]:esMix()?"379.2 y 384":is379()?"379.2":"384";
+function neg383(){const sx=d.negSust||"alcohol";
+  const que=sx==="drogas"?"la presencia de drogas tóxicas, estupefacientes y sustancias psicotrópicas":sx==="ambas"?"las tasas de alcoholemia y la presencia de drogas tóxicas, estupefacientes y sustancias psicotrópicas":"las tasas de alcoholemia";
+  return {corto:"negarse a someterse a las pruebas legalmente establecidas para la comprobación de "+que,art:"art. 383 C.P.",
+    port:"NEGATIVA A SOMETERSE A LAS PRUEBAS DE "+(sx==="drogas"?"DETECCIÓN DE DROGAS":sx==="ambas"?"ALCOHOLEMIA Y DROGAS":"ALCOHOLEMIA"),res:"(DCSV 383 C.P.)",ttl:"NEGATIVA A LAS PRUEBAS"};}
+function infl383(){const sx=d.negSust||"alcohol";return "conducir bajo la influencia de "+(sx==="drogas"?"drogas tóxicas, estupefacientes o sustancias psicotrópicas":sx==="ambas"?"bebidas alcohólicas y de drogas tóxicas, estupefacientes o sustancias psicotrópicas":"bebidas alcohólicas");}
+const del=()=>is383()?neg383():is379()?DELITO["379"]:DELITO[st.sub384];
+const delArt=()=>conc383()?"arts. 383 y 379.2 C.P.":esMix()?"arts. 379.2 y 384 C.P.":del().art;
+const delCorto=()=>conc383()?neg383().corto+" y por "+infl383():esMix()?DELITO["379"].corto+" y por "+DELITO[st.sub384].corto:del().corto;
+const artCorto=()=>isPrev()?({prev:"prevencion",jidl:"jidl",fd:"falsedad",req:"requisitoria"})[st.delito]:is383()?(conc383()?"383 y 379.2":"383"):esMix()?"379.2 y 384":is379()?"379.2":"384";
 function agentes(){return "—"+v(cfg.instrEmpleo)+" con NIP "+v(cfg.instrNip)+" y "+v(cfg.secEmpleo)+" con NIP "+v(cfg.secNip)+"—";}
 function vehDesc(){return (d.tipoVeh||"vehículo")+" marca "+v(d.marca)+", modelo "+v(d.modelo)+", color "+v(d.color)+", con matrícula "+v(d.matricula);}
 function lugar(){return v(d.lugar);}
@@ -1892,12 +1911,13 @@ function datosPortada(){
 }
 function obsTramite(){
   const O384={nunca:"EL CONDUCTOR CONDUCÍA SIN HABER OBTENIDO NUNCA PERMISO O LICENCIA.",puntos:"EL CONDUCTOR CONDUCÍA CON EL PERMISO SIN VIGENCIA POR PÉRDIDA TOTAL DE LOS PUNTOS.",judicial:"EL CONDUCTOR CONDUCÍA ESTANDO PRIVADO DEL PERMISO POR DECISIÓN JUDICIAL."};
+  if(is383())return "EL CONDUCTOR SE NEGÓ A SOMETERSE A LAS PRUEBAS LEGALMENTE ESTABLECIDAS"+(d.negFase==="evid2"?" (SEGUNDA PRUEBA DEL ETILÓMETRO EVIDENCIAL)":d.negFase==="simula"?" (SIMULANDO SOPLAR)":"")+", TRAS SER INFORMADO DE QUE LA NEGATIVA ES CONSTITUTIVA DE DELITO."+(conc383()?" PRESENTABA SÍNTOMAS DE CONDUCIR BAJO LA INFLUENCIA ("+infl383().toUpperCase().replace(/^CONDUCIR BAJO LA INFLUENCIA DE /,"")+").":"");
   if(is379())return "EL CONDUCTOR ARROJÓ UNAS TASAS DE "+tasa(d.tasa1)+" Y "+tasa(d.tasa2)+" MG/L DE ALCOHOL EN AIRE ESPIRADO."+(esMix()?" "+O384[st.sub384]:"");
   return {nunca:"EL CONDUCTOR CONDUCÍA SIN HABER OBTENIDO NUNCA PERMISO O LICENCIA.",puntos:"EL CONDUCTOR CONDUCÍA CON EL PERMISO SIN VIGENCIA POR PÉRDIDA TOTAL DE LOS PUNTOS.",judicial:"EL CONDUCTOR CONDUCÍA ESTANDO PRIVADO DEL PERMISO POR DECISIÓN JUDICIAL."}[st.sub384];
 }
 function datosResumen(){
   const det=isDet();
-  const circ=is379()?"ALCOHOLEMIA POSITIVA":{nunca:"SIN PERMISO DE CONDUCIR",puntos:"PÉRDIDA DE VIGENCIA DEL PERMISO",judicial:"PRIVACIÓN JUDICIAL DEL PERMISO"}[st.sub384];
+  const circ=is383()?"NEGATIVA A LAS PRUEBAS"+(conc383()?" Y CONDUCCIÓN BAJO LA INFLUENCIA":""):is379()?"ALCOHOLEMIA POSITIVA":{nunca:"SIN PERMISO DE CONDUCIR",puntos:"PÉRDIDA DE VIGENCIA DEL PERMISO",judicial:"PRIVACIÓN JUDICIAL DEL PERMISO"}[st.sub384];
   const f=has(d.jrFecha)?d.jrFecha.split("-").reverse().join("-"):MISS;
   return {proc:(d.proc==="JRD"?"JUICIO RÁPIDO CON DETENIDO (JRD)":"JUICIO RÁPIDO SIN DETENIDO (JRSD)"),expte:v(d.expte),fecha:fl(d.fechaInstr),
     campos:[["TIPO DE INFRACCIÓN PENAL:","DELITO CONTRA LA SEGURIDAD VIAL ("+delArt().toUpperCase()+")"],["FECHA DE COMISIÓN DEL HECHO:",fl(d.fechaHechos)],["LUGAR DE COMISIÓN DEL HECHO:",up(sinArt(d.lugar))+". 46160 LLÍRIA (VALENCIA)"]],
@@ -2071,13 +2091,67 @@ function frasesInstr(){
   if(viaAdmOn())P.push("---Que, sin perjuicio de lo anterior, se formula denuncia administrativa por infracción del artículo 20 del Reglamento General de Circulación, de forma que, en caso de no prosperar la vía penal, se continuará por la vía administrativa, según consta en diligencia aparte.");
   return P;
 }
+
+function negRequiere(){
+  const sx=d.negSust||"alcohol";
+  const alcP="la prueba de detección alcohólica en aire espirado mediante etilómetro digital"+(has(cfg.digital)?" "+cfg.digital:"");
+  const droP="la prueba de detección de drogas en saliva mediante dispositivo de detección"+(has(cfg.droga)?" "+cfg.droga:"");
+  return sx==="drogas"?droP:sx==="ambas"?alcP+", así como para "+droP:alcP;
+}
+function negVecesTxt(){return ({"2":"en dos ocasiones","3":"en tres ocasiones","4":"en cuatro ocasiones",varias:"en reiteradas ocasiones"})[d.negVeces||"3"];}
+const APERC383="informándole de forma clara y expresa de su obligación legal de someterse a las pruebas para la detección de alcohol y drogas, conforme al artículo 14 del Texto Refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial, y de que la negativa a someterse a las mismas constituye un delito contra la seguridad vial previsto en el artículo 383 del Código Penal, castigado con pena de prisión de seis meses a un año y privación del derecho a conducir vehículos a motor y ciclomotores por tiempo superior a uno y hasta cuatro años";
+function frases383(){
+  const P=[],sup=st.supuesto,f=d.negFase||"orient";
+  const s=(d.sintomas||[]).map(k=>SINT_TXT[k]);
+  if(conc383()&&s.length)P.push("---Que los agentes se percatan de que el conductor presenta síntomas evidentes de encontrarse bajo la influencia de "+infl383().replace(/^conducir bajo la influencia de /,"")+", tales como "+lista(s)+", según se detalla en el acta de signos que se adjunta.");
+  const por=conc383()&&s.length?"por tal motivo":(sup==="control"?"en el marco del citado control":sup==="accidente"?"al encontrarse implicado en un accidente de circulación":"por tal motivo");
+  const hn=has(d.negHora)?", siendo las "+hh(d.negHora)+" horas":"";
+  const man=has(d.negManif)?", manifestando "+d.negManif.trim().replace(/\.$/,""):"";
+  if(f==="orient"){
+    P.push("---Que "+por+" se le requirió "+negVecesTxt()+" para que se sometiera a "+negRequiere()+", "+APERC383+".");
+    P.push("---Que pese a ello, el conductor se negó de forma reiterada y expresa a realizar la prueba"+hn+man+".");
+  }else if(f==="evid"){
+    P.push("---Que "+por+" se le requirió para la realización de la prueba orientativa de detección alcohólica en aire espirado mediante etilómetro digital"+(has(cfg.digital)?" "+cfg.digital:"")+", siendo las "+hh(d.horaOrient)+" horas, arrojando un resultado positivo de "+tasa(d.tasaOrient)+" mg/l de alcohol en aire espirado.");
+    P.push("---Que seguidamente se le requirió "+negVecesTxt()+" para someterse a las pruebas en el etilómetro evidencial "+v(cfg.evid)+(has(cfg.evidSerie)?", número de serie "+cfg.evidSerie:"")+", "+APERC383+".");
+    P.push("---Que pese a ello, el conductor se negó de forma reiterada y expresa a realizar las pruebas en el etilómetro evidencial"+hn+man+".");
+  }else if(f==="evid2"){
+    P.push("---Que "+por+" se le requirió para la realización de las pruebas de detección alcohólica, arrojando en la prueba orientativa"+(has(d.horaOrient)?" de las "+hh(d.horaOrient)+" horas":"")+" un resultado de "+tasa(d.tasaOrient)+" mg/l y en la primera prueba con el etilómetro evidencial "+v(cfg.evid)+(has(cfg.evidSerie)?", número de serie "+cfg.evidSerie:"")+", a las "+hh(d.hora1)+" horas, un resultado de "+tasa(d.tasa1)+" mg/l de alcohol en aire espirado.");
+    P.push("---Que transcurrido el tiempo reglamentario, se le requirió "+negVecesTxt()+" para realizar la segunda prueba con el etilómetro evidencial, obligatoria conforme al artículo 23 del Reglamento General de Circulación, "+APERC383+".");
+    P.push("---Que pese a ello, el conductor se negó de forma reiterada y expresa a realizar la segunda prueba"+hn+man+".");
+  }else{
+    P.push("---Que "+por+" se le requirió para que se sometiera a "+negRequiere()+", "+APERC383+".");
+    P.push("---Que el conductor, aparentando colaborar, realizó "+(has(d.negIntentos)?d.negIntentos+" intentos":"varios intentos")+(d.negSust==="drogas"?" sin aportar la muestra de saliva necesaria para la validez de la prueba, simulando colaborar,":" sin aportar el volumen de aire necesario para la validez de la prueba, simulando soplar e interrumpiendo la espiración,")+" pese a las instrucciones precisas de los agentes sobre la forma correcta de realizarla y a ser advertido de que dicha conducta equivale a una negativa"+hn+man+(d.negSust!=="drogas"?", constando en los tickets del etilómetro la falta de muestra válida":"")+".");
+  }
+  P.push("---Que el conductor es titular del permiso de conducción de la clase "+v(d.permisoClase)+" y, según la base de datos de la Guardia Civil (COTA), "+(d.cota==="si"?"LE CONSTA":"NO LE CONSTA")+" prohibición o retirada del permiso para conducir vehículos a motor.");
+  P.push("---Que por todo ello el conductor sería presunto autor de un delito contra la seguridad vial del artículo 383 del Código Penal, por "+neg383().corto+(conc383()?", y, a la vista de la sintomatología descrita, de un delito contra la seguridad vial del artículo 379.2, primer inciso, del Código Penal, por "+infl383()+", en concurso real":"")+".");
+  if(isDet())P.push("---Que por ello, siendo las "+hh(d.horaDet)+" horas, se procedió a la detención del conductor como presunto autor de "+(conc383()?"dichos delitos":"dicho delito")+", siendo informado de forma clara y comprensible de los derechos que le asisten conforme a lo establecido en el artículo 520 de la Ley de Enjuiciamiento Criminal.");
+  return P;
+}
+function C_negativa(h){
+  const m=motivos(),sx=d.negSust||"alcohol",f=d.negFase||"orient";
+  return {id:"c_negativa",n:"Acta de requerimiento y negativa a las pruebas",folio:1,b:[
+    {k:"title",x:"ACTA DE REQUERIMIENTO Y NEGATIVA A SOMETERSE A LAS PRUEBAS DE DETECCIÓN DE ALCOHOL Y/O DROGAS.-"},
+    {k:"p",x:encCalle(h,true)+", para hacer constar:"},
+    {k:"p",x:"Que el conductor **D./Dña. "+up(d.nombre)+", CON "+(d.docTipo||"DNI")+". "+up(d.dni)+"**, del vehículo matrícula **"+up(d.matricula)+"**, es requerido para someterse a las pruebas legalmente establecidas por el siguiente motivo:"},
+    {k:"chks",items:[["**Accidente**",m.acc],["**Síntomas evidentes**",m.sin],["**Infracción**",m.inf],["**Control preventivo**",m.con]]},
+    {k:"p",x:"**Pruebas requeridas:**"},
+    {k:"chks",col:1,items:[["Detección alcohólica en aire espirado (etilómetro de detección)",sx!=="drogas"&&f==="orient"],["Pruebas con etilómetro evidencial",sx!=="drogas"&&f==="evid"],["Segunda prueba con etilómetro evidencial",f==="evid2"],["Detección de drogas en saliva",sx!=="alcohol"]]},
+    {k:"p",x:"Que se le informa de forma clara y expresa, "+negVecesTxt()+", de su **OBLIGACIÓN** de someterse a dichas pruebas (art. 14 del Texto Refundido de la Ley sobre Tráfico) y de que **LA NEGATIVA ES CONSTITUTIVA DE DELITO** según el **artículo 383 del Código Penal: \"El conductor que, requerido por un agente de la autoridad, se negare a someterse a las pruebas legalmente establecidas para la comprobación de las tasas de alcoholemia y la presencia de las drogas tóxicas, estupefacientes y sustancias psicotrópicas a que se refieren los artículos anteriores, será castigado con las penas de prisión de seis meses a un año y privación del derecho a conducir vehículos a motor y ciclomotores por tiempo superior a uno y hasta cuatro años.\"**"},
+    {k:"p",x:"Que una vez informado, el conductor:"},
+    {k:"chks",col:1,items:[["**SE NIEGA** de forma expresa a someterse a las pruebas.",f!=="simula"],["**SIMULA** realizar la prueba sin aportar "+(sx==="drogas"?"muestra":"aire")+" suficiente tras "+(has(d.negIntentos)?d.negIntentos:"____")+" intentos, pese a las instrucciones de los agentes.",f==="simula"]]},
+    {k:"p",x:"**Manifestaciones del conductor:** "+(has(d.negManif)?d.negManif.trim():"______________________________________________")},
+    {k:"p",x:"Hora de la negativa: **"+hh(d.negHora)+"** horas."},
+    {k:"chks",items:[["El conductor se niega a firmar la presente acta",false]]},
+    {k:"p",x:"Y para que así conste se extiende la presente acta en el lugar, fecha y hora arriba señalados."},
+    {k:"sign",c:["Conductor/a","Instructor/a","Secretario/a"]}]};
+}
 function D_hechos(){
   const P=[];const sup=st.supuesto;
   P.push("---En "+v(cfg.municipio)+", en las dependencias del Cuerpo de la Policía Local, siendo las "+hh(val("horaInstr"))+" horas del día "+fl(d.fechaInstr)+", el Instructor y Secretario arriba indicados, **HACEN CONSTAR:**");
   const ini="---Que siendo las "+hh(d.horaHechos)+" horas del día "+fl(d.fechaHechos)+", los Agentes de la Policía Local de Llíria que suscriben "+agentes()+" ";
   const servicio="se encontraban prestando servicio ordinario de seguridad ciudadana y tráfico, uniformados y con vehículo rotulado";
   if(sup==="control"){
-    P.push(ini+servicio+", realizando un control preventivo de "+(is379()?"alcoholemia":"vehículos")+" en "+lugar()+(has(d.campana)?(/campa[ñn]a/i.test(d.campana)?", en el marco de la "+d.campana.trim().replace(/^la\s+/i,"").replace(/^campa[ñn]a/i,"campaña"):", en el marco de la campaña «"+d.campana.trim()+"»"):"")+".");
+    P.push(ini+servicio+", realizando un control preventivo de "+(alc()?"alcoholemia":"vehículos")+" en "+lugar()+(has(d.campana)?(/campa[ñn]a/i.test(d.campana)?", en el marco de la "+d.campana.trim().replace(/^la\s+/i,"").replace(/^campa[ñn]a/i,"campaña"):", en el marco de la campaña «"+d.campana.trim()+"»"):"")+".");
     P.push("---Que durante el transcurso del citado control se procedió a dar el alto de forma aleatoria al "+vehDesc()+".");
   }else if(sup==="anomala"||sup==="infraccion"){
     P.push(ini+servicio+", cuando observaron el "+vehDesc()+", que circulaba por "+lugar()+(sup==="anomala"?" de forma anómala":"")+", observándose que "+v(d.detalle)+".");
@@ -2089,7 +2163,8 @@ function D_hechos(){
     P.push(ini+servicio+", realizando funciones propias de su cargo por "+lugar()+", procedieron a dar el alto al "+vehDesc()+(has(d.detalle)?", "+d.detalle:"")+".");
   }
   P.push("---Que requerido el conductor para que exhibiera la documentación personal y la del vehículo, quedó identificado como "+v(d.nombre)+", con "+(d.docTipo||"DNI")+" núm. "+v(d.dni)+" (identificado completamente en diligencia aparte).");
-  if(is379()){
+  if(is383()){frases383().forEach(x=>P.push(x));}
+  else if(is379()){
     const s=(d.sintomas||[]).map(k=>SINT_TXT[k]);
     if(s.length)P.push("---Que los agentes se percatan de que el conductor presenta síntomas evidentes de encontrarse bajo la influencia de bebidas alcohólicas, tales como "+lista(s)+".");
     P.push("---Que "+(s.length?"por tal motivo":(sup==="control"?"en el marco del citado control":"por tal motivo"))+" se le requirió para la realización de una prueba orientativa de detección alcohólica en aire espirado mediante etilómetro digital"+(has(cfg.digital)?" "+cfg.digital:"")+", siendo las "+hh(d.horaOrient)+" horas, arrojando un resultado positivo de "+tasa(d.tasaOrient)+" mg/l.");
@@ -2138,7 +2213,7 @@ function D_ident(){
      [{l:"Nombre y apellidos",x:up(d.nombre),w:2},{l:d.docTipo||"DNI",x:up(d.dni),w:1},{l:"Teléfono",x:vo(d.telefono),w:1}],
      [{l:"Fecha de nacimiento",x:fc(d.fnac)||MISS,w:1},{l:"Lugar de nacimiento",x:upo(d.lugarNac),w:1},{l:"Nombre de los padres",x:upo(d.padres),w:2}],
      [{l:"Domicilio",x:up(d.domicilio),w:4}],
-     [{l:"Permiso: clase",x:is379()?up(d.permisoClase):"CARECE",w:1},{l:"Número",x:is379()?vo(d.permisoNum):(st.sub384==="nunca"?"—":"SIN VIGENCIA"),w:1},{l:"Situación",x:is379()?"EN VIGOR":(st.sub384==="nunca"?"NUNCA OBTENIDO":st.sub384==="puntos"?"PÉRDIDA DE VIGENCIA POR PUNTOS":"PRIVACIÓN JUDICIAL"),w:2}]
+     [{l:"Permiso: clase",x:alc()?up(d.permisoClase):"CARECE",w:1},{l:"Número",x:alc()?vo(d.permisoNum):(st.sub384==="nunca"?"—":"SIN VIGENCIA"),w:1},{l:"Situación",x:alc()?"EN VIGOR":(st.sub384==="nunca"?"NUNCA OBTENIDO":st.sub384==="puntos"?"PÉRDIDA DE VIGENCIA POR PUNTOS":"PRIVACIÓN JUDICIAL"),w:2}]
    ]},
    {k:"p",x:"**---Datos del vehículo:**"},
    {k:"table",rows:[
@@ -2177,7 +2252,7 @@ function D_medidas(){
   const md=d.medidas||"grua"; if(md==="ninguna")return null;
   const veh="del vehículo de la clase "+up(d.tipoVeh)+", marca y modelo "+up(d.marca)+" "+up(d.modelo)+", color "+up(d.color)+", matrícula "+up(d.matricula);
   const quien="el/la conductor/a "+up(d.nombre)+", con DNI/NIE núm. "+up(d.dni);
-  const motivo=is379()?"al haber arrojado su conductor resultado positivo en las pruebas de detección alcohólica":"al no estar su conductor habilitado legalmente para su conducción";
+  const motivo=is383()?"al haberse negado su conductor a someterse a las pruebas legalmente establecidas de detección de alcohol y/o drogas":is379()?"al haber arrojado su conductor resultado positivo en las pruebas de detección alcohólica":"al no estar su conductor habilitado legalmente para su conducción";
   const P=[aperturaVinfo()];
   if(md==="entregado"){
     P.push("---Que al no estar habilitado legalmente "+quien+", para la conducción "+veh+", éste es sometido a las siguientes medidas provisionales:");
@@ -2406,6 +2481,7 @@ const DER520=[
 function resumenDetAuto(){const L=lineas("hechosPrev").map(t=>t.replace(/^Que\s+/i,""));if(!L.length)return MISS;let t=L.join(" ");if(t.length>420)t=t.slice(0,420).replace(/\s+\S*$/,"")+"…";return t.charAt(0).toUpperCase()+t.slice(1);}
 function califDet(){if(has(d.califPenal))return d.califPenal;if(isReq())return "Requisitoria judicial";if(isFD())return "presunto delito de falsedad documental (arts. 390 y ss. C.P.)"+(d.fd384==="si"?" y delito contra la seguridad vial (art. 384 C.P.)":"");if(isPrev())return MISS;return "presunto delito contra la seguridad vial ("+delArt()+"), por "+delCorto();}
 function indiciosDet(){if(has(d.indicios))return d.indicios;if(isReq())return "Requisitoria judicial";if(isFD())return "examen del documento por agente con formación en documentoscopia, que detecta indicios de falsedad"+(d.fdAtenas==="si"?", e informe de Punto Atenas":"");if(isPrev())return MISS;
+  if(is383())return "negativa expresa a someterse a las pruebas legalmente establecidas tras ser requerido e informado de las consecuencias penales"+(conc383()?", y sintomatología observada por los agentes":"");
   if(is379()){const t=[d.tasa1,d.tasa2].filter(has).map(tasa);return "sintomatología observada por los agentes y resultado de las pruebas de detección alcohólica"+(t.length?" ("+t.join(" y ")+" mg/l de alcohol en aire espirado)":"");}
   return "consulta de la base de datos de la Dirección General de Tráfico y manifestaciones del propio conductor";}
 function resumenDetTxt(){if(has(d.resumenDet))return d.resumenDet;
@@ -2414,7 +2490,7 @@ function resumenDetTxt(){if(has(d.resumenDet))return d.resumenDet;
   if(isPrev())return resumenDetAuto();
   const veh=[d.marca,d.modelo].filter(has).join(" ")+(has(d.matricula)?" con matrícula "+d.matricula:"");
   return "Conducía el vehículo "+(veh||MISS)+(has(d.lugar)?" por "+d.lugar.replace(/^(la|el)\s+/i,m=>m.toLowerCase()):"")
-    +(is379()?", presentando síntomas de haber ingerido bebidas alcohólicas y arrojando en las pruebas de alcoholemia una tasa de "+[d.tasa1,d.tasa2].filter(has).map(tasa).join(" y ")+" mg/l de alcohol en aire espirado.":", "+delCorto().replace(/^conducir\s+(un\s+veh[ií]culo\s+a\s+motor\s+o\s+ciclomotor\s+)?/i,"")+".");}
+    +(is383()?", negándose a someterse a las pruebas legalmente establecidas tras ser informado de que la negativa constituye delito"+(conc383()?" y presentando síntomas de conducir bajo la influencia":"")+".":is379()?", presentando síntomas de haber ingerido bebidas alcohólicas y arrojando en las pruebas de alcoholemia una tasa de "+[d.tasa1,d.tasa2].filter(has).map(tasa).join(" y ")+" mg/l de alcohol en aire espirado.":", "+delCorto().replace(/^conducir\s+(un\s+veh[ií]culo\s+a\s+motor\s+o\s+ciclomotor\s+)?/i,"")+".");}
 function P_detencion(){
   const si=k=>d[k]==="si";
   return {id:"detencion",n:"Detención e información de derechos",b:[
@@ -2597,6 +2673,13 @@ const GUIA={
 <li><b>Interviene el documento</b> (en sobre cerrado) y deja constancia de dónde queda.</li>
 <li>Si además conduce sin haber obtenido nunca permiso, márcalo: se añade el 384.</li>
 <li>Sin detenido: derechos del investigado no detenido y citación a juicio rápido. Con detenido: derechos del detenido, asistencia jurídica gratuita y copia para el detenido.</li></ul>`,
+ "383":`<b>Guía rápida · negativa a las pruebas (art. 383)</b><ul>
+<li>Haz el <b>requerimiento claro y expreso</b>, varias veces, y <b>advierte siempre</b> de que negarse es delito (art. 383 C.P.: prisión de 6 meses a 1 año y privación del permiso de 1 a 4 años). Sin esa advertencia, el delito se cae.</li>
+<li>También es negativa <b>negarse a la segunda prueba del evidencial</b> tras dar positivo en la primera, y <b>simular que se sopla</b> sin aportar aire (anota los intentos y guarda los tickets).</li>
+<li><b>Con síntomas</b> (olor, habla, deambulación…): 383 + <b>379.2 primer inciso en concurso real</b>. Rellena el acta de signos con detalle: es la única prueba de la influencia.</li>
+<li><b>Sin síntomas</b>: solo 383.</li>
+<li>Investigado no detenido: derechos del investigado y citación a juicio rápido. Detenido: derechos del detenido, asistencia jurídica gratuita y copia para el detenido.</li>
+<li>Inmoviliza el vehículo: no puede seguir conduciendo.</li></ul>`,
  jidl:`<b>Guía rápida · juicio inmediato por delito leve</b><ul>
 <li><b>¿Te dan la denuncia en el momento?</b> Mercadona sí (el vigilante la trae impresa con el ticket): <b>atestado de juicio inmediato</b>. Lidl, Consum u otros que no la dan en el acto: <b>diligencias a prevención</b> (portada, exposición de hechos, reportaje fotográfico, acta de entrega de lo recuperado y remisión) y la empresa denuncia después.</li>
 <li>En los dos casos puedes <b>hacer las fotos de lo sustraído desde la app</b> y salen dentro del reportaje fotográfico.</li>
@@ -2820,7 +2903,8 @@ const viaAdmOn=()=>is379()&&d.instr3==="si"&&!!tasaZona()&&d.viaAdm!=="no";
 function diligencias(){
   if(isPrev())return diligenciasPrev();
   const L=[D_portada(),D_resumen(),D_hechos(),D_ident()];
-  if(is379()){L.push(C("garantias","Derechos y garantías de las pruebas de alcoholemia"),C("impregnacion","Grado de impregnación alcohólica (etilómetro)"),D_aprec(),R("protocolos","Protocolos del etilómetro evidencial"));if(esMix())L.push(D_dgt());}
+  if(is383()){if((d.negSust||"alcohol")!=="drogas")L.push(C("garantias","Derechos y garantías de las pruebas de alcoholemia"));L.push(C("negativa","Acta de requerimiento y negativa a las pruebas"));if(conc383())L.push(D_aprec());if(["evid2","simula"].includes(d.negFase)&&(d.negSust||"alcohol")!=="drogas")L.push(R("protocolos","Tickets del etilómetro"));}
+  else if(is379()){L.push(C("garantias","Derechos y garantías de las pruebas de alcoholemia"),C("impregnacion","Grado de impregnación alcohólica (etilómetro)"),D_aprec(),R("protocolos","Protocolos del etilómetro evidencial"));if(esMix())L.push(D_dgt());}
   else L.push(D_dgt());
   if(isDet())L.push(P_detencion(),P_ajg(),C("cedula","Cédula de citación"));
   else L.push(C("derechos","Información de derechos al investigado no detenido"),C("ajg","Asistencia jurídica gratuita"),C("cedula","Cédula de citación"));
@@ -2836,7 +2920,7 @@ let excl=new Set();
 function resumenTg(){
   const fmt=($("input[name=tgf]:checked")||{}).value||"ficha"; const conDni=$("#tgDni").checked;
   if(isPrev())return resumenTgPrev(fmt,conDni);
-  const S={control:"Control preventivo"+(is379()?" de alcoholemia":""),anomala:"Conducción anómala",infraccion:"Infracción",accidente:"Accidente de tráfico",rutina:"Alto en servicio"}[st.supuesto];
+  const S={control:"Control preventivo"+(alc()?" de alcoholemia":""),anomala:"Conducción anómala",infraccion:"Infracción",accidente:"Accidente de tráfico",rutina:"Alto en servicio"}[st.supuesto];
   const veh=[cap(d.tipoVeh||""),d.marca,d.modelo,d.color].filter(has).join(" ")+(has(d.matricula)?" – "+d.matricula:"");
   const cond=has(d.nombre)?d.nombre+(conDni&&has(d.dni)?" ("+(d.docTipo||"DNI")+" "+d.dni+")":""):"";
   const sint=(d.sintomas||[]).map(k=>SINT_TXT[k]);
@@ -2844,7 +2928,7 @@ function resumenTg(){
   const cita=(has(d.jrFecha)?"citado a juicio rápido el "+fc(d.jrFecha)+(has(d.jrHora)?" a las "+d.jrHora+" h":"")+(has(d.juzgado)?" (Juzgado nº "+d.juzgado+")":""):"");
   const sit=isDet()?"Detenido"+(has(d.horaDet)?" a las "+d.horaDet+" h":"")+", puesto en libertad"+(cita?" y "+cita:""):"Investigado no detenido"+(cita?", "+cita:"");
   const veh2={grua:"inmovilizado y a depósito con la grúa",entregado:"entregado a "+(has(d.entregadoA)?d.entregadoA:"conductor habilitado"),estacionado:"inmovilizado en el lugar",ninguna:""}[d.medidas||"grua"];
-  const titulo="ATESTADO "+artCorto()+" C.P. – "+(esMix()?"Alcoholemia y sin permiso":is379()?"Alcoholemia":{nunca:"Conducir sin haber obtenido nunca el permiso",puntos:"Conducir con pérdida de vigencia (puntos)",judicial:"Conducir con privación judicial"}[st.sub384]);
+  const titulo="ATESTADO "+artCorto()+" C.P. – "+(is383()?"Negativa a las pruebas"+(conc383()?" y conducción bajo la influencia":""):esMix()?"Alcoholemia y sin permiso":is379()?"Alcoholemia":{nunca:"Conducir sin haber obtenido nunca el permiso",puntos:"Conducir con pérdida de vigencia (puntos)",judicial:"Conducir con privación judicial"}[st.sub384]);
   if(fmt==="ficha"){
     const L=[titulo];
     L.push("Fecha y hora: "+(fc(d.fechaHechos)||"")+(has(d.horaHechos)?", "+d.horaHechos+" h":""));
@@ -2852,7 +2936,8 @@ function resumenTg(){
     L.push("Motivo: "+S+(st.supuesto!=="control"&&has(d.detalle)?" ("+d.detalle+")":""));
     if(veh.trim())L.push("Vehículo: "+veh);
     if(cond)L.push("Conductor: "+cond);
-    if(is379()&&sint.length)L.push("Síntomas: "+sint.join(", "));
+    if((is379()||conc383())&&sint.length)L.push("Síntomas: "+sint.join(", "));
+    if(is383())L.push("Negativa: "+({orient:"a la primera prueba",evid:"al etilómetro evidencial tras orientativa de "+tasa(d.tasaOrient)+" mg/l",evid2:"a la segunda prueba evidencial (1ª: "+tasa(d.tasa1)+" mg/l)",simula:"simula soplar"+(has(d.negIntentos)?" ("+d.negIntentos+" intentos)":"")})[d.negFase||"orient"]+(has(d.negHora)?", a las "+d.negHora+" h":"")+". Informado de que es delito (art. 383).");
     if(prue)L.push("Pruebas: "+prue+(d.contraste==="si"?" · pide contraste":""));
     if(con384())L.push("DGT: "+val("dgtTxt"));
     L.push("Situación: "+sit);
@@ -2863,7 +2948,7 @@ function resumenTg(){
   }
   let p=titulo+". ";
   p+="El "+(fc(d.fechaHechos)||"")+(has(d.horaHechos)?" a las "+d.horaHechos+" h":"")+(has(d.lugar)?", en "+d.lugar:"")+", ";
-  p+={control:"en control preventivo"+(is379()?" de alcoholemia":"")+" se da el alto",anomala:"tras observar una conducción anómala"+(has(d.detalle)?" ("+d.detalle+")":"")+" se da el alto",infraccion:"tras observar una infracción"+(has(d.detalle)?" ("+d.detalle+")":"")+" se da el alto",accidente:"con motivo de un accidente de tráfico"+(has(d.detalle)?" ("+d.detalle+")":"")+" se interviene",rutina:"en servicio se da el alto"}[st.supuesto];
+  p+={control:"en control preventivo"+(alc()?" de alcoholemia":"")+" se da el alto",anomala:"tras observar una conducción anómala"+(has(d.detalle)?" ("+d.detalle+")":"")+" se da el alto",infraccion:"tras observar una infracción"+(has(d.detalle)?" ("+d.detalle+")":"")+" se da el alto",accidente:"con motivo de un accidente de tráfico"+(has(d.detalle)?" ("+d.detalle+")":"")+" se interviene",rutina:"en servicio se da el alto"}[st.supuesto];
   p+=(veh.trim()?" al "+veh:"")+". ";
   if(cond)p+="Conductor: "+cond+". ";
   if(is379()){ if(sint.length)p+="Presenta "+sint.join(", ")+". "; if(prue)p+="Pruebas: "+prue+". "; }
@@ -2972,6 +3057,7 @@ function novIntervencion(){
   if(isPrev()){const c=[];if(isDet())c.push(CODIGOS.det);c.push(CODIGOS.idp);return c.map(x=>x+" ("+(x===CODIGOS.idp?1+personas().filter(p=>has(p.nombre)).length:1)+")").join(", ");}
   const c=[];if(isDet())c.push(CODIGOS.det);c.push(CODIGOS.idp,CODIGOS.idv,CODIGOS.dsv);
   if(is379())c.push(CODIGOS.dig,CODIGOS.evi,CODIGOS.pos);
+  if(is383()&&(d.negSust||"alcohol")!=="drogas")c.push(CODIGOS.dig);
   return c.map(x=>x+" (1)").join(", ");
 }
 function U2(x){return has(x)?String(x).trim().toUpperCase():"";}
@@ -2988,12 +3074,17 @@ function novActuacion(){
   const vehTxt="el vehículo "+(veh?veh+" ":"")+(has(d.matricula)?"con matrícula "+d.matricula:"");
   const h=has(d.horaHechos)?"siendo las "+d.horaHechos+" horas, ":"";
   const lug=has(d.lugar)?" en "+d.lugar:"";
-  if(sup==="control")P.push("Que "+h+"en control preventivo de "+(is379()?"alcoholemia":"vehículos")+lug+", se procede a dar el alto de forma aleatoria a"+vehTxt.replace(/^el/,"l")+".");
+  if(sup==="control")P.push("Que "+h+"en control preventivo de "+(alc()?"alcoholemia":"vehículos")+lug+", se procede a dar el alto de forma aleatoria a"+vehTxt.replace(/^el/,"l")+".");
   else if(sup==="accidente")P.push("Que "+h+"se recibe aviso"+(has(d.avisoDe)?" de "+d.avisoDe:"")+" de un accidente de circulación"+lug+(has(d.detalle)?", "+d.detalle:"")+", siendo uno de los vehículos implicados "+vehTxt+".");
   else if(sup==="anomala"||sup==="infraccion")P.push("Que "+h+"se observa "+vehTxt+" circulando"+lug+(has(d.detalle)?", observándose que "+d.detalle:"")+", por lo que se procede a darle el alto.");
   else P.push("Que "+h+"se procede a dar el alto a"+vehTxt.replace(/^el/,"l")+lug+(has(d.detalle)?", "+d.detalle:"")+".");
   const nom=has(d.nombre)?d.nombre:"el conductor";
-  if(is379()){
+  if(is383()){
+    const s=(d.sintomas||[]).map(k=>SINT_TXT[k]);
+    P.push("Que al entrevistarnos con el conductor, identificado como "+nom+(conc383()&&s.length?", se observa que presenta "+lista(s)+",":",")+" se le requiere "+negVecesTxt()+" para realizar las pruebas de "+({alcohol:"alcoholemia",drogas:"detección de drogas",ambas:"alcoholemia y drogas"})[d.negSust||"alcohol"]+", informándole de que la negativa es constitutiva de delito (art. 383 C.P.).");
+    P.push("Que el conductor "+({orient:"se niega a realizar la prueba",evid:"tras dar "+tasa(d.tasaOrient)+" mg/l en la prueba orientativa, se niega a realizar las pruebas en el etilómetro evidencial",evid2:"tras dar "+tasa(d.tasa1)+" mg/l en la primera prueba del etilómetro evidencial, se niega a realizar la segunda",simula:"simula soplar sin aportar aire suficiente"+(has(d.negIntentos)?" en "+d.negIntentos+" intentos":"")+", lo que equivale a una negativa"})[d.negFase||"orient"]+(has(d.negManif)?", manifestando "+d.negManif.trim().replace(/\.$/,""):"")+".");
+    if(conc383())P.push("Que por la sintomatología que presenta, se instruye también por el art. 379.2 C.P. ("+infl383()+"), en concurso real con el art. 383 C.P.");
+  }else if(is379()){
     const s=(d.sintomas||[]).map(k=>SINT_TXT[k]);
     P.push("Que al entrevistarnos con el conductor, identificado como "+nom+(s.length?", se observa que presenta "+lista(s)+", por lo cual":",")+" se procede a realizarle las correspondientes pruebas de alcoholemia.");
     if(has(d.tasaOrient)||has(d.tasa1))P.push("Que tras realizarle la prueba de aproximación en el etilómetro digital"+(has(d.tasaOrient)?", arroja una tasa de "+tasa(d.tasaOrient)+" mg/l":"")+", por lo que se procede a realizar las pruebas en el etilómetro evidencial, arrojando las siguientes tasas: "+tasa(d.tasa1)+" mg/l"+(has(d.hora1)?" a las "+d.hora1+" horas":"")+" y "+tasa(d.tasa2)+" mg/l"+(has(d.hora2)?" a las "+d.hora2+" horas":"")+".");
@@ -3327,11 +3418,11 @@ function D_tickets(){
   const t="DILIGENCIA DE PROTOCOLOS DE ETILÓMETRO EVIDENCIAL "+String(cfg.evid||"______").toUpperCase()+" CON NÚMERO DE SERIE "+up(cfg.evidSerie)+(has(cfg.evidCem)?" Y NÚMERO DE CEM "+up(cfg.evidCem):(has(cfg.evidCert)?" Y CERTIFICADO DE VERIFICACIÓN "+cfg.evidCert.toUpperCase():""))+".-";
   return {id:"r_protocolos",n:"Protocolos del etilómetro evidencial",b:[{k:"title",x:t},{k:"gap",h:190,x:"Pegar aquí los tickets del etilómetro evidencial"}]};
 }
-function horaCalle(id){return calleHora[id]||(id==="c_impregnacion"?d.hora2:id==="c_garantias"?(d.horaOrient||d.horaHechos):(d.hora2||d.horaHechos))||nowHm();}
+function horaCalle(id){return calleHora[id]||(id==="c_negativa"&&has(d.negHora)?d.negHora:null)||(id==="c_impregnacion"?d.hora2:id==="c_garantias"?(d.horaOrient||d.horaHechos):(d.hora2||d.horaHechos))||nowHm();}
 function docsIncluidos(){
   const todos=diligencias().map(applyOv).map(D=>expFmt==="pdf"&&(D.id==="detencion"||D.id==="ajg")?compacta(D):D);
   if(expCont!=="completo")return todos.filter(D=>!D.calle&&!excl.has(D.id));
-  const fun={c_garantias:C_garantias,c_impregnacion:C_impregnacion,c_derechos:C_derechos,c_cedula:C_cedula};
+  const fun={c_garantias:C_garantias,c_impregnacion:C_impregnacion,c_derechos:C_derechos,c_cedula:C_cedula,c_negativa:C_negativa};
   const out=[];
   todos.forEach(D=>{
     if(!D.calle){if(!excl.has(D.id))out.push(D);return;}
@@ -3635,6 +3726,7 @@ function resumenDerechos(){
   if(isFD())return ("Exhibe "+FD_TIPO[d.fdTipo||"permiso"]+(has(d.fdDesc)?" ("+d.fdDesc.trim().replace(/\.$/,"")+")":"")+", que tras ser examinado resulta ser "+FD_CONC[d.fdConcl||"falso"]+(d.fd384==="si"?", conduciendo además sin haber obtenido nunca permiso o licencia":"")+".").toUpperCase();
   const veh=[d.marca,d.modelo].filter(has).join(" ");
   const base="CONDUCÍA EL VEHÍCULO "+(veh?veh.toUpperCase()+" ":"")+(has(d.matricula)?"CON MATRÍCULA "+d.matricula.toUpperCase():"");
+  if(is383())return base+(conc383()?" PRESENTANDO SÍNTOMAS DE "+infl383().toUpperCase():"")+" Y, REQUERIDO POR LOS AGENTES, SE NEGÓ A SOMETERSE A LAS PRUEBAS LEGALMENTE ESTABLECIDAS TRAS SER INFORMADO DE QUE LA NEGATIVA CONSTITUYE DELITO.";
   if(is379())return base+" BAJO LA INFLUENCIA DE BEBIDAS ALCOHÓLICAS"+(has(d.tasa1)?", ARROJANDO EN LAS PRUEBAS DE ALCOHOLEMIA UNAS TASAS DE "+tasa(d.tasa1)+" Y "+tasa(d.tasa2)+" MG/L DE ALCOHOL EN AIRE ESPIRADO":"")+".";
   return base+" "+{nunca:"SIN HABER OBTENIDO NUNCA PERMISO O LICENCIA DE CONDUCCIÓN.",puntos:"CON EL PERMISO DE CONDUCCIÓN SIN VIGENCIA POR PÉRDIDA TOTAL DE LOS PUNTOS.",judicial:"ESTANDO PRIVADO DEL PERMISO DE CONDUCCIÓN POR DECISIÓN JUDICIAL."}[st.sub384];
 }
@@ -3653,7 +3745,7 @@ function C_garantias(h){
     {k:"p",x:"**6º-** Derecho de contrastar, a petición del interesado, las pruebas para la detección de alcohol o de drogas, que consistirán preferentemente en análisis de sangre, salvo causas excepcionales debidamente justificadas. Cuando la prueba de contraste arroje un resultado **POSITIVO será abonada por el interesado**, siendo el importe el reflejado en la ley de tasas de la Generalitat Valenciana que se encuentre vigente."},
     {k:"p",x:"**7º-** Que la boquilla para realizar la prueba espirada, está perfectamente esterilizada y precintada antes de su uso, siendo desechada después de ser utilizada por una persona."},
     {k:"p",x:"Que una vez leídos y entendidos sus derechos y garantías sobre la prueba de alcoholemia, el conductor manifiesta que:"},
-    {k:"chks",col:1,items:[["Que **SÍ DESEA** someterse a las pruebas de detección alcohólica legalmente establecidas.",false],["Que **SE NIEGA** reiteradas veces a someterse voluntariamente a las pruebas de detección alcohólica legalmente establecidas.",false]]},
+    {k:"chks",col:1,items:[["Que **SÍ DESEA** someterse a las pruebas de detección alcohólica legalmente establecidas.",false],["Que **SE NIEGA** reiteradas veces a someterse voluntariamente a las pruebas de detección alcohólica legalmente establecidas.",is383()]]},
     {k:"p",x:"Y para que así conste firma la presente diligencia de conformidad con la misma en presencia de la Fuerza Actuante en el lugar fecha y hora arriba señalados."},
     {k:"sign",c:["Conductor/a","Instructor/a","Secretario/a"]}]};
 }
@@ -3724,6 +3816,7 @@ function C_cedula(h){
 }
 const CALLE_DOCS=()=>{if(isJidl())return jidlCalleDocs();const der=isDet()?[["c_detencion","Detención e información de derechos (copia para el detenido)",()=>P_detencion()],["c_ajgdoc","Asistencia jurídica gratuita y «Habeas Corpus» (copia para el detenido)",()=>P_ajg()]]
     :[["c_derechos","Información de derechos al investigado no detenido",C_derechos],["c_ajgdoc","Asistencia jurídica gratuita y «Habeas Corpus» (opcional)",()=>P_ajg()]];
+  if(is383())return ((d.negSust||"alcohol")!=="drogas"?[["c_garantias","Derechos y garantías de las pruebas de alcoholemia",C_garantias]]:[]).concat([["c_negativa","Acta de requerimiento y negativa a las pruebas",C_negativa]],der,[["c_cedula","Cédula de citación",C_cedula]]);
   return (is379()?[["c_garantias","Derechos y garantías de las pruebas de alcoholemia",C_garantias],["c_impregnacion","Grado de impregnación alcohólica (etilómetro)",C_impregnacion]]:[]).concat(der,[["c_cedula","Cédula de citación",C_cedula]]);};
 let calleSel={},calleHora={};
 function renderCalle(){
@@ -3964,6 +4057,7 @@ function syncChips(){
 /* texto de ejemplo (guía) del relato según el tipo de atestado */
 function relatoGuia(){
   if(is379())return window._relPh||"";
+  if(is383())return "Ej.: A las 02:15, en control preventivo de alcoholemia en la avenida de Valencia, damos el alto a un Seat León blanco matrícula 1234 ABC. El conductor se llama Pedro Gil Sanz, DNI 11111111H. Le pedimos tres veces que sople en el etilómetro, le explicamos que negarse es delito y aun así se niega. Dice que no ha bebido y que no piensa soplar. Huele a alcohol, tiene los ojos rojos y le cuesta hablar.";
   const ini="Ej.: A las 18:40, en control preventivo en la avenida de Valencia, damos el alto a un Renault Clio gris matrícula 5678 KLM. El conductor se llama Pedro Gil Sanz, DNI 11111111H. ";
   return ini+({
     nunca:"Requerido el permiso, manifiesta que no tiene. Consultada la base de datos de la DGT, no le consta haber obtenido nunca permiso ni licencia de conducción. El vehículo es propiedad de su padre.",
@@ -4033,7 +4127,7 @@ $("#bAnal").addEventListener("click",()=>{
   if(!has(d.horaInstr)&&!edited.has("horaInstr"))d.horaInstr=nowHm();
   const labels={matricula:"Matrícula",marca:"Marca",modelo:"Modelo",color:"Color",nombre:"Nombre",dni:"Documento",lugar:"Lugar",horaHechos:"Hora",tasaOrient:"Orientativa",tasa1:"1ª evidencial",tasa2:"2ª evidencial",sintomas:"Síntomas",propietario:"Propietario",jrFecha:"Fecha citación",detalle:"Qué observasteis",medidas:"Vehículo",telefono:"Teléfono"};
   const keys=Object.keys(labels);
-  $("#found").innerHTML=keys.filter(k=>!(k.startsWith("tasa")||k==="sintomas")||is379()).map(k=>`<span class="${r[k]?"":"no"}">${r[k]?"✓":"–"} ${labels[k]}</span>`).join("");
+  $("#found").innerHTML=keys.filter(k=>!(k.startsWith("tasa")||k==="sintomas")||alc()).map(k=>`<span class="${r[k]?"":"no"}">${r[k]?"✓":"–"} ${labels[k]}</span>`).join("");
   syncChips();renderForm();renderOut();saveSession();
   toast("Relato analizado: revisa los datos");
 });
@@ -4095,7 +4189,7 @@ $("#relato").addEventListener("input",saveSession);
 // al cambiar de app o cerrar, se guarda en el acto (sin esperar)
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("#vAtes").classList.contains("hidden"))histGuardar(true);});
 window.addEventListener("pagehide",()=>{if(!$("#vAtes").classList.contains("hidden"))histGuardar(true);});
-function tipoTxt(dl){return ({prev:"Diligencias a prevención",jidl:"Hurto en establecimiento",fd:"Falsedad documental",req:"Detención por requisitoria","384":"Atestado 384"})[dl]||"Atestado 379.2";}
+function tipoTxt(dl){return ({"383":"Atestado 383",prev:"Diligencias a prevención",jidl:"Hurto en establecimiento",fd:"Falsedad documental",req:"Detención por requisitoria","384":"Atestado 384"})[dl]||"Atestado 379.2";}
 function hace(ms){const m=Math.round((Date.now()-ms)/60000);return m<1?"hace un momento":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"el "+fechaHora(ms);}
 function ultimoDe(dl){return Object.values(histAll()).filter(r=>r.data&&r.data.st&&r.data.st.delito===dl).sort((a,b)=>b.mod-a.mod)[0];}
 (function init(){

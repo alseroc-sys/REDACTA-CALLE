@@ -150,7 +150,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v52</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v53</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -193,7 +193,6 @@ details.grp .cnt.falta{color:var(--warn)}
         <button class="mop" data-ates="acta" data-actat="iedmt"><b>Vehículo con matrícula extranjera</b><span>Impuesto de matriculación (IEDMT)</span></button>
         <button class="mop" data-ates="acta" data-actat="viogen"><b>Protocolo Cero VioGén</b><span>Primer contacto con la víctima (Instrucción 5/2021)</span></button>
         <button class="mop soon" disabled><b>Convivencia y ordenanzas municipales</b><span>Ruidos, molestias vecinales… · Próximamente</span></button>
-        <button class="mop soon" disabled><b>Intervención y depósito de sustancias u objetos</b><span>Próximamente</span></button>
       </div>
     </div>
     <div class="msec">
@@ -4708,7 +4707,7 @@ const ACTAS={
  "37.13":{n:"Daños en bienes públicos o en la vía pública",art:"37.13",grav:"leve",desc:"los daños o el deslucimiento de bienes muebles o inmuebles de uso o servicio público, así como de bienes muebles o inmuebles privados en la vía pública, cuando no constituyan infracción penal",ph:"Qué bien dañó y cómo"}
 };
 const MULTA={leve:"multa de 100 a 600 euros",grave:"multa de 601 a 30.000 euros"};
-function actasDe(){return Array.isArray(d.actas)?d.actas:[];}
+function actasDe(){return !isInf()&&!isActa()&&Array.isArray(d.actas)?d.actas:[];}
 function nuevaActa(tipo){
   d.actas=actasDe().concat([{id:"ac"+Date.now().toString(36),tipo,hechos:"",manif:"",hora:d.horaHechos||"",mencion:true,sustancia:"",cantidad:"",presenta:"",firma:"firma"}]);
   renderActas();renderOut();saveSession();
@@ -4823,6 +4822,7 @@ function relatoGuia(){
   }[st.sub384]||"");
 }
 function prevUI(){
+  {const c=$("#cardActas");if(c)c.classList.toggle("hidden",isInf()||isActa());}
   const p=isPrev();
   const gw=$("#guiaBox");if(gw){const g=GUIA[drog()?"379d":st.delito];if(isInf()){if(!has(d.infFecha))d.infFecha=todayIso();if(!has(d.infHora))d.infHora=nowHm();if(!has(d.infFechaH))d.infFechaH=d.infFecha;}gw.innerHTML=g?'<div class="warnbox" style="background:#eef3ff">'+g.replace(/^<b>([^<]*)<\/b>/,'<b>$1</b> <button type="button" class="ibtn" data-guia="1" aria-label="Ver la guía">i</button><div class="gcuerpo hidden">')+'</div></div>':"";
     const gb=gw.querySelector("[data-guia]");if(gb)gb.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();gw.querySelector(".gcuerpo").classList.toggle("hidden");});}

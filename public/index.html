@@ -142,7 +142,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v32</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v33</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -316,7 +316,7 @@ details.grp .cnt.falta{color:var(--warn)}
         </div>
       </div>
       <div id="outDoc" class="hidden">
-        <div id="detWarn"></div>
+        <div id="instrWarn"></div><div id="detWarn"></div>
         <div id="missWarn"></div>
         <div class="lbl" style="margin-top:0">Diligencias del atestado, en orden</div>
         <div class="dlist" id="dlist"></div>
@@ -1167,7 +1167,10 @@ const GROUPS=[
   ["hora1","Evidencial 1ª: hora","time"],["tasa1","Evidencial 1ª: mg/l","text",null,null,0,"0,70"],
   ["hora2","Evidencial 2ª: hora","time"],["tasa2","Evidencial 2ª: mg/l","text",null,null,0,"0,68"],
   ["contraste","Prueba de contraste (sangre)","select",[["no","No desea"],["si","Sí desea"]]],
-  ["cota","COTA: prohibición o retirada","select",[["no","No le consta"],["si","Le consta"]]]
+  ["cota","COTA: prohibición o retirada","select",[["no","No le consta"],["si","Le consta"]]],
+  ["instr3","Tasa inferior a 0,60: ¿aplicar la Instrucción 3/2006 FGE?","select",[["","No"],["si","Sí: conducía bajo la influencia (379.2, primer inciso)"]],()=>tasaZona()!==null,1],
+  ["instrCirc","Circunstancias que concurren","circs",null,()=>d.instr3==="si",1],
+  ["instrTxt","Explícalo con tus palabras (opcional)","textarea",null,()=>d.instr3==="si",1,"condujo junto a una falla con varias familias, poniendo en peligro a los peatones"]
  ]},
  {t:"Signos y reacciones externas",show:is379,f:[
   ["signos","","signos"]
@@ -1319,6 +1322,11 @@ function fieldHtml(f){
   else if(type==="hidden"){return "";}
   else if(type==="personas"){return `<div class="f w2">${personasHtml()}</div>`;}
   else if(type==="signos"){return `<div class="f w2">${sgHtml()}</div>`;}
+  else if(type==="circs"){
+    const sel=circKeys();
+    ctl=`<div class="checks">${INSTR_CIRC.map(([k,t])=>`<label class="${sel.has(k)?"on":""}"><input type="checkbox" data-ic="${k}" ${sel.has(k)?"checked":""}>${t}</label>`).join("")}</div>`
+      +`<p class="hint" style="margin:6px 0 0">${tasaZona()==="baja"?"Tasa inferior a 0,40 mg/l: la Instrucción solo admite la acción penal en casos excepcionales, con pruebas claras de la influencia. Descríbelo bien.":"Entre 0,40 y 0,60 mg/l la Instrucción hace depender la acusación de estas circunstancias."}</p>`;
+  }
   else if(type==="checks"){
     const sel=new Set(d.sintomas||[]);
     ctl=`<div class="checks">${SINT.map(([k])=>`<label class="${sel.has(k)?"on":""}"><input type="checkbox" data-s="${k}" ${sel.has(k)?"checked":""}>${SINT_LBL[k]}</label>`).join("")}</div>`;
@@ -1328,6 +1336,7 @@ function fieldHtml(f){
 }
 function bindForm(){
   bindSg();bindPersonas();
+  $$("#form input[data-ic]").forEach(c=>c.addEventListener("change",()=>{const S=circKeys();c.checked?S.add(c.dataset.ic):S.delete(c.dataset.ic);d.instrCirc=[...S];c.parentElement.classList.toggle("on",c.checked);edited.add("instrCirc");changed(false);}));
   const bdc=document.getElementById("bDniCam");if(bdc){bdc.addEventListener("click",e=>{e.preventDefault();$("#fDniCam").click();});$("#bDniGal").addEventListener("click",e=>{e.preventDefault();$("#fDniGal").click();});["#fDniCam","#fDniGal"].forEach(id=>$(id).addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)leerDni(fs);}));}
   $$("#form [data-anx]").forEach(cb=>cb.addEventListener("change",()=>{const cur=new Set(anexosSel());cb.checked?cur.add(cb.dataset.anx):cur.delete(cb.dataset.anx);d.anexosSel=ANEXOS.map(x=>x[0]).filter(k=>cur.has(k));cb.parentElement.classList.toggle("on",cb.checked);changed(false);}));
   $$("#form .mic:not(.dnib)").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const box=b.nextElementSibling;if(!box)return;box.classList.remove("hidden");b.classList.add("hidden");const ta=box.querySelector("textarea");ta.focus();}));
@@ -1931,6 +1940,27 @@ function spPdf(P,D,L,W,yStart){
   return y+6;
 }
 
+
+/* ================= Instrucción 3/2006 FGE (tasas inferiores a 0,60 mg/l) ================= */
+const INSTR_CIRC=[["sint","la presencia de síntomas evidentes de encontrarse bajo la influencia de bebidas alcohólicas"],["peligro","una conducción peligrosa o descuidada"],["infr","la comisión de infracciones de tráfico"],["acc","el haber provocado un accidente de circulación"],["danos","la causación de daños materiales a terceros o a bienes públicos"],["riesgo","la puesta en riesgo de otros usuarios de la vía"]];
+function numTasa(x){const n=parseFloat(String(x||"").replace(",","."));return isFinite(n)?n:null;}
+function tasaRef(){const a=[numTasa(d.tasa1),numTasa(d.tasa2)].filter(n=>n!==null);return a.length?Math.min(...a):null;}
+// null: no procede (sin tasa, ≥0,60 o ≤0,25); "media": 0,40–0,60; "baja": 0,25–0,40
+function tasaZona(){if(!is379())return null;const t=tasaRef();if(t===null||t>=0.60||t<=0.25)return null;return t>=0.40?"media":"baja";}
+// las marcadas por el agente; si aún no ha tocado nada, se proponen según el caso
+function circKeys(){if(edited.has("instrCirc"))return new Set(d.instrCirc||[]);const S=new Set(d.instrCirc||[]);
+  if((d.sintomas||[]).length)S.add("sint");if(st.supuesto==="accidente")S.add("acc");if(st.supuesto==="anomala")S.add("peligro");if(st.supuesto==="infraccion")S.add("infr");return S;}
+function circsInstr(){const S=circKeys();return INSTR_CIRC.filter(([k])=>S.has(k)).map(([,t])=>t);}
+function frasesInstr(){
+  if(d.instr3!=="si"||!tasaZona())return [];
+  const t=tasaRef().toFixed(2).replace(".",",");const z=tasaZona();
+  const P=["---Que, si bien la tasa de alcohol en aire espirado obtenida ("+t+" mg/l) no supera la tasa objetiva de 0,60 mg/l prevista en el segundo inciso del artículo 379.2 del Código Penal, los agentes entienden que el conductor circulaba bajo la influencia de bebidas alcohólicas, conducta prevista en el primer inciso del citado artículo, en aplicación de los criterios de la Instrucción 3/2006 de la Fiscalía General del Estado, que "
+    +(z==="media"?"para tasas comprendidas entre 0,40 y 0,60 mg/l en aire espirado hace depender la acusación de las circunstancias concurrentes, tales como los signos o síntomas de embriaguez, la conducción peligrosa o descuidada, la comisión de infracciones o el haber provocado un accidente."
+      :"para tasas inferiores a 0,40 mg/l en aire espirado admite la acción penal en supuestos excepcionales en los que concurran con claridad elementos probatorios de la influencia del alcohol en la conducción.")];
+  const c=circsInstr();
+  P.push("---Que en el presente caso concurren las siguientes circunstancias: "+(c.length?lista(c):MISS)+(has(d.instrTxt)?". "+d.instrTxt.trim().replace(/\.$/,"").replace(/^\w/,x=>x.toUpperCase()):"")+".");
+  return P;
+}
 function D_hechos(){
   const P=[];const sup=st.supuesto;
   P.push("---En "+v(cfg.municipio)+", en las dependencias del Cuerpo de la Policía Local, siendo las "+hh(val("horaInstr"))+" horas del día "+fl(d.fechaInstr)+", el Instructor y Secretario arriba indicados, **HACEN CONSTAR:**");
@@ -1963,6 +1993,7 @@ function D_hechos(){
       P.push(evid);P.push(contr);
     }
     P.push("---Que el conductor es titular del permiso de conducción de la clase "+v(d.permisoClase)+" y, según la base de datos de la Guardia Civil (COTA), "+(d.cota==="si"?"LE CONSTA":"NO LE CONSTA")+" prohibición o retirada del permiso para conducir vehículos a motor.");
+    frasesInstr().forEach(x=>P.push(x));
   }else{
     P.push("---Que requerido el conductor para que exhibiera el permiso de conducción, siendo necesario el de la clase "+v(d.claseNec)+", éste manifestó "+v(val("manifiesta"))+".");
     P.push("---Que se procedió a realizar las pertinentes comprobaciones a través de la base de datos de la Dirección General de Tráfico (DGT), constando que "+v(val("dgtTxt"))+", adjuntándose captura de pantalla en diligencia aparte. Asimismo, se efectuó consulta al Centro Operativo de Tráfico de la Guardia Civil (COTA), donde "+v(val("cotaTxt"))+(has(d.telefonema)?", quedando registrado en el libro de telefonemas con el número "+d.telefonema:"")+".");
@@ -2408,7 +2439,7 @@ function resumenTg(){
   const veh=[cap(d.tipoVeh||""),d.marca,d.modelo,d.color].filter(has).join(" ")+(has(d.matricula)?" – "+d.matricula:"");
   const cond=has(d.nombre)?d.nombre+(conDni&&has(d.dni)?" ("+(d.docTipo||"DNI")+" "+d.dni+")":""):"";
   const sint=(d.sintomas||[]).map(k=>SINT_TXT[k]);
-  const prue=is379()?[has(d.tasaOrient)?"orientativa "+tasa(d.tasaOrient):"",(has(d.tasa1)||has(d.tasa2))?"evidencial "+[d.tasa1,d.tasa2].filter(has).map(tasa).join(" / "):""].filter(Boolean).join(" · ")+(has(d.tasa1)||has(d.tasaOrient)?" mg/l":""):"";
+  const prue=is379()?[has(d.tasaOrient)?"orientativa "+tasa(d.tasaOrient):"",(has(d.tasa1)||has(d.tasa2))?"evidencial "+[d.tasa1,d.tasa2].filter(has).map(tasa).join(" / "):""].filter(Boolean).join(" · ")+(has(d.tasa1)||has(d.tasaOrient)?" mg/l":"")+(d.instr3==="si"&&tasaZona()?" (bajo 0,60: se aplica la Instrucción 3/2006 FGE, influencia)":""):"";
   const cita=(has(d.jrFecha)?"citado a juicio rápido el "+fc(d.jrFecha)+(has(d.jrHora)?" a las "+d.jrHora+" h":"")+(has(d.juzgado)?" (Juzgado nº "+d.juzgado+")":""):"");
   const sit=isDet()?"Detenido"+(has(d.horaDet)?" a las "+d.horaDet+" h":"")+", puesto en libertad"+(cita?" y "+cita:""):"Investigado no detenido"+(cita?", "+cita:"");
   const veh2={grua:"inmovilizado y a depósito con la grúa",entregado:"entregado a "+(has(d.entregadoA)?d.entregadoA:"conductor habilitado"),estacionado:"inmovilizado en el lugar",ninguna:""}[d.medidas||"grua"];
@@ -2518,6 +2549,9 @@ function renderOut(force){
   const cad=is379()&&verifCaducada()?`<div class="warnbox" style="background:#fde7e7;color:#9b1c1c"><b>Atención:</b> la verificación del etilómetro evidencial venció el ${esc(cfg.evidValido)}. Revisa Ajustes antes de usar este atestado.</div>`:"";
   $("#missWarn").innerHTML=cad+(miss?`<div class="warnbox">Faltan datos obligatorios (en amarillo). Pulsa uno para ir a rellenarlo. Los opcionales vacíos quedan en blanco sin marcar.<div class="mchips">${fl2.map(([id,l])=>`<button data-go="${id}">${esc(l)}</button>`).join("")}</div></div>`:"");
   $$("#missWarn [data-go]").forEach(b=>b.addEventListener("click",()=>irA(b.dataset.go)));
+  const iw=$("#instrWarn");if(iw){const z=tasaZona();
+    iw.innerHTML=z&&d.instr3!=="si"?'<div class="warnbox" style="background:#eef3ff"><b>Tasa inferior a 0,60 mg/l.</b> No llega a la tasa objetiva del 379.2. Si el conductor conducía bajo la influencia (síntomas, conducción peligrosa, infracción o accidente), puedes aplicar la <b>Instrucción 3/2006 FGE</b>.<div class="row" style="margin-top:8px"><button class="btn" id="bInstr">Aplicar Instrucción 3/2006</button></div></div>':"";
+    const bi=$("#bInstr");if(bi)bi.addEventListener("click",()=>{d.instr3="si";edited.add("instr3");renderForm();renderOut();saveSession();irA("instr3");});}
   const dw=$("#detWarn");if(dw){const ver=isPrev()&&isDet();
     if(!ver)dw.innerHTML="";else if(!dw.children.length){
       dw.innerHTML='<div class="warnbox" style="background:#fff4d6"><b>Recuerda:</b> hay que <b>entregar copia al detenido</b> de la diligencia de detención e información de derechos (con los elementos esenciales para impugnar la detención) y de la información de asistencia jurídica gratuita y «Habeas Corpus». Imprímela y que firme el recibí.<div class="row" style="margin-top:8px"><button class="btn" id="bCopiaDet">Imprimir copia para el detenido</button><button class="btn sec" id="bCopiaDetDown">Descargar PDF</button></div></div>';
@@ -2559,6 +2593,7 @@ function novActuacion(){
     P.push("Que al entrevistarnos con el conductor, identificado como "+nom+(s.length?", se observa que presenta "+lista(s)+", por lo cual":",")+" se procede a realizarle las correspondientes pruebas de alcoholemia.");
     if(has(d.tasaOrient)||has(d.tasa1))P.push("Que tras realizarle la prueba de aproximación en el etilómetro digital"+(has(d.tasaOrient)?", arroja una tasa de "+tasa(d.tasaOrient)+" mg/l":"")+", por lo que se procede a realizar las pruebas en el etilómetro evidencial, arrojando las siguientes tasas: "+tasa(d.tasa1)+" mg/l"+(has(d.hora1)?" a las "+d.hora1+" horas":"")+" y "+tasa(d.tasa2)+" mg/l"+(has(d.hora2)?" a las "+d.hora2+" horas":"")+".");
     if(d.contraste==="si")P.push("Que el conductor solicita la prueba de contraste mediante análisis de sangre.");
+    if(d.instr3==="si"&&tasaZona())P.push("Que aunque la tasa no supera 0,60 mg/l, se instruye atestado por conducción bajo la influencia de bebidas alcohólicas conforme a la Instrucción 3/2006 FGE, al concurrir "+(circsInstr().length?lista(circsInstr()):"las circunstancias descritas")+".");
   }else{
     P.push("Que requerida la documentación, el conductor, identificado como "+nom+", manifiesta "+val("manifiesta")+".");
     P.push("Que consultada la base de datos de la DGT, consta que "+val("dgtTxt")+".");

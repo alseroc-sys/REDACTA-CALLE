@@ -128,7 +128,16 @@ details.grp .cnt.falta{color:var(--warn)}
 .toast.on{opacity:.92}
 .hidden{display:none!important}
 @media (max-width:520px){.fields{grid-template-columns:1fr}.page{padding:22px 14px}}
+#printArea{display:none}
+.btn.imp{background:#0f7b3f}.btn.imp:active{background:#0b5e30}
+.page .prn{font-family:inherit;font-size:12px;padding:5px 9px;border-radius:8px;border:0;background:#dcf3e4;color:#0b5e30;font-weight:600}
+@page{size:A4;margin:10mm 12mm}
 @media print{
+  body.printing>*:not(#printArea){display:none!important}
+  body.printing #printArea{display:block!important}
+  #printArea .page{border:0;border-radius:0;margin:0;padding:0;page-break-after:always;font-size:11pt;box-shadow:none}
+  #printArea .page:last-child{page-break-after:auto}
+  #printArea .miss{background:none}
   .page .pbtns{display:none!important}
   header,.bar,main>*:not(#vAtes),#vAtes>*:not(#cardOut),#cardOut>*:not(#outDoc),#outDoc>*:not(.pages),.page .cp,.toast{display:none!important}
   body,main{background:#fff;padding:0;margin:0;max-width:none}
@@ -150,7 +159,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v57</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v58</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -320,8 +329,9 @@ details.grp .cnt.falta{color:var(--warn)}
         <div id="calleWarn"></div>
         <div id="calleList"></div>
         <div class="row" style="margin-top:12px">
-          <button class="btn" id="bCalleImp">Imprimir (PDF)</button>
-          <button class="btn sec" id="bCalleDown">Descargar PDF</button>
+          <button class="btn imp" id="bCallePrint">🖨️ Imprimir</button>
+          <button class="btn" id="bCalleImp">📤 Compartir PDF</button>
+          <button class="btn sec" id="bCalleDown">⬇️ Descargar PDF</button>
         </div>
         <div class="pages" id="callePages"></div>
       </div>
@@ -363,8 +373,9 @@ details.grp .cnt.falta{color:var(--warn)}
         <div class="lbl">Cómo enviarlo</div>
         <div class="chips" id="expModo"><button class="chip on" data-v="junto">Todo junto (un archivo)</button><button class="chip" data-v="sep" id="chSep">Por diligencias (un archivo cada una)</button></div>
         <div class="row" style="margin-top:12px">
-          <button class="btn" id="bExpShare">Compartir</button>
-          <button class="btn sec" id="bExpDown">Descargar</button>
+          <button class="btn imp" id="bExpPrint">🖨️ Imprimir</button>
+          <button class="btn" id="bExpShare">📤 Compartir</button>
+          <button class="btn sec" id="bExpDown">⬇️ Descargar</button>
         </div>
         <div class="row" style="margin-top:10px"><button class="btn sec full" id="bEntregado" style="color:#b42318;border-color:#e3a5a0">✔ Caso entregado: borrar sus datos de este móvil</button></div>
         <p class="hint"><span id="hintToca">Toca cualquier texto de una diligencia</span> para corregirlo como en un Word; los cambios pasan al Word y al PDF. Si después cambias un dato en el paso 4, lo que hayas corregido a mano en esa frase no se actualiza (pulsa «Deshacer cambios» para volver al texto automático).</p>
@@ -3796,7 +3807,8 @@ function renderOut(force){
   $$("#dlist input").forEach(cb=>cb.addEventListener("change",()=>{cb.checked?excl.delete(cb.dataset.id):excl.add(cb.dataset.id);renderOut();}));
   const inc=docs.filter(D=>!D.calle&&!excl.has(D.id));
   if(!editando){
-  $("#pages").innerHTML=inc.map((D,i)=>`<div class="page ${D.manual?"manual":""}" data-d="${D.id}">${D.cover?"":`<img class="himg" src="data:image/png;base64,${HDR_B64}" alt="">`}${D.nohdr?"":hdrHtml()}<div class="pbtns"><button class="undo ${D.manual?"":"hidden"}">Deshacer cambios</button><button class="cp" data-id="${D.id}">Copiar texto</button></div>${D.sp?spHtml(D):D.b.map(blockHtml).join("")}${D.cover?"":`<img class="fimg" src="data:image/png;base64,${FTR_B64}" alt="">`}</div>`).join("");
+  $("#pages").innerHTML=inc.map((D,i)=>`<div class="page ${D.manual?"manual":""}" data-d="${D.id}">${D.cover?"":`<img class="himg" src="data:image/png;base64,${HDR_B64}" alt="">`}${D.nohdr?"":hdrHtml()}<div class="pbtns"><button class="undo ${D.manual?"":"hidden"}">Deshacer cambios</button><button class="prn" data-id="${D.id}">🖨️ Esta hoja</button><button class="cp" data-id="${D.id}">Copiar texto</button></div>${D.sp?spHtml(D):D.b.map(blockHtml).join("")}${D.cover?"":`<img class="fimg" src="data:image/png;base64,${FTR_B64}" alt="">`}</div>`).join("");
+  $$("#pages .prn").forEach(b=>b.addEventListener("click",()=>{const pg=b.closest(".page");imprimirNodos([pg]);}));
   $$("#pages .cp").forEach(b=>b.addEventListener("click",()=>{const D=diligencias().map(applyOv).find(x=>x.id===b.dataset.id);copiar(dilText(D),"Diligencia copiada");}));
   bindPages();
   }
@@ -3810,7 +3822,8 @@ function renderOut(force){
     const bi=$("#bInstr");if(bi)bi.addEventListener("click",()=>{d.instr3="si";edited.add("instr3");renderForm();renderOut();saveSession();irA("instr3");});}
   const dw=$("#detWarn");if(dw){const ver=isDet();
     if(!ver)dw.innerHTML="";else if(!dw.children.length){
-      dw.innerHTML='<div class="warnbox" style="background:#fff4d6"><b>Recuerda:</b> hay que <b>entregar copia al detenido</b> de la diligencia de detención e información de derechos (con los elementos esenciales para impugnar la detención) y de la información de asistencia jurídica gratuita y «Habeas Corpus». Imprímela y que firme el recibí.<div class="row" style="margin-top:8px"><button class="btn" id="bCopiaDet">Imprimir copia para el detenido</button><button class="btn sec" id="bCopiaDetDown">Descargar PDF</button></div></div>';
+      dw.innerHTML='<div class="warnbox" style="background:#fff4d6"><b>Recuerda:</b> hay que <b>entregar copia al detenido</b> de la diligencia de detención e información de derechos (con los elementos esenciales para impugnar la detención) y de la información de asistencia jurídica gratuita y «Habeas Corpus». Imprímela y que firme el recibí.<div class="row" style="margin-top:8px"><button class="btn imp" id="bCopiaDetPrint">🖨️ Imprimir copia para el detenido</button><button class="btn sec" id="bCopiaDet">📤 Compartir PDF</button><button class="btn sec" id="bCopiaDetDown">⬇️ PDF</button></div></div>';
+      $("#bCopiaDetPrint").addEventListener("click",()=>imprimirDocs([P_detencion(),P_ajg()].map(applyOv)));
       $("#bCopiaDet").addEventListener("click",()=>copiaDetenido(true));$("#bCopiaDetDown").addEventListener("click",()=>copiaDetenido(false));}}
   if(!edited.has("tg"))$("#tg").value=resumenTg();
   renderNov();
@@ -4951,6 +4964,24 @@ $("#bDocxNov").addEventListener("click",()=>compartirArchivo(buildDocx(novDoc())
 ["expCont"].forEach(k=>$$("#"+k+" .chip").forEach(b=>b.addEventListener("click",()=>{$$("#"+k+" .chip").forEach(x=>x.classList.toggle("on",x===b));expCont=b.dataset.v;})));
 ["expFmt","expModo","expHdr"].forEach(k=>$$("#"+k+" .chip").forEach(b=>b.addEventListener("click",()=>{$$("#"+k+" .chip").forEach(x=>x.classList.toggle("on",x===b));if(k==="expFmt"){expFmt=b.dataset.v;$("#wHdr").classList.toggle("hidden",expFmt!=="docx");}else if(k==="expModo")expModo=b.dataset.v;else expHdr=b.dataset.v;})));
 $("#bExpShare").addEventListener("click",()=>exportar(true));
+/* ===== Imprimir directo (diálogo de impresión del móvil) ===== */
+function paginaHtml(D){return `<div class="page"><img class="himg" src="data:image/png;base64,${HDR_B64}" alt="">${D.nohdr?"":hdrHtml()}${D.b.map((b,i)=>blockHtml(b,i)).join("")}</div>`;}
+function imprimirHtml(html){
+  let a=$("#printArea");if(!a){a=document.createElement("div");a.id="printArea";document.body.appendChild(a);}
+  a.innerHTML=html;$$("#printArea .pbtns,#printArea .cp,#printArea .prn,#printArea .undo").forEach(e=>e.remove());
+  $$("#printArea [contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));
+  document.body.classList.add("printing");
+  const fin=()=>{document.body.classList.remove("printing");a.innerHTML="";window.removeEventListener("afterprint",fin);};
+  window.addEventListener("afterprint",fin);
+  setTimeout(()=>{try{window.print();}catch(e){fin();toast("Este navegador no deja imprimir: usa Compartir PDF");return;}
+    setTimeout(()=>{if(document.body.classList.contains("printing")&&!matchMedia("print").matches)fin();},60000);},120);
+  if(!cfg.impAviso){cfg.impAviso=1;try{saveCfg();}catch(e){}toast("Elige tu impresora en la lista. Si no sale la portátil, instala su complemento de impresión");}
+}
+function imprimirNodos(L){if(!L.length){toast("No hay nada que imprimir");return;}imprimirHtml(L.map(n=>n.outerHTML).join(""));}
+function imprimirDocs(ds){if(!ds.length){toast("No hay nada que imprimir");return;}imprimirHtml(ds.map(paginaHtml).join(""));}
+$("#bExpPrint").addEventListener("click",()=>imprimirNodos($$("#pages .page")));
+$("#bCallePrint").addEventListener("click",()=>{const ds=docsCalle();if(!ds.length){toast("Marca al menos una diligencia");return;}imprimirNodos($$("#callePages .page"));});
+
 $("#bCalleImp").addEventListener("click",()=>imprimirCalle(true));
 $("#bCalleDown").addEventListener("click",()=>imprimirCalle(false));
 $("#bExpDown").addEventListener("click",()=>exportar(false));

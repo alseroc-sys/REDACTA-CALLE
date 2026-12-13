@@ -149,7 +149,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v36</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v37</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -3365,12 +3365,19 @@ function leerDniTexto(txt){
   const okd=cand.find(dniValido)||cand.find(c=>/^\d{8}[A-Z]$/.test(c));
   if(okd){r.dni=okd;r.docTipo=/^[XYZ]/.test(okd)?"NIE":"DNI";if(mrz.length&&dniValido(okd))r._mrz.add("dni");}
   // --- campos rotulados ---
-  const LBL=/(LUGAR DE NACIMIENTO|HIJO|HIJA|DOMICILIO|APELLIDOS|NOMBRE|SEXO|NACIONALIDAD|FECHA|VALIDEZ|DOCUMENTO|EQUIPO|IDESP|<<)/;
-  const tras=(re,max)=>{const i=U.findIndex(l=>re.test(l));if(i<0)return [];const out=[];for(let k=i+1;k<U.length&&out.length<max;k++){if(LBL.test(U[k]))break;const v=lines[k].replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9ºª.,\/ -]/g,"").trim();if(v.length>=2)out.push(v);}return out;};
-  const ln=tras(/LUGAR DE NACIMIENTO/,2);if(ln.length)r.lugarNac=cap(ln[0].toLowerCase())+(ln[1]&&ln[1].toUpperCase()!==ln[0].toUpperCase()?" ("+cap(ln[1].toLowerCase())+")":"");
-  const hp=tras(/HIJ[OA]/,1);if(hp.length){const ps=hp[0].split(/\s*\/\s*/).filter(Boolean);if(ps.length)r.padres=ps.map(x=>cap(x.toLowerCase())).join(" y ");}
-  const dm=tras(/DOMICILIO/,3);if(dm.length){r.domicilio=dm[0].toUpperCase()+(dm[1]?", "+dm[1].toUpperCase():"")+(dm[2]?" ("+dm[2].toUpperCase()+")":"");}
-  if(!r.nombre){const ap=tras(/APELLIDOS/,2),no=tras(/NOMBRE/,1);if(ap.length&&no.length)r.nombre=cap((no[0]+" "+ap.join(" ")).toLowerCase());}
+  // los rótulos se buscan tolerando errores típicos de lectura (0→O, 1→I, sin tildes…)
+  const UL=U.map(l=>l.replace(/0/g,"O").replace(/[1|!]/g,"I").replace(/5/g,"S"));
+  const LBL=/(LUGAR DE NAC|NACIMIENTO|HIJ[OA]|D[O]MICI?L|APELLID|NOMBRE|SEXO|NACIONALIDAD|FECHA|VALIDEZ|DOCUMENTO|EQUIPO|IDESP|<<)/;
+  const limpia=t=>t.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9ºª.,\/ -]/g,"").trim();
+  const tras=(re,max)=>{const i=UL.findIndex(l=>re.test(l));if(i<0)return [];const out=[];
+    // si el valor viene en la misma línea que el rótulo («DOMICILIO C. MAYOR 1»)
+    const mm=UL[i].match(re);const resto=limpia(lines[i].slice(mm.index+mm[0].length).replace(/^\s*[:.\-]?\s*/,""));
+    if(resto.length>=4&&/\d|\s/.test(resto)&&!LBL.test(UL[i].slice(mm.index+mm[0].length)))out.push(resto);
+    for(let k=i+1;k<U.length&&out.length<max;k++){if(LBL.test(UL[k]))break;const v=limpia(lines[k]);if(v.length>=2)out.push(v);}return out;};
+  const ln=tras(/LUGAR\s+DE\s+NAC\w*/,2);if(ln.length)r.lugarNac=cap(ln[0].toLowerCase())+(ln[1]&&ln[1].toUpperCase()!==ln[0].toUpperCase()?" ("+cap(ln[1].toLowerCase())+")":"");
+  const hp=tras(/HIJ[OA](\s*\/\s*[OA])?(\s+DE)?\b/,1);if(hp.length){const ps=hp[0].split(/\s*\/\s*/).filter(Boolean);if(ps.length)r.padres=ps.map(x=>cap(x.toLowerCase())).join(" y ");}
+  const dm=tras(/D[O]MICI?LI?O?/,3);if(dm.length){r.domicilio=dm[0].toUpperCase()+(dm[1]?", "+dm[1].toUpperCase():"")+(dm[2]?" ("+dm[2].toUpperCase()+")":"");}
+  if(!r.nombre){const ap=tras(/APELLID[O]?S?/,2),no=tras(/NOMBRE/,1);if(ap.length&&no.length)r.nombre=cap((no[0]+" "+ap.join(" ")).toLowerCase());}
   if(!r.fnac){const m=all.match(/NACIMIENTO[^0-9]{0,15}(\d{2})\s?[\/.\s]\s?(\d{2})\s?[\/.\s]\s?(\d{4})/);if(m)r.fnac=m[3]+"-"+m[2]+"-"+m[1];}
   return r;
 }
@@ -3511,6 +3518,17 @@ function syncChips(){
   $("#w384").classList.toggle("hidden",!is384());
   prevUI();
 }
+
+/* texto de ejemplo (guía) del relato según el tipo de atestado */
+function relatoGuia(){
+  if(is379())return window._relPh||"";
+  const ini="Ej.: A las 18:40, en control preventivo en la avenida de Valencia, damos el alto a un Renault Clio gris matrícula 5678 KLM. El conductor se llama Pedro Gil Sanz, DNI 11111111H. ";
+  return ini+({
+    nunca:"Requerido el permiso, manifiesta que no tiene. Consultada la base de datos de la DGT, no le consta haber obtenido nunca permiso ni licencia de conducción. El vehículo es propiedad de su padre.",
+    puntos:"Requerido el permiso, manifiesta que lo tiene sin puntos. Consultada la DGT, le consta la pérdida de vigencia del permiso por pérdida total de los puntos asignados, notificada el 10 de marzo de 2026 y en vigor.",
+    judicial:"Requerido el permiso, manifiesta que se lo han retirado. Consultada la DGT, le consta privación del derecho a conducir por sentencia del Juzgado de lo Penal nº 2 de Valencia, de dos años, en vigor hasta el 5 de junio de 2027."
+  }[st.sub384]||"");
+}
 function prevUI(){
   const p=isPrev();if(!window._relPh)window._relPh=$("#relato").placeholder;
   $("#wTipoAtes").classList.toggle("hidden",p);
@@ -3519,7 +3537,7 @@ function prevUI(){
   $("#chSinDet").textContent=p?"Sin detenido":"Investigado no detenido";
   $$('.chips[data-k=situacion] [data-v=detenido]').forEach(b=>b.textContent=p?"Con detenido":"Detenido");
   $("#bAnal").textContent=p?"Pasar a lenguaje policial":"Analizar relato";
-  $("#relato").placeholder=p?"Ej.: Sobre las 17:00 nos llaman de la central porque un chaval va por la calle del Remei con una pistola. Vamos con la patrulla y vemos a dos chavales en el parque del Pare Antoni. Uno se levanta y nos apunta con la pistola. Le decimos que la tire al suelo y dice que es de juguete. La intervenimos y contactamos con la madre, que se hace cargo de él.":(window._relPh||$("#relato").placeholder);
+  $("#relato").placeholder=p?"Ej.: Sobre las 17:00 nos llaman de la central porque un chaval va por la calle del Remei con una pistola. Vamos con la patrulla y vemos a dos chavales en el parque del Pare Antoni. Uno se levanta y nos apunta con la pistola. Le decimos que la tire al suelo y dice que es de juguete. La intervenimos y contactamos con la madre, que se hace cargo de él.":relatoGuia();
   $$('#cardOut .tabs [data-t=calle]').forEach(b=>b.classList.toggle("hidden",p));
   ["#lblCont","#expCont"].forEach(q=>{const e=$(q);if(e)e.classList.toggle("hidden",p);});
   const td=$('#cardOut .tabs [data-t=doc]');if(td)td.textContent=p?"Diligencias":"Atestado";

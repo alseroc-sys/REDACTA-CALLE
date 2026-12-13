@@ -137,12 +137,15 @@ details.grp .cnt.falta{color:var(--warn)}
   .page .gap{border:0}
   .miss{background:none}
 }
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:6px;border-radius:50%;border:1.5px solid #1f45d6;background:#fff;color:#1f45d6;font:700 13px/1 Georgia,serif;font-style:italic;vertical-align:middle;cursor:pointer;padding:0}
+.ibox{margin:6px 0 4px;padding:10px 12px;border-radius:10px;background:#eef3ff;border:1px solid #c9d6ff;color:#14213d;font-size:13.5px;line-height:1.45}
+.ibox ul{margin:6px 0 6px 18px;padding:0}.ibox li{margin:3px 0}
 </style>
 </head>
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v34</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v35</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -1332,7 +1335,7 @@ function fieldHtml(f){
     ctl=`<div class="checks">${SINT.map(([k])=>`<label class="${sel.has(k)?"on":""}"><input type="checkbox" data-s="${k}" ${sel.has(k)?"checked":""}>${SINT_LBL[k]}</label>`).join("")}</div>`;
   }
   else ctl=`<input id="f_${id}" type="${type}" class="${cls}" value="${esc(vv)}" placeholder="${esc(plc)}" ${type==="number"?'inputmode="numeric"':""} ${/tasa/.test(id)?'inputmode="decimal"':""}>`;
-  return `<div class="f ${w2||type==="checks"?"w2":""}"><label for="f_${id}">${label}${OBLIG.has(id)?' <span class="ast">*</span>':""}</label>${ctl}</div>`;
+  return `<div class="f ${w2||type==="checks"?"w2":""}"><label for="f_${id}">${label}${OBLIG.has(id)?' <span class="ast">*</span>':""}${INFO[id]?infoBtn(id):""}</label>${INFO[id]?infoBox(id):""}${ctl}</div>`;
 }
 function bindForm(){
   bindSg();bindPersonas();
@@ -1941,6 +1944,20 @@ function spPdf(P,D,L,W,yStart){
 }
 
 
+
+/* ================= notas informativas «i» ================= */
+const INFO_INSTR=`<b>Instrucción 3/2006 FGE · tasas por debajo de 0,60 mg/l</b>
+<ul><li><b>0,60 o más:</b> delito por tasa objetiva (379.2, 2º inciso). No hace falta probar la influencia.</li>
+<li><b>De 0,40 a 0,60:</b> delito solo si se acredita que conducía <b>bajo la influencia</b> (379.2, 1er inciso): síntomas evidentes, conducción peligrosa o descuidada, infracciones o accidente.</li>
+<li><b>Menos de 0,40:</b> vía administrativa. La penal, solo en casos excepcionales con pruebas claras: consúltalo con el Juzgado de guardia o el Fiscal.</li>
+<li><b>Hasta 0,25</b> (0,15 noveles y profesionales): ni siquiera hay infracción administrativa.</li></ul>
+Se toma la <b>más baja</b> de las dos pruebas evidenciales. Si aplicas la Instrucción, describe bien los síntomas en el acta de signos y la conducción en los hechos.`;
+const INFO={instr3:INFO_INSTR,tasa2:INFO_INSTR};
+function infoBtn(k){return `<button type="button" class="ibtn" data-info="${k}" aria-label="Más información" title="Más información">i</button>`;}
+function infoBox(k){return `<div class="ibox hidden" data-ibox="${k}">${INFO[k]}</div>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".ibtn");if(!b)return;e.preventDefault();e.stopPropagation();
+  const box=b.closest(".f,.warnbox")?.querySelector(`[data-ibox="${b.dataset.info}"]`)||document.querySelector(`[data-ibox="${b.dataset.info}"]`);
+  if(box)box.classList.toggle("hidden");},true);
 /* ================= Instrucción 3/2006 FGE (tasas inferiores a 0,60 mg/l) ================= */
 const INSTR_CIRC=[["sint","la presencia de síntomas evidentes de encontrarse bajo la influencia de bebidas alcohólicas"],["peligro","una conducción peligrosa o descuidada"],["infr","la comisión de infracciones de tráfico"],["acc","el haber provocado un accidente de circulación"],["danos","la causación de daños materiales a terceros o a bienes públicos"],["riesgo","la puesta en riesgo de otros usuarios de la vía"]];
 function numTasa(x){const n=parseFloat(String(x||"").replace(",","."));return isFinite(n)?n:null;}
@@ -2559,7 +2576,7 @@ function renderOut(force){
   $("#missWarn").innerHTML=cad+(miss?`<div class="warnbox">Faltan datos obligatorios (en amarillo). Pulsa uno para ir a rellenarlo. Los opcionales vacíos quedan en blanco sin marcar.<div class="mchips">${fl2.map(([id,l])=>`<button data-go="${id}">${esc(l)}</button>`).join("")}</div></div>`:"");
   $$("#missWarn [data-go]").forEach(b=>b.addEventListener("click",()=>irA(b.dataset.go)));
   const iw=$("#instrWarn");if(iw){const z=tasaZona();const tr=is379()?tasaRef():null;
-    iw.innerHTML=tr!==null&&tr>0.25&&tr<0.40?'<div class="warnbox" style="background:#fff4d6"><b>Tasa inferior a 0,40 mg/l.</b> Con esta tasa la Instrucción 3/2006 FGE solo admite la vía penal en casos excepcionales: lo normal es la vía administrativa. Si hay algo excepcional, consúltalo antes con el Juzgado de guardia o el Fiscal.</div>':z&&d.instr3!=="si"?'<div class="warnbox" style="background:#eef3ff"><b>Tasa inferior a 0,60 mg/l.</b> No llega a la tasa objetiva del 379.2. Si el conductor conducía bajo la influencia (síntomas, conducción peligrosa, infracción o accidente), puedes aplicar la <b>Instrucción 3/2006 FGE</b>.<div class="row" style="margin-top:8px"><button class="btn" id="bInstr">Aplicar Instrucción 3/2006</button></div></div>':"";
+    iw.innerHTML=tr!==null&&tr>0.25&&tr<0.40?'<div class="warnbox" style="background:#fff4d6"><b>Tasa inferior a 0,40 mg/l.</b>'+infoBtn("instr3")+infoBox("instr3")+' Con esta tasa la Instrucción 3/2006 FGE solo admite la vía penal en casos excepcionales: lo normal es la vía administrativa. Si hay algo excepcional, consúltalo antes con el Juzgado de guardia o el Fiscal.</div>':z&&d.instr3!=="si"?'<div class="warnbox" style="background:#eef3ff"><b>Tasa inferior a 0,60 mg/l.</b>'+infoBtn("instr3")+infoBox("instr3")+' No llega a la tasa objetiva del 379.2. Si el conductor conducía bajo la influencia (síntomas, conducción peligrosa, infracción o accidente), puedes aplicar la <b>Instrucción 3/2006 FGE</b>.<div class="row" style="margin-top:8px"><button class="btn" id="bInstr">Aplicar Instrucción 3/2006</button></div></div>':"";
     const bi=$("#bInstr");if(bi)bi.addEventListener("click",()=>{d.instr3="si";edited.add("instr3");renderForm();renderOut();saveSession();irA("instr3");});}
   const dw=$("#detWarn");if(dw){const ver=isDet();
     if(!ver)dw.innerHTML="";else if(!dw.children.length){

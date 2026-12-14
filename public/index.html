@@ -159,7 +159,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v60</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v61</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -284,6 +284,7 @@ details.grp .cnt.falta{color:var(--warn)}
         <button class="chip" data-v="infraccion">Infracción</button>
         <button class="chip" data-v="accidente">Accidente</button>
         <button class="chip" data-v="rutina">Alto en servicio</button>
+        <button class="chip" data-v="otro">Otro</button>
       </div></div>
       <div class="lbl" id="lblSit">Situación del conductor</div>
       <div class="chips" data-k="situacion">
@@ -1260,7 +1261,10 @@ const GROUPS=[
  {t:"Cómo empezó",show:noPrev,f:[
   ["campana","Campaña (opcional)","text",null,()=>st.supuesto==="control",1,"campaña especial de control de alcohol y drogas de la DGT"],
   ["avisoDe","Aviso recibido de","text",null,()=>st.supuesto==="accidente",1,"la Central de la Policía Local"],
-  ["detalle","Qué observasteis","textarea",null,()=>st.supuesto!=="control",1,"circulaba haciendo eses e invadiendo el carril contrario"],
+  ["accAltura","A la altura de (opcional)","text",null,()=>st.supuesto==="accidente",1,"la intersección con la calle Duc de Llíria"],
+  ["accHeridos","¿Heridos?","select",[["no","Sin heridos"],["si","Al parecer hay heridos"]],()=>st.supuesto==="accidente"],
+  ["detalle",()=>({anomala:"Cómo conducía (lo que observasteis)",infraccion:"Qué infracción cometió",accidente:"Qué comprobasteis al llegar",rutina:"Motivo del alto (opcional)"})[st.supuesto]||"Qué observasteis","textarea",null,()=>!["control","otro"].includes(st.supuesto),1,()=>({anomala:"circulaba haciendo eses e invadiendo en varias ocasiones el carril contrario",infraccion:"rebasó el semáforo en fase roja situado en la intersección con la calle Duc de Llíria",accidente:"el turismo había colisionado por alcance contra otro vehículo detenido en el semáforo",rutina:"llevar el piloto trasero izquierdo fundido"})[st.supuesto]||""],
+  ["inicioOtro","Cómo empezó la actuación (dicta y pulsa el botón)","dict",null,()=>st.supuesto==="otro",1,"Ej.: Nos llama un vecino diciendo que un hombre acaba de salir del bar La Plaça muy bebido y se ha subido a un Seat Ibiza blanco. Lo localizamos circulando por la calle Mayor."],
   ["lugarAlto","Lugar del alto (si es otro)","text",null,()=>st.supuesto==="anomala"||st.supuesto==="infraccion",1],
   ["infArt","Artículo infringido","text",null,()=>st.supuesto==="infraccion",0,"146 RGC"],
   ["resumenDer","Resumen breve para la diligencia de derechos","textarea",null,null,1,"Si lo dejas vacío se escribe solo"]
@@ -1673,7 +1677,7 @@ function renderForm(){
     if(isActa()&&!(g.ac&&g.ac()))return "";
     if(g.show&&!g.show())return "";
     const fs=g.f.filter(f=>!f[4]||f[4]());
-    const ob=fs.filter(f=>OBLIG.has(f[0]));const okn=ob.filter(f=>has(val(f[0]))).length;
+    const ob=fs.filter(f=>oblig(f[0]));const okn=ob.filter(f=>has(val(f[0]))).length;
     const cntTxt=ob.length?(okn<ob.length?"faltan "+(ob.length-okn)+" *":"✓ completo"):"opcional";
     const inner=fs.map(f=>fieldHtml(f)).join("");
     const isOpen=open.size?open.has(String(gi)):(isPrev()?(g.po??99)<=3:gi<4);
@@ -1683,7 +1687,7 @@ function renderForm(){
   bindForm();
 }
 function fieldHtml(f){
-  const [id,label,type,opts,,w2,ph]=f;
+  const [id,label0,type,opts,,w2,ph]=f;const label=typeof label0==="function"?label0():label0;
   const cls=autoSet.has(id)&&!edited.has(id)?"auto":"";
   const plc=(typeof ph==="function"?ph():ph)||(/^ap/.test(id)?(apDef(id)||""):"")||(id==="dgtTxt"?dgtDef():id==="cotaTxt"?cotaDef():id==="manifiesta"?manifDef():id==="anexos"?anexosDef():"");
   let ctl;
@@ -1715,7 +1719,7 @@ function fieldHtml(f){
     ctl=`<div class="checks">${SINT.map(([k])=>`<label class="${sel.has(k)?"on":""}"><input type="checkbox" data-s="${k}" ${sel.has(k)?"checked":""}>${SINT_LBL[k]}</label>`).join("")}</div>`;
   }
   else ctl=`<input id="f_${id}" type="${type}" class="${cls}" value="${esc(vv)}" placeholder="${esc(plc)}" ${type==="number"?'inputmode="numeric"':""} ${/tasa/.test(id)?'inputmode="decimal"':""}>`;
-  return `<div class="f ${w2||type==="checks"?"w2":""}"><label for="f_${id}">${label}${OBLIG.has(id)?' <span class="ast">*</span>':""}${INFO[id]?infoBtn(id):""}</label>${INFO[id]?infoBox(id):""}${ctl}</div>`;
+  return `<div class="f ${w2||type==="checks"?"w2":""}"><label for="f_${id}">${label}${oblig(id)?' <span class="ast">*</span>':""}${INFO[id]?infoBtn(id):""}</label>${INFO[id]?infoBox(id):""}${ctl}</div>`;
 }
 function bindForm(){
   bindSg();bindPersonas();
@@ -2453,7 +2457,7 @@ function frasesDrogas(){
   const P=[],sup=st.supuesto,gen=drTxt(DR_SG,"drSigG"),esp=drTxt(DR_SE,"drSigE").map(t=>t.replace(/^\([\d.]+\)\s*/,""));
   const sig=gen.concat(esp);
   if(sig.length)P.push("---Que los agentes observan que el conductor presenta signos externos compatibles con el consumo de drogas tóxicas, estupefacientes o sustancias psicotrópicas, tales como "+lista(sig)+(has(d.drSigOtros)?". Asimismo, "+d.drSigOtros.trim().replace(/\.$/,""):"")+", según consta en el acta de signos externos que se adjunta.");
-  const motivo=sup==="accidente"?"al encontrarse implicado en un accidente de circulación":sup==="anomala"?"dada la conducción anómala e irregular apreciada":sup==="infraccion"?"al haber cometido una infracción":"en el marco del control";
+  const motivo=sup==="accidente"?"al encontrarse implicado en un accidente de circulación":sup==="anomala"?"dada la conducción anómala e irregular apreciada":sup==="infraccion"?"al haber cometido una infracción":sup==="control"?"en el marco del control":"dados los hechos descritos";
   P.push("---Que por todo ello, "+motivo+(sig.length?" y ante los signos externos apreciados":"")+", siendo las "+hh(d.drHora)+" horas, se procedió por parte del agente con NIP "+v(d.drNip)+" a realizarle la prueba indiciaria de detección de drogas tóxicas, estupefacientes y sustancias psicotrópicas en saliva mediante el dispositivo "+(cfg.droga||"DrugWipe 5S")+(has(d.drLote)?", lote "+d.drLote:"")+(has(d.drCad)?" y caducidad "+d.drCad:"")+", previa información de su obligación de someterse a la misma y de los derechos que le asisten (artículo 14 del Texto Refundido de la Ley sobre Tráfico y artículo 796.1.7ª de la Ley de Enjuiciamiento Criminal), arrojando resultado POSITIVO"+(drSust().length?" a "+lista(drSust()):"")+".");
   if(d.drMuestra!=="no")P.push("---Que ante el resultado positivo y los signos apreciados, se procedió a la toma de una muestra de saliva en cantidad suficiente, en tubo precintado"+(has(d.drPrecintos)?" (precintos núm. "+d.drPrecintos+")":"")+", para su remisión al laboratorio "+(cfg.labDrogas||"Cerba Internacional")+(has(d.drCodigo)?" (código "+d.drCodigo+")":"")+", cumpliendo el protocolo que garantiza la cadena de custodia, quedando pendiente el resultado de la analítica, que será remitido en diligencia ampliatoria.");
   P.push("---Que informado de su derecho a contrastar los resultados mediante la analítica que el personal facultativo del centro médico estime más adecuada, manifestó "+(d.drContraste==="si"?"SÍ desear realizarla":"NO desear realizarla")+".");
@@ -2535,14 +2539,22 @@ function D_hechos(){
   if(sup==="control"){
     P.push(ini+servicio+", realizando un control preventivo de "+(alc()?"alcoholemia":"vehículos")+" en "+lugar()+(has(d.campana)?(/campa[ñn]a/i.test(d.campana)?", en el marco de la "+d.campana.trim().replace(/^la\s+/i,"").replace(/^campa[ñn]a/i,"campaña"):", en el marco de la campaña «"+d.campana.trim()+"»"):"")+".");
     P.push("---Que durante el transcurso del citado control se procedió a dar el alto de forma aleatoria al "+vehDesc()+".");
-  }else if(sup==="anomala"||sup==="infraccion"){
-    P.push(ini+servicio+", cuando observaron el "+vehDesc()+", que circulaba por "+lugar()+(sup==="anomala"?" de forma anómala":"")+", observándose que "+v(d.detalle)+".");
+  }else if(sup==="anomala"){
+    P.push(ini+servicio+", cuando observaron el "+vehDesc()+", que circulaba por "+lugar()+" de forma anómala, observándose que "+v(d.detalle)+", con el consiguiente peligro para el resto de usuarios de la vía.");
     P.push("---Que por tal motivo se procedió a darle el alto"+(has(d.lugarAlto)?" en "+d.lugarAlto:"")+", adoptando las debidas medidas de seguridad.");
+  }else if(sup==="infraccion"){
+    P.push(ini+servicio+", cuando observaron que el "+vehDesc()+", que circulaba por "+lugar()+", cometía una infracción a la normativa de tráfico consistente en que "+v(d.detalle)+(has(d.infArt)?", hecho tipificado en el artículo "+d.infArt.trim()+(/rgc|reglamento|lsv|ley/i.test(d.infArt)?"":" del Reglamento General de Circulación"):"")+".");
+    P.push("---Que por tal motivo se procedió a darle el alto"+(has(d.lugarAlto)?" en "+d.lugarAlto:"")+", adoptando las debidas medidas de seguridad, al objeto de formular la correspondiente denuncia.");
   }else if(sup==="accidente"){
-    P.push(ini+"realizaban las funciones propias de sus cargos"+(has(cfg.indicativo)?", con el vehículo policial con indicativo "+cfg.indicativo:"")+", cuando recibieron aviso de "+v(d.avisoDe)+", comunicando que se había producido un accidente de circulación en "+lugar()+".");
-    P.push("---Que personados en el lugar, se comprobó la veracidad de la información, "+v(d.detalle)+", siendo uno de los vehículos implicados el "+vehDesc()+".");
+    P.push(ini+"realizaban las funciones propias de sus cargos"+(has(cfg.indicativo)?", con el vehículo policial con indicativo "+cfg.indicativo:"")+", cuando recibieron aviso de "+v(d.avisoDe)+", comunicando que se había producido un accidente de circulación en "+lugar()+(has(d.accAltura)?" a la altura de "+d.accAltura.trim().replace(/^(la|el)\s+/i,m=>m.toLowerCase()):"")+(d.accHeridos==="si"?" y que al parecer había heridos":"")+".");
+    P.push("---Que personados en el lugar, se comprobó la veracidad de la información, observándose que "+v(sinQue(d.detalle))+", siendo uno de los vehículos implicados el "+vehDesc()+".");
+  }else if(sup==="otro"){
+    P.push(ini+servicio+".");
+    const t=lineas("inicioOtro").map(x=>x.replace(/^que\s+/i,"").trim()).join(" ").replace(/\s+/g," ").trim();
+    P.push("---Que "+(t?t.charAt(0).toLowerCase()+t.slice(1).replace(/([^.])$/,"$1."):"______."));
+    P.push("---Que el vehículo al que se refieren los hechos resultó ser el "+vehDesc()+".");
   }else{
-    P.push(ini+servicio+", realizando funciones propias de su cargo por "+lugar()+", procedieron a dar el alto al "+vehDesc()+(has(d.detalle)?", "+d.detalle:"")+".");
+    P.push(ini.replace("que suscriben","arriba indicados")+"se encontraban realizando las labores propias de su empleo por "+lugar()+", procediendo a dar el alto al "+vehDesc()+(has(d.detalle)?", con motivo de "+d.detalle.trim().replace(/\.$/,""):"")+".");
   }
   P.push("---Que requerido el conductor para que exhibiera la documentación personal y la del vehículo, quedó identificado como "+v(d.nombre)+", con "+(d.docTipo||"DNI")+" núm. "+v(d.dni)+" (identificado completamente en diligencia aparte).");
   if(is383()){frases383().forEach(x=>P.push(x));}
@@ -2552,13 +2564,13 @@ function D_hechos(){
       P.push("---Que requerido el conductor para que exhibiera el permiso de conducción, siendo necesario el de la clase "+v(d.claseNec)+", éste manifestó "+v(val("manifiesta"))+".");
       P.push("---Que se procedió a realizar las pertinentes comprobaciones a través de la base de datos de la Dirección General de Tráfico (DGT), constando que "+v(val("dgtTxt"))+", adjuntándose captura de pantalla en diligencia aparte"+(has(d.cotaTxt)?". Asimismo, consultado el Centro Operativo de Tráfico de la Guardia Civil (COTA), "+d.cotaTxt.trim().replace(/\.$/,""):"")+".");
     }else P.push("---Que el conductor es titular del permiso de conducción de la clase "+v(d.permisoClase)+" y, según la base de datos de la Guardia Civil (COTA), "+(d.cota==="si"?"LE CONSTA":"NO LE CONSTA")+" prohibición o retirada del permiso para conducir vehículos a motor.");
-    P.push("---Que dada "+(st.supuesto==="accidente"?"su implicación en el accidente de circulación":"la conducción anómala e irregular apreciada")+", el resultado positivo del test de drogas realizado y los signos externos apreciados, el conductor sería presunto autor de un delito contra la seguridad vial del artículo 379.2 del Código Penal, por conducir bajo la influencia de drogas tóxicas, estupefacientes o sustancias psicotrópicas"+(esMix()?", así como de un delito contra la seguridad vial del artículo 384 del Código Penal, por "+DELITO[st.sub384].corto:"")+".");
+    P.push("---Que dada "+(st.supuesto==="accidente"?"su implicación en el accidente de circulación":st.supuesto==="anomala"?"la conducción anómala e irregular apreciada":"la forma en que se produjeron los hechos")+", el resultado positivo del test de drogas realizado y los signos externos apreciados, el conductor sería presunto autor de un delito contra la seguridad vial del artículo 379.2 del Código Penal, por conducir bajo la influencia de drogas tóxicas, estupefacientes o sustancias psicotrópicas"+(esMix()?", así como de un delito contra la seguridad vial del artículo 384 del Código Penal, por "+DELITO[st.sub384].corto:"")+".");
     if(d.drAdm!=="no")P.push("---Que asimismo se formula denuncia administrativa por infracción del artículo 14.1 del Texto Refundido de la Ley sobre Tráfico (presencia de drogas en el organismo)"+(has(d.drBoletin)?", boletín núm. "+d.drBoletin:"")+", según consta en diligencia aparte.");
     if(isDet())P.push("---Que por ello, siendo las "+hh(d.horaDet)+" horas, se procedió a la detención del conductor como presunto autor de "+(esMix()?"dichos delitos":"dicho delito")+", siendo informado de forma clara y comprensible de los derechos que le asisten conforme a lo establecido en el artículo 520 de la Ley de Enjuiciamiento Criminal.");
   }
   else if(is379()){
     const s=(d.sintomas||[]).map(k=>SINT_TXT[k]);
-    if(s.length)P.push("---Que los agentes se percatan de que el conductor presenta síntomas evidentes de encontrarse bajo la influencia de bebidas alcohólicas, tales como "+lista(s)+".");
+    if(s.length)P.push("---Que los agentes se percatan de que el conductor"+(sup==="accidente"?" de uno de los vehículos implicados":"")+" presenta síntomas evidentes de encontrarse bajo la influencia de bebidas alcohólicas, tales como "+lista(s)+".");
     P.push("---Que "+(s.length?"por tal motivo":(sup==="control"?"en el marco del citado control":"por tal motivo"))+" se le requirió para la realización de una prueba orientativa de detección alcohólica en aire espirado mediante etilómetro digital"+(has(cfg.digital)?" "+cfg.digital:"")+", siendo las "+hh(d.horaOrient)+" horas, arrojando un resultado positivo de "+tasa(d.tasaOrient)+" mg/l.");
     const evid="---Que realizadas las pruebas con el etilómetro evidencial "+v(cfg.evid)+(has(cfg.evidSerie)?", número de serie "+cfg.evidSerie:"")+(certTxt()?", "+certTxt():"")+", consistentes en dos tomas de muestra espaciadas al menos diez minutos, se obtuvieron los siguientes resultados: primera prueba a las "+hh(d.hora1)+" horas, con "+tasa(d.tasa1)+" mg/l de alcohol en aire espirado; segunda prueba a las "+hh(d.hora2)+" horas, con "+tasa(d.tasa2)+" mg/l de alcohol en aire espirado"+valoracion(s)+".";
     const contr="---Que informado de su derecho a realizar una prueba de contraste mediante análisis de sangre, manifestó "+(d.contraste==="si"?"SÍ desear realizarla":"NO desear realizarla")+".";
@@ -2851,6 +2863,7 @@ function autoridadTxt(){return d.autoridad==="otra"?v(d.autoridadOtra):AUT[d.aut
 function alAut(t){t=String(t);return (/^(fiscal[ií]a|guardia|comisar[ií]a|polic[ií]a|jefatura|oficina|unidad)/i.test(plain(t))?"a la ":"al ")+t;}
 const COND={investigado:"INVESTIGADO",denunciado:"DENUNCIADO",identificado:"IDENTIFICADO",victima:"VÍCTIMA",perjudicado:"PERJUDICADO"};
 function condPrin(){if(isJidl())return jiNo()?"INVESTIGADO":"DENUNCIADO";return isDet()?"DETENIDO":COND[d.condicion||"investigado"];}
+function sinQue(t){return String(t||"").trim().replace(/^que\s+/i,"").replace(/\.$/,"");}
 function lineas(k){return String(d[k]||"").split(/\n+/).map(t=>t.trim().replace(/^[-•·*]\s*/,"")).filter(Boolean);}
 function otras(){return personas().map(p=>({c:condTxt(p),x:personaTxt(p),p})).concat(lineas("otrasPersonas").map(t=>{const m=t.match(/^([^:]{2,40}):\s*(.+)$/);return m?{c:m[1].trim().toUpperCase(),x:m[2].trim()}:{c:"IMPLICADO",x:t};}));}
 function cortoPersona(o){if(o.p)return ((has(o.p.nombre)?up(o.p.nombre):MISS)+(has(o.p.dni)?" "+up(o.p.dni):""))+" ("+cap(o.c.toLowerCase())+")";const nom=o.x.split(/,/)[0].trim();const dn=(o.x.match(/\b[XYZ]?\d{7,8}[A-Z]\b/i)||[""])[0].toUpperCase();return (nom.toUpperCase()+" "+dn).trim()+" ("+cap(o.c.toLowerCase())+")";}
@@ -3698,7 +3711,7 @@ function resumenTg(){
   if(isActa())return resumenTgActa();
   if(isInf())return resumenTgInf();
   if(isPrev())return resumenTgPrev(fmt,conDni);
-  const S={control:"Control preventivo"+(alc()?" de alcoholemia":""),anomala:"Conducción anómala",infraccion:"Infracción",accidente:"Accidente de tráfico",rutina:"Alto en servicio"}[st.supuesto];
+  const S={control:"Control preventivo"+(alc()?" de alcoholemia":""),anomala:"Conducción anómala",infraccion:"Infracción",accidente:"Accidente de tráfico",rutina:"Alto en servicio",otro:"Otro"}[st.supuesto];
   const veh=[cap(d.tipoVeh||""),d.marca,d.modelo,d.color].filter(has).join(" ")+(has(d.matricula)?" – "+d.matricula:"");
   const cond=has(d.nombre)?d.nombre+(conDni&&has(d.dni)?" ("+(d.docTipo||"DNI")+" "+d.dni+")":""):"";
   const sint=(d.sintomas||[]).map(k=>SINT_TXT[k]);
@@ -3711,7 +3724,7 @@ function resumenTg(){
     const L=[titulo];
     L.push("Fecha y hora: "+(fc(d.fechaHechos)||"")+(has(d.horaHechos)?", "+d.horaHechos+" h":""));
     if(has(d.lugar))L.push("Lugar: "+d.lugar.replace(/^(la|el)\s+/i,"").replace(/^\w/,c=>c.toUpperCase()));
-    L.push("Motivo: "+S+(st.supuesto!=="control"&&has(d.detalle)?" ("+d.detalle+")":""));
+    L.push("Motivo: "+(st.supuesto==="otro"?(has(d.inicioOtro)?lineas("inicioOtro").join(" ").split(/(?<=\.)\s/)[0]:"Otro"):S+(st.supuesto==="accidente"&&d.accHeridos==="si"?" con posibles heridos":"")+(st.supuesto!=="control"&&has(d.detalle)?" ("+sinQue(d.detalle)+")":"")));
     if(veh.trim())L.push("Vehículo: "+veh);
     if(cond)L.push("Conductor: "+cond);
     if((alcoh()||conc383())&&sint.length)L.push("Síntomas: "+sint.join(", "));
@@ -3729,7 +3742,7 @@ function resumenTg(){
   }
   let p=titulo+". ";
   p+="El "+(fc(d.fechaHechos)||"")+(has(d.horaHechos)?" a las "+d.horaHechos+" h":"")+(has(d.lugar)?", en "+d.lugar:"")+", ";
-  p+={control:"en control preventivo"+(alc()?" de alcoholemia":"")+" se da el alto",anomala:"tras observar una conducción anómala"+(has(d.detalle)?" ("+d.detalle+")":"")+" se da el alto",infraccion:"tras observar una infracción"+(has(d.detalle)?" ("+d.detalle+")":"")+" se da el alto",accidente:"con motivo de un accidente de tráfico"+(has(d.detalle)?" ("+d.detalle+")":"")+" se interviene",rutina:"en servicio se da el alto"}[st.supuesto];
+  p+={control:"en control preventivo"+(alc()?" de alcoholemia":"")+" se da el alto",anomala:"tras observar una conducción anómala"+(has(d.detalle)?" ("+d.detalle+")":"")+" se da el alto",infraccion:"tras observar una infracción"+(has(d.detalle)?" ("+d.detalle+")":"")+" se da el alto",accidente:"con motivo de un accidente de tráfico"+(has(d.detalle)?" ("+d.detalle+")":"")+" se interviene",rutina:"en servicio se da el alto"+(has(d.detalle)?" ("+d.detalle+")":""),otro:(has(d.inicioOtro)?lineas("inicioOtro").join(" ").replace(/\.$/,""):"se interviene")}[st.supuesto];
   p+=(veh.trim()?" al "+veh:"")+". ";
   if(cond)p+="Conductor: "+cond+". ";
   if(is379()){ if(sint.length)p+="Presenta "+sint.join(", ")+". "; if(prue)p+="Pruebas: "+prue+". "; }
@@ -3865,10 +3878,11 @@ function novActuacion(){
   const h=has(d.horaHechos)?"siendo las "+d.horaHechos+" horas, ":"";
   const lug=has(d.lugar)?" en "+d.lugar:"";
   if(sup==="control")P.push("Que "+h+"en control preventivo de "+(alc()?"alcoholemia":"vehículos")+lug+", se procede a dar el alto de forma aleatoria a"+vehTxt.replace(/^el/,"l")+".");
-  else if(sup==="accidente")P.push("Que "+h+"se recibe aviso"+(has(d.avisoDe)?" de "+d.avisoDe:"")+" de un accidente de circulación"+lug+(has(d.detalle)?", "+d.detalle:"")+", siendo uno de los vehículos implicados "+vehTxt+".");
+  else if(sup==="accidente")P.push("Que "+h+"se recibe aviso"+(has(d.avisoDe)?" de "+d.avisoDe:"")+" de un accidente de circulación"+lug+(d.accHeridos==="si"?" con posibles heridos":"")+(has(d.detalle)?", comprobándose a la llegada que "+sinQue(d.detalle):"")+", siendo uno de los vehículos implicados "+vehTxt+".");
   else if(sup==="anomala")P.push("Que "+h+"se observa "+vehTxt+" circulando de forma anómala"+lug+(has(d.detalle)?" ("+d.detalle.trim().replace(/\.$/,"")+")":"")+", por lo que se procede a darle el alto.");
   else if(sup==="infraccion")P.push("Que "+h+"se observa "+vehTxt+" cometiendo una infracción"+(has(d.infArt)?" al artículo "+d.infArt:"")+lug+(has(d.detalle)?" ("+d.detalle.trim().replace(/\.$/,"")+")":"")+", por lo que se procede a darle el alto.");
-  else P.push("Que "+h+"se procede a dar el alto a"+vehTxt.replace(/^el/,"l")+lug+(has(d.detalle)?", "+d.detalle:"")+".");
+  else if(sup==="otro")P.push("Que "+h+(has(d.inicioOtro)?lineas("inicioOtro").map(x=>x.replace(/^que\s+/i,"")).join(" ").replace(/^\w/,c=>c.toLowerCase()).replace(/([^.])$/,"$1."):"se interviene con "+vehTxt+lug+".")+(has(d.matricula)&&!(d.inicioOtro||"").includes(d.matricula)?" Vehículo: "+vehTxt.replace(/^el vehículo /,"")+".":""));
+  else P.push("Que "+h+"se procede a dar el alto a"+vehTxt.replace(/^el/,"l")+lug+(has(d.detalle)?" con motivo de "+d.detalle.trim().replace(/\.$/,""):"")+".");
   const nom=has(d.nombre)?d.nombre:"el conductor";
   if(drog()){
     P.push("Que el conductor, identificado como "+nom+", presenta signos de haber consumido drogas"+(drTxt(DR_SG,"drSigG").length?" ("+lista(drTxt(DR_SG,"drSigG"))+")":"")+", por lo que se le realiza el test de drogas en saliva, dando positivo"+(drSust().length?" a "+lista(drSust()):"")+(d.drMuestra!=="no"?", y se toma muestra para el laboratorio":"")+".");
@@ -4808,6 +4822,7 @@ function show(view){
   window.scrollTo(0,0);
 }
 const OBLIG=new Set(["hechosPrev","horaDet","folios","expte","fechaHechos","horaHechos","lugar","fechaInstr","horaInstr","juzgado","jrFecha","jrHora","detalle","avisoDe","matricula","marca","modelo","color","propietario","entregadoA","entregadoDni","lugarEst","nombre","dni","fnac","domicilio","permisoClase","claseNec","horaOrient","tasaOrient","hora1","tasa1","hora2","tasa2","horaDet","horaLib","manifiesta","dgtTxt"]);
+function oblig(id){return OBLIG.has(id)&&!(id==="detalle"&&st.supuesto==="rutina");}
 const OPCIONAL=new Set(["infArt","resumenDer","sedeJuz","anexosOtros","propFnac","propTel","propDom","campana","lugarAlto","bastidor","propDni","seguro","itv","apObs","folios","anexos","telefonema"]);
 function faltan(){
   const L=[];
@@ -4815,10 +4830,10 @@ function faltan(){
   if(!has(cfg.secNip))L.push(["ag_secNip","NIP del secretario"]);
   if(isActa())return L;
   GROUPS.forEach(g=>{ if(g.show&&!g.show())return;
-    g.f.forEach(f=>{ if(f[4]&&!f[4]())return; if(!OBLIG.has(f[0]))return;
+    g.f.forEach(f=>{ if(f[4]&&!f[4]())return; if(!oblig(f[0]))return;
       if(f[0]==="hechosPrev"&&(isFD()||isReq()||isJidl()))return;
       if(isJidl()&&f[0]==="lugar"&&has(d.jiDirEstab))return;
-      if(!has(val(f[0])))L.push([f[0],f[1]]); }); });
+      if(!has(val(f[0])))L.push([f[0],typeof f[1]==="function"?f[1]():f[1]]); }); });
   return L;
 }
 function irA(id){
@@ -4861,7 +4876,8 @@ function relatoGuia(){
     anomala:"Ej.: A las 23:15, patrullando por la avenida de Valencia, vemos "+V+" que va haciendo eses e invade dos veces el carril contrario. Le damos el alto en la Plaza Mayor. ",
     infraccion:"Ej.: A las 23:15 vemos "+V+" que se salta el semáforo en rojo de la avenida de Valencia con la calle Duc de Llíria. Le damos el alto unos metros más adelante. ",
     accidente:"Ej.: A las 23:15 nos avisa la central de un accidente en la avenida de Valencia. "+V.charAt(0).toUpperCase()+V.slice(1)+" ha chocado por alcance contra un Citroën C4 parado en el semáforo. No hay heridos. ",
-    rutina:"Ej.: A las 23:15, patrullando por la Plaza Mayor, damos el alto a "+V+" porque lleva el piloto trasero fundido. "
+    rutina:"Ej.: A las 23:15, patrullando por la Plaza Mayor, damos el alto a "+V+" porque lleva el piloto trasero fundido. ",
+    otro:"Ej.: A las 23:15 nos llama un vecino diciendo que un hombre acaba de salir del bar muy bebido y se ha subido a "+V+". Lo localizamos circulando por la calle Mayor y le damos el alto. "
   }[st.supuesto]||"Ej.: ";
   if(drog())return ini+"El conductor, Luis Pérez Gil, DNI 11111111H, está muy nervioso, no para de hablar, tiene las pupilas dilatadas y se rasca la cara. Le hacemos el test de drogas y da positivo a cocaína.";
   if(is383())return ini+"El conductor se llama Pedro Gil Sanz, DNI 11111111H. Le pedimos tres veces que sople en el etilómetro, le explicamos que negarse es delito y aun así se niega. Dice que no ha bebido y que no piensa soplar. Huele a alcohol, tiene los ojos rojos y le cuesta hablar.";

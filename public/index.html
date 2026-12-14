@@ -159,7 +159,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v61</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v62</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -1592,9 +1592,9 @@ const GROUPS=[
  {t:"Exposición de los hechos",show:()=>isPrev()&&!isInf(),po:2,nodict:1,f:[
   ["hechosPrev","Un párrafo «Que…» por línea","textarea",null,null,1,"Cuenta lo ocurrido en el paso 3 y pulsa «Pasar a lenguaje policial», o escríbelo aquí directamente"]
  ]},
- {t:"Más implicados",tt:()=>(isInf()?"Personas identificadas":"Más implicados")+(personas().length?" ("+personas().length+")":""),show:()=>isPrev()&&!isJidl(),po:4,nodict:1,f:[
+ {t:"Más implicados",tt:()=>(!isPrev()?"Cooperador necesario (384)":isInf()?"Personas identificadas":"Más implicados")+(personas().length?" ("+personas().length+")":""),show:()=>(isPrev()&&!isJidl())||(!isPrev()&&con384()),nota:()=>!isPrev()?"Quien deja el vehículo sabiendo que el conductor no tiene permiso (padre, familiar, amigo, conocido…) puede ser cooperador necesario del 384 (art. 28 b CP). Añádelo aquí: sale en los hechos, en la identificación, con sus derechos de investigado no detenido y su cédula de citación.":"",po:4,nodict:1,f:[
   ["personas","","personas"],
-  ["otrasPersonas","Otras (una por línea, empezando por su condición)","textarea",null,()=>has(d.otrasPersonas),1,"TESTIGO: María López Pérez, DNI 12345678Z"]
+  ["otrasPersonas","Otras (una por línea, empezando por su condición)","textarea",null,()=>isPrev()&&has(d.otrasPersonas),1,"TESTIGO: María López Pérez, DNI 12345678Z"]
  ]},
  {t:"Objetos, pertenencias y fotos",ac:()=>!!acT().fotos,tt:()=>isInf()||isActa()?"Reportaje fotográfico"+((d.fotosImg||[]).length?" ("+d.fotosImg.length+")":""):isJidl()?"Fotos de lo sustraído"+((d.fotosImg||[]).length?" ("+d.fotosImg.length+")":""):"Objetos, pertenencias y fotos",show:isPrev,po:6,nodict:1,f:[
   ["fotosImg","","fotosimg"],
@@ -2597,6 +2597,7 @@ function D_hechos(){
   }else{
     P.push("---Que dados los hechos expuestos, se procedió a informar al conductor de los derechos que le asisten en calidad de investigado no detenido, conforme a lo dispuesto en los artículos 520 y 771.2 de la Ley de Enjuiciamiento Criminal, por la presunta comisión de un delito contra la seguridad vial por "+delCorto()+" ("+delArt()+"), entregándole copia de la información de derechos, de la solicitud de asistencia jurídica gratuita y de la cédula de citación para juicio rápido, quedando citado para comparecer "+citacion()+", sin que fuera necesaria su detención al no concurrir riesgo de fuga ni falta de colaboración.");
   }
+  coops().forEach(p=>coopParrafos(p).forEach(x=>P.push(x)));
   const mf=medidaFrase();
   if(mf)P.push("---Que respecto al vehículo, propiedad "+deL(v(d.propietario))+", "+mf+", según consta en diligencia aparte.");
   frasesActas().forEach(({T,a})=>P.push("---Que asimismo, durante la intervención, "+(has(a.hechos)?a.hechos.replace(/\.$/,"").replace(/^\w/,c=>c.toLowerCase()):MISS)+", por lo que se procedió a levantar acta-denuncia por infracción "+T.grav+" del artículo "+T.art+" de la Ley Orgánica 4/2015, de 30 de marzo, de Protección de la Seguridad Ciudadana, que se tramita por la vía administrativa."));
@@ -2620,6 +2621,10 @@ function D_ident(){
      [{l:"Domicilio",x:up(d.domicilio),w:4}],
      [{l:"Permiso: clase",x:alc()?up(d.permisoClase):"CARECE",w:1},{l:"Número",x:alc()?vo(d.permisoNum):(st.sub384==="nunca"?"—":"SIN VIGENCIA"),w:1},{l:"Situación",x:alc()?"EN VIGOR":(st.sub384==="nunca"?"NUNCA OBTENIDO":st.sub384==="puntos"?"PÉRDIDA DE VIGENCIA POR PUNTOS":"PRIVACIÓN JUDICIAL"),w:2}]
    ]},
+   ...coops().flatMap(p=>[{k:"p",x:"**---Datos del investigado no detenido (cooperador necesario"+(has(p.rel)?", "+p.rel.trim()+" del conductor":"")+"):**"},{k:"table",rows:[
+     [{l:"Nombre y apellidos",x:up(p.nombre),w:2},{l:p.docTipo||"DNI",x:up(p.dni),w:1},{l:"Teléfono",x:vo(p.telefono),w:1}],
+     [{l:"Fecha de nacimiento",x:fc(p.fnac)||MISS,w:1},{l:"Lugar de nacimiento",x:upo(p.lugarNac),w:1},{l:"Nombre de los padres",x:upo(p.padres),w:2}],
+     [{l:"Domicilio",x:up(p.domicilio),w:4}]]}]),
    {k:"p",x:"**---Datos del vehículo:**"},
    {k:"table",rows:[
      [{l:"Matrícula",x:up(d.matricula),w:1},{l:"Bastidor",x:upo(d.bastidor),w:2},{l:"Tipo",x:up(d.tipoVeh),w:1}],
@@ -2779,11 +2784,14 @@ function formalizar(txt){
 }
 
 /* ================= implicados (lista, con dictado y DNI por persona) ================= */
+const CONDS_COOP=[["cooperador","Cooperador necesario (investigado)"]];
 const CONDS=[["reclamante","Reclamante / requirente"],["responsable","Responsable / titular"],["propietario","Propietario/a"],["morador","Morador/a"],["menor","Menor"],["investigado","Investigado"],["denunciado","Denunciado"],["victima","Víctima"],["perjudicado","Perjudicado"],["testigo","Testigo"],["identificado","Identificado"],["madre","Madre del menor"],["padre","Padre del menor"],["familiar","Familiar del menor"],["tutor","Tutor/a del menor"],["otro","Otro"]];
-const CONDS_UP={reclamante:"RECLAMANTE",responsable:"RESPONSABLE",propietario:"PROPIETARIO/A",morador:"MORADOR/A",menor:"MENOR",investigado:"INVESTIGADO",denunciado:"DENUNCIADO",victima:"VÍCTIMA",perjudicado:"PERJUDICADO",testigo:"TESTIGO",identificado:"IDENTIFICADO",madre:"MADRE DEL MENOR",padre:"PADRE DEL MENOR",familiar:"FAMILIAR DEL MENOR",tutor:"TUTOR/A DEL MENOR"};
+const CONDS_UP={cooperador:"INVESTIGADO (COOPERADOR NECESARIO)",reclamante:"RECLAMANTE",responsable:"RESPONSABLE",propietario:"PROPIETARIO/A",morador:"MORADOR/A",menor:"MENOR",investigado:"INVESTIGADO",denunciado:"DENUNCIADO",victima:"VÍCTIMA",perjudicado:"PERJUDICADO",testigo:"TESTIGO",identificado:"IDENTIFICADO",madre:"MADRE DEL MENOR",padre:"PADRE DEL MENOR",familiar:"FAMILIAR DEL MENOR",tutor:"TUTOR/A DEL MENOR"};
 const PF=[["nombre","Nombre y apellidos","text",1],["docTipo","Documento","doc"],["dni","Nº de documento","text"],["fnac","Fecha de nacimiento","date"],["lugarNac","Lugar de nacimiento","text"],["padres","Hijo/a de","text"],["telefono","Teléfono","tel"],["domicilio","Domicilio","text",1]];
 function personas(){return Array.isArray(d.personas)?d.personas:[];}
-function condTxt(p){return p.cond==="otro"?(has(p.condOtra)?String(p.condOtra).toUpperCase():"IMPLICADO"):(CONDS_UP[p.cond]||"IMPLICADO");}
+function condsVis(){return isPrev()?CONDS:CONDS_COOP;}
+function coops(){return !isPrev()&&con384()?personas().filter(p=>p.cond==="cooperador"):[];}
+function condTxt(p){if(p.cond==="cooperador")return CONDS_UP.cooperador;return p.cond==="otro"?(has(p.condOtra)?String(p.condOtra).toUpperCase():"IMPLICADO"):(CONDS_UP[p.cond]||"IMPLICADO");}
 let personaAbierta=null,personaMsg={};
 function personasHtml(){
   const L=personas();
@@ -2792,7 +2800,9 @@ function personasHtml(){
     return `<div class="acta" data-pi="${i}" style="margin-bottom:8px">
       <div class="acth" data-ptog="${i}" style="cursor:pointer"><b>${i+1}. ${esc(res)}</b><span>${ab?"▲ cerrar":"▼ editar"}</span></div>
       ${ab?`<div class="fields" style="padding:6px 0 0">
-        <div class="f"><label>Condición</label><select data-pf="cond">${CONDS.map(([k,t])=>`<option value="${k}" ${p.cond===k?"selected":""}>${t}</option>`).join("")}</select></div>
+        <div class="f"><label>Condición</label><select data-pf="cond">${condsVis().map(([k,t])=>`<option value="${k}" ${p.cond===k?"selected":""}>${t}</option>`).join("")}</select></div>
+        ${p.cond==="cooperador"?`<div class="f"><label>Relación con el conductor</label><input data-pf="rel" list="dlRel" value="${esc(p.rel||"")}" placeholder="padre"><datalist id="dlRel"><option>padre</option><option>madre</option><option>hermano/a</option><option>pareja</option><option>familiar</option><option>amigo/a</option><option>conocido/a</option><option>empleador/a</option></datalist></div>
+        <div class="f w2"><label>Cómo le dejó el vehículo y por qué sabía que no tenía permiso</label><textarea data-pf="coopTxt" rows="2" placeholder="Ej.: Es el padre y el titular del coche. Sabía que su hijo no se ha sacado nunca el carnet y le dejó las llaves para ir a comprar tabaco.">${esc(p.coopTxt||"")}</textarea></div>`:""}
         ${p.cond==="otro"?`<div class="f"><label>¿Cuál?</label><input data-pf="condOtra" value="${esc(p.condOtra||"")}" placeholder="propietario del inmueble"></div>`:""}
         <div class="f w2"><div style="display:flex;gap:6px"><button class="mic dnib" data-pcam="${i}" style="flex:2">📷 ${p._caras===1?"Foto de la otra cara":"Foto del DNI"}</button><button class="mic dnib" data-pgal="${i}" style="flex:1">🖼️ Galería</button></div><p class="hint" style="margin:6px 0 0">🔒 La foto del DNI no se guarda: se lee en el propio móvil, sin internet, y solo quedan los datos escritos.</p></div>
         <p class="hint w2" style="margin:0" data-pmsg="${i}">${esc(personaMsg[p.id]||"")}</p>
@@ -2802,8 +2812,8 @@ function personasHtml(){
         <div class="row w2" style="margin-top:4px"><button class="btn sec" data-pdel="${i}" style="color:#b42318">Quitar a esta persona</button></div>
       </div>`:""}</div>`;};
   return `<div id="persList">${L.map(card).join("")}</div>
-    <div class="lbl">Añadir implicado</div>
-    <div class="chips">${CONDS.map(([k,t])=>`<button class="chip" data-padd="${k}">+ ${t}</button>`).join("")}</div>
+    <div class="lbl">${isPrev()?"Añadir implicado":"Añadir investigado"}</div>
+    <div class="chips">${condsVis().map(([k,t])=>`<button class="chip" data-padd="${k}">+ ${t}</button>`).join("")}</div>
     <input type="file" accept="image/*" capture="environment" id="fPCam" class="hidden"><input type="file" accept="image/*" multiple id="fPGal" class="hidden">`;
 }
 function bindPersonas(){
@@ -3695,6 +3705,7 @@ function diligencias(){
   else L.push(D_dgt());
   if(isDet())L.push(P_detencion(),P_ajg(),C("cedula","Cédula de citación"));
   else L.push(C("derechos","Información de derechos al investigado no detenido"),C("ajg","Asistencia jurídica gratuita"),C("cedula","Cédula de citación"));
+  coops().forEach(p=>L.push(C("derechos_"+p.id,"Información de derechos al investigado no detenido (cooperador "+coopNombre(p)+")"),C("cedula_"+p.id,"Cédula de citación (cooperador "+coopNombre(p)+")")));
   L.push(D_antecedentes());
   const m=D_medidas(); if(m)L.push(m);
   if(viaAdmOn())L.push(D_viaAdm());
@@ -3727,6 +3738,7 @@ function resumenTg(){
     L.push("Motivo: "+(st.supuesto==="otro"?(has(d.inicioOtro)?lineas("inicioOtro").join(" ").split(/(?<=\.)\s/)[0]:"Otro"):S+(st.supuesto==="accidente"&&d.accHeridos==="si"?" con posibles heridos":"")+(st.supuesto!=="control"&&has(d.detalle)?" ("+sinQue(d.detalle)+")":"")));
     if(veh.trim())L.push("Vehículo: "+veh);
     if(cond)L.push("Conductor: "+cond);
+    coops().forEach(p=>L.push("Cooperador necesario: "+(has(p.nombre)?p.nombre:"—")+(conDni&&has(p.dni)?" ("+(p.docTipo||"DNI")+" "+p.dni+")":"")+(has(p.rel)?" – "+p.rel.trim():"")+", investigado no detenido"));
     if((alcoh()||conc383())&&sint.length)L.push("Síntomas: "+sint.join(", "));
     if(drog()){const sg=drTxt(DR_SG,"drSigG").concat(drTxt(DR_SE,"drSigE").map(t=>t.replace(/^\([\d.]+\)\s*/,"")));if(sg.length)L.push("Signos: "+sg.join(", "));
       L.push("Test saliva ("+(cfg.droga||"DrugWipe 5S")+(has(d.drHora)?", "+d.drHora+" h":"")+"): positivo"+(drSust().length?" a "+drSust().join(", "):"")+(d.drMuestra!=="no"?" · muestra al laboratorio":"")+(d.drContraste==="si"?" · pide contraste":""));
@@ -3745,6 +3757,7 @@ function resumenTg(){
   p+={control:"en control preventivo"+(alc()?" de alcoholemia":"")+" se da el alto",anomala:"tras observar una conducción anómala"+(has(d.detalle)?" ("+d.detalle+")":"")+" se da el alto",infraccion:"tras observar una infracción"+(has(d.detalle)?" ("+d.detalle+")":"")+" se da el alto",accidente:"con motivo de un accidente de tráfico"+(has(d.detalle)?" ("+d.detalle+")":"")+" se interviene",rutina:"en servicio se da el alto"+(has(d.detalle)?" ("+d.detalle+")":""),otro:(has(d.inicioOtro)?lineas("inicioOtro").join(" ").replace(/\.$/,""):"se interviene")}[st.supuesto];
   p+=(veh.trim()?" al "+veh:"")+". ";
   if(cond)p+="Conductor: "+cond+". ";
+  coops().forEach(c=>p+="Se investiga además a "+(has(c.nombre)?c.nombre:"—")+(has(c.rel)?" ("+c.rel.trim()+")":"")+" como cooperador necesario por facilitarle el vehículo. ");
   if(is379()){ if(sint.length)p+="Presenta "+sint.join(", ")+". "; if(prue)p+="Pruebas: "+prue+". "; }
   else p+="Consultada la DGT, "+val("dgtTxt")+". ";
   p+=sit.charAt(0).toUpperCase()+sit.slice(1)+". ";
@@ -3854,9 +3867,10 @@ function novIntervencion(){
   if(isInf()){const n=personas().filter(p=>has(p.nombre)).length;return n?CODIGOS.idp+" ("+n+")":"";}
   if(isPrev()){const c=[];if(isDet())c.push(CODIGOS.det);c.push(CODIGOS.idp);return c.map(x=>x+" ("+(x===CODIGOS.idp?1+personas().filter(p=>has(p.nombre)).length:1)+")").join(", ");}
   const c=[];if(isDet())c.push(CODIGOS.det);c.push(CODIGOS.idp,CODIGOS.idv,CODIGOS.dsv);
+  const nCo=coops().filter(p=>has(p.nombre)).length;
   if(alcoh())c.push(CODIGOS.dig,CODIGOS.evi,CODIGOS.pos);
   if(is383()&&(d.negSust||"alcohol")!=="drogas")c.push(CODIGOS.dig);
-  return c.map(x=>x+" (1)").join(", ");
+  return c.map(x=>x+" ("+(x===CODIGOS.idp?1+nCo:1)+")").join(", ");
 }
 function U2(x){return has(x)?String(x).trim().toUpperCase():"";}
 function novLugar(){if(isActa())return has(d.acLugar)?U2(sinArt(d.acLugar))+". 46160 LLIRIA (VALENCIA)":"";if(isInf())return has(d.infLugar)?U2(sinArt(d.infLugar))+". 46160 LLIRIA (VALENCIA)":"";return has(d.lugar)?U2(sinArt(d.lugar))+". 46160 LLIRIA (VALENCIA)":"";}
@@ -3911,6 +3925,7 @@ function novActuacion(){
   else if(md==="entregado")P.push("Que en el lugar se persona "+(has(d.entregadoA)?d.entregadoA:"un conductor habilitado")+", el cual se hace cargo del vehículo.");
   else if(md==="estacionado")P.push("Que el vehículo queda inmovilizado"+(has(d.lugarEst)?" en "+d.lugarEst:" en el lugar")+".");
   frasesActas().forEach(({T,a})=>P.push("Que asimismo se levanta acta-denuncia por infracción del art. "+T.art+" de la LO 4/2015 ("+T.n.toLowerCase()+")"+(has(a.hechos)?": "+a.hechos.replace(/\.$/,""):"")+"."));
+  coops().forEach(c=>P.push("Que se investiga asimismo a "+(has(c.nombre)?c.nombre:"______")+(has(c.dni)?", con "+(c.docTipo||"DNI")+" "+c.dni:"")+(has(c.rel)?", "+c.rel.trim()+" del conductor,":"")+" como presunto cooperador necesario del delito del artículo 384 del Código Penal, por haberle facilitado el vehículo conociendo que carecía de permiso, informándole de sus derechos como investigado no detenido"+(has(d.jrFecha)?" y citándole igualmente a juicio rápido":"")+"."));
   P.push("Que se instruyen diligencias por un presunto delito contra la seguridad vial ("+delArt()+")"+(has(d.expte)?", atestado nº "+d.expte:"")+".");
   return P.join("\n\n");
 }
@@ -4236,6 +4251,8 @@ function docsIncluidos(){
   todos.forEach(D=>{
     if(!D.calle){if(!excl.has(D.id))out.push(D);return;}
     if(D.id==="r_protocolos"){out.push(D_tickets());return;}
+    const cp=/^c_(derechos|cedula)_(.+)$/.exec(D.id);
+    if(cp){const pp=coops().find(x=>x.id===cp[2]);if(pp){const C=(cp[1]==="derechos"?C_derechos:C_cedula)(horaCalle(D.id),pp);out.push(expFmt==="pdf"?ajustarHoja(C):C);}return;}
     if(fun[D.id]){const C=fun[D.id](horaCalle(D.id));out.push(expFmt==="pdf"?ajustarHoja(C):C);}
   });
   return out;
@@ -4575,19 +4592,29 @@ function C_impregnacion(h){
     {k:"p",x:"Y para que así conste firma la presente diligencia de conformidad con la misma en presencia de la Fuerza Actuante en el lugar fecha y hora arriba señalados."},
     {k:"sign",c:["Conductor/a","Instructor/a","Secretario/a"]}]};
 }
-function C_derechos(h){
+function coopNombre(p){return has(p.nombre)?up(p.nombre):"______";}
+function coopTexto(p){if(!has(p.coopTxt))return "";return formalizar(p.coopTxt).split(/\n+/).map(x=>x.replace(/^-*\s*Que,?\s+/i,"").trim()).filter(Boolean).join(" ").replace(/^\w/,c=>c.toLowerCase()).replace(/([^.])$/,"$1.");}
+function coopResumen(p){const veh=[d.marca,d.modelo].filter(has).join(" ");return ("Facilitar el vehículo "+(veh?veh+" ":"")+"con matrícula "+(has(d.matricula)?d.matricula:"______")+" a "+(has(d.nombre)?d.nombre:"______")+", conociendo que carece de permiso o licencia de conducción en vigor, siendo sorprendido este conduciéndolo por "+(has(d.lugar)?sinArt(d.lugar):"______")+".").toUpperCase();}
+function coopParrafos(p){
+  const P=["---Que realizadas las gestiones oportunas, se comprobó que el vehículo había sido facilitado al conductor por D./Dña. "+coopNombre(p)+", con "+(p.docTipo||"DNI")+" núm. "+(has(p.dni)?up(p.dni):"______")+(has(p.rel)?", "+p.rel.trim()+" del mismo":"")+"."];
+  const t=coopTexto(p).replace(/\bcoche\b/gi,"vehículo").replace(/\bcarn[eé]t?\b/gi,"permiso de conducción");if(t)P.push("---Que respecto a la forma en que le facilitó el vehículo, se hace constar que "+t);
+  P.push("---Que dado que D./Dña. "+coopNombre(p)+" conocía que el conductor carecía de autorización administrativa para conducir y, aun así, le facilitó el vehículo, sería presunto/a cooperador/a necesario/a (artículo 28 b) del Código Penal) del delito contra la seguridad vial del artículo 384 del Código Penal, por lo que se le informó de los derechos que le asisten en calidad de investigado/a no detenido/a, según consta en diligencia aparte"+(has(d.jrFecha)?", siendo citado/a igualmente a juicio rápido":"")+".");
+  return P;
+}
+function C_derechos(h,pp){
+  const X=pp||{nombre:d.nombre,dni:d.dni,docTipo:d.docTipo};
   const lugarH=has(d.lugar)?sinArt(d.lugar).toUpperCase():"______";
   const fh=has(d.fechaHechos)?(()=>{const[y,mo,dd]=d.fechaHechos.split("-").map(Number);return dd+" DE "+MESES[mo-1].toUpperCase();})():"______";
-  return {id:"c_derechos",n:"Información de derechos al investigado no detenido",folio:1,b:[
+  return {id:pp?"c_derechos_"+pp.id:"c_derechos",n:"Información de derechos al investigado no detenido"+(pp?" ("+coopNombre(pp)+")":""),folio:1,b:[
     {k:"title",x:"DILIGENCIA DE INFORMACIÓN DE DERECHOS AL INVESTIGADO NO DETENIDO.-"},
     {k:"p",x:encCalle(h,false)+", se procede a informar de sus derechos en un lenguaje sencillo y accesible, o en el caso de no entender la lengua o idioma utilizado, en el momento más inmediato posible, que a continuación se reseña y bajo las circunstancias que igualmente se detallan:"},
     {k:"p",x:"**FILIACIÓN INVESTIGADO NO DETENIDO/A:**"},
-    {k:"p",x:"D/Dña. **"+up(d.nombre)+".**",ind:1},{k:"p",x:(d.docTipo==="Pasaporte"?"Pasaporte ":"DNI/NIE ")+up(d.dni)+".",ind:1},
+    {k:"p",x:"D/Dña. **"+up(X.nombre)+".**",ind:1},{k:"p",x:(X.docTipo==="Pasaporte"?"Pasaporte ":"DNI/NIE ")+up(X.dni)+".",ind:1},
     {k:"p",x:"Asimismo se le informa por escrito de los siguientes extremos:",ind:1},
     {k:"p",x:"1. Lugar, fecha y hora de la comisión del delito: **EL DÍA "+fh+" A LAS "+hh(d.horaHechos)+" EN "+lugarH+".**"},
-    {k:"p",x:"2. Breve resumen de los hechos: **"+resumenDerechos()+"**"},
-    {k:"p",x:"3. Calificación penal provisional de los hechos: "+(isFD()?lista(fdDelitos().map(x=>x.cal))+".":"DELITO CONTRA LA SEGURIDAD VIAL, POR "+delCorto().toUpperCase()+" ("+delArt().toUpperCase()+").")},
-    {k:"p",x:"4. Relación de indicios de los que se deduce la participación del investigado en el hecho: **PRESUNTO/A AUTOR/A DEL DELITO.**"},
+    {k:"p",x:"2. Breve resumen de los hechos: **"+(pp?coopResumen(pp):resumenDerechos())+"**"},
+    {k:"p",x:"3. Calificación penal provisional de los hechos: "+(pp?"COOPERACIÓN NECESARIA (ART. 28 B) C.P.) EN UN DELITO CONTRA LA SEGURIDAD VIAL, POR "+DELITO[st.sub384].corto.toUpperCase()+" (ART. 384 C.P.).":isFD()?lista(fdDelitos().map(x=>x.cal))+".":"DELITO CONTRA LA SEGURIDAD VIAL, POR "+delCorto().toUpperCase()+" ("+delArt().toUpperCase()+").")},
+    {k:"p",x:"4. Relación de indicios de los que se deduce la participación del investigado en el hecho: **"+(pp?"PRESUNTO/A COOPERADOR/A NECESARIO/A DEL DELITO, AL HABER FACILITADO EL VEHÍCULO AL CONDUCTOR CONOCIENDO QUE CARECÍA DE PERMISO.":"PRESUNTO/A AUTOR/A DEL DELITO.")+"**"},
     {k:"p",x:"Seguidamente el investigado, de conformidad con lo dispuesto en el art. 520 de la LECrim, es informado de los derechos que le asisten y especialmente de los siguientes:"},
     {k:"p",x:"**a) Derecho a guardar silencio no declarando si no quiere, a no contestar alguna o algunas de las preguntas que le formulen, o a manifestar que sólo declarará ante el Juez.**"},
     {k:"p",x:"**b) Derecho a no declarar contra sí mismo y a no confesarse culpable.**"},
@@ -4601,10 +4628,11 @@ function C_derechos(h){
     {k:"p",x:"Y para que así conste, se extiende por diligencia, en el lugar y fecha anteriormente señalados, firmándola el/la investigado/a y los Agentes actuantes como Instructor y Secretario.--"},
     {k:"sign",c:["Instructor","Secretario","Investigado"]}]};
 }
-function C_cedula(h){
+function C_cedula(h,pp){
+  const X=pp||{nombre:d.nombre,dni:d.dni,docTipo:d.docTipo,domicilio:d.domicilio,telefono:d.telefono};
   const sede=d.sedeJuz||"";
   const fjr=has(d.jrFecha)?(()=>{const[y,mo,dd]=d.jrFecha.split("-").map(Number);return dd+" de "+MESES[mo-1].toUpperCase()+" de "+y;})():"______";
-  return {id:"c_cedula",n:"Cédula de citación",folio:1,b:[
+  return {id:pp?"c_cedula_"+pp.id:"c_cedula",n:"Cédula de citación"+(pp?" ("+coopNombre(pp)+")":""),folio:1,b:[
     {k:"title",x:"CÉDULA DE CITACIÓN PARA JUICIOS RÁPIDOS POR DELITO.-"},
     {k:"chks",lead:"En Calidad de:",items:[["Denunciado",true],["Perjudicado",false],["Testigo",false],["Perito o facultativo",false]]},
     {k:"p",x:"en el Atestado nº "+v(d.expte)+" de fecha "+fl(d.fechaHechos)+" de la Policía Local de Llíria (Valencia), por la presente se le comunica que deberá personarse el día **"+fjr+"** a las **"+hh(d.jrHora)+"** horas, en el juzgado número **"+v(d.juzgado)+"** de Primera Instancia e Instrucción de los de Llíria (Valencia) sito en:"},
@@ -4621,10 +4649,11 @@ function C_cedula(h){
     {k:"chks",col:1,items:[["**DENUNCIADO:** Se le informa que en caso de incomparecencia en el juzgado en el día y hora señalados, la orden de comparecencia podrá convertirse en orden de detención (Art. 487 de la Ley de Enjuiciamiento Criminal).",true],["**PERJUDICADO U OFENDIDO:** De no comparecer en la causa y no hacer renuncia ni reserva de acciones civiles, el Ministerio Fiscal las ejercitará si correspondiente.",false],["**TESTIGO, PERITO O FACULTATIVO:** Se le informa que conforme a los artículos 796.1.4ª y 797.1.4ª de la Ley de Enjuiciamiento Criminal, en caso de incomparecencia sin justa causa incurrirá en multa de 200 a 5.000 Euros, y si persistiere en su resistencia podrá ser conducido a la presencia del Juez Instructor por los Agentes de la Autoridad, y perseguido por el delito de Obstrucción a la justicia, conforme a lo previsto en el artículo 420 de la Ley de Enjuiciamiento Criminal.",false]]},
     {k:"center",x:"En Llíria (Valencia) a las "+hh(h)+" horas del día "+fl(d.fechaHechos)},
     {k:"gap0"},{k:"p",x:"**ENTERADO:**"},{k:"gap0"},{k:"gap0"},
-    {k:"p",x:"**Fdo.: D/Dª** "+up(d.nombre)+", **"+(d.docTipo||"DNI")+":** "+up(d.dni)},
-    {k:"p",x:"**Domicilio:** "+up(d.domicilio)+", **Teléfono:** "+vo(d.telefono)}]};
+    {k:"p",x:"**Fdo.: D/Dª** "+up(X.nombre)+", **"+(X.docTipo||"DNI")+":** "+up(X.dni)},
+    {k:"p",x:"**Domicilio:** "+up(X.domicilio)+", **Teléfono:** "+vo(X.telefono)}]};
 }
-const CALLE_DOCS=()=>{if(isJidl())return jidlCalleDocs();const der=isDet()?[["c_detencion","Detención e información de derechos (copia para el detenido)",()=>P_detencion()],["c_ajgdoc","Asistencia jurídica gratuita y «Habeas Corpus» (copia para el detenido)",()=>P_ajg()]]
+const CALLE_DOCS=()=>CALLE_DOCS0().concat(coops().flatMap(p=>[["c_derechos_"+p.id,"Derechos al investigado no detenido — cooperador "+coopNombre(p),h=>C_derechos(h,p)],["c_cedula_"+p.id,"Cédula de citación — cooperador "+coopNombre(p),h=>C_cedula(h,p)]]));
+const CALLE_DOCS0=()=>{if(isJidl())return jidlCalleDocs();const der=isDet()?[["c_detencion","Detención e información de derechos (copia para el detenido)",()=>P_detencion()],["c_ajgdoc","Asistencia jurídica gratuita y «Habeas Corpus» (copia para el detenido)",()=>P_ajg()]]
     :[["c_derechos","Información de derechos al investigado no detenido",C_derechos],["c_ajgdoc","Asistencia jurídica gratuita y «Habeas Corpus» (opcional)",()=>P_ajg()]];
   if(drog())return [["c_drogas","Derechos de la persona sometida a pruebas de drogas",C_drogas]].concat(der,[["c_cedula","Cédula de citación",C_cedula]]);
   if(is383())return ((d.negSust||"alcohol")!=="drogas"?[["c_garantias","Derechos y garantías de las pruebas de alcoholemia",C_garantias]]:[]).concat([["c_negativa","Acta de requerimiento y negativa a las pruebas",C_negativa]],der,[["c_cedula","Cédula de citación",C_cedula]]);

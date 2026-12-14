@@ -159,7 +159,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v59</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v60</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -1800,7 +1800,8 @@ function analizar(raw){
   else if(/nunca|no tiene (el )?(carnet|carn[eé]|permiso)|carece|sin (carnet|carn[eé]|permiso)|no ha (obtenido|sacado)/.test(low))st2.sub384="nunca";
   // supuesto
   if(/accidente|colisi[oó]n|choc|alcance|siniestro|atropell/.test(low))st2.supuesto="accidente";
-  else if(/control/.test(low))st2.supuesto="control";
+  else if(/zigzag|haciendo eses|\beses\b|invad|an[oó]mal|err[aá]tic|bandaz|dando tumbos|descontrol/.test(low))st2.supuesto="anomala";
+  else if(/\bcontrol(es)?\b/.test(low))st2.supuesto="control";
   else if(/zigzag|eses\b|invad|anómal|anomal|errátic|eratic|bandaz|dando tumbos/.test(low))st2.supuesto="anomala";
   else if(/sem[aá]foro|stop\b|ceda|sentido contrario|direcci[oó]n contraria|velocidad|sin luces|sin cintur[oó]n|m[oó]vil|infracci[oó]n|prohibid/.test(low))st2.supuesto="infraccion";
   // situación
@@ -3865,7 +3866,8 @@ function novActuacion(){
   const lug=has(d.lugar)?" en "+d.lugar:"";
   if(sup==="control")P.push("Que "+h+"en control preventivo de "+(alc()?"alcoholemia":"vehículos")+lug+", se procede a dar el alto de forma aleatoria a"+vehTxt.replace(/^el/,"l")+".");
   else if(sup==="accidente")P.push("Que "+h+"se recibe aviso"+(has(d.avisoDe)?" de "+d.avisoDe:"")+" de un accidente de circulación"+lug+(has(d.detalle)?", "+d.detalle:"")+", siendo uno de los vehículos implicados "+vehTxt+".");
-  else if(sup==="anomala"||sup==="infraccion")P.push("Que "+h+"se observa "+vehTxt+" circulando"+lug+(has(d.detalle)?", observándose que "+d.detalle:"")+", por lo que se procede a darle el alto.");
+  else if(sup==="anomala")P.push("Que "+h+"se observa "+vehTxt+" circulando de forma anómala"+lug+(has(d.detalle)?" ("+d.detalle.trim().replace(/\.$/,"")+")":"")+", por lo que se procede a darle el alto.");
+  else if(sup==="infraccion")P.push("Que "+h+"se observa "+vehTxt+" cometiendo una infracción"+(has(d.infArt)?" al artículo "+d.infArt:"")+lug+(has(d.detalle)?" ("+d.detalle.trim().replace(/\.$/,"")+")":"")+", por lo que se procede a darle el alto.");
   else P.push("Que "+h+"se procede a dar el alto a"+vehTxt.replace(/^el/,"l")+lug+(has(d.detalle)?", "+d.detalle:"")+".");
   const nom=has(d.nombre)?d.nombre:"el conductor";
   if(drog()){
@@ -4853,11 +4855,19 @@ function syncChips(){
 
 /* texto de ejemplo (guía) del relato según el tipo de atestado */
 function relatoGuia(){
-  if(drog())return "Ej.: A las 12:45 nos avisa la central de un accidente en la calle Rascanya con la calle Valencia. Un Alfa Romeo gris matrícula 1234 ABC ha chocado contra dos coches aparcados. El conductor, Luis Pérez Gil, DNI 11111111H, está muy nervioso, no para de hablar, tiene las pupilas dilatadas y se rasca la cara. Le hacemos el test de drogas y da positivo a cocaína.";
-  if(is379())return window._relPh||"";
-  if(is383())return "Ej.: A las 02:15, en control preventivo de alcoholemia en la avenida de Valencia, damos el alto a un Seat León blanco matrícula 1234 ABC. El conductor se llama Pedro Gil Sanz, DNI 11111111H. Le pedimos tres veces que sople en el etilómetro, le explicamos que negarse es delito y aun así se niega. Dice que no ha bebido y que no piensa soplar. Huele a alcohol, tiene los ojos rojos y le cuesta hablar.";
-  const ini="Ej.: A las 18:40, en control preventivo en la avenida de Valencia, damos el alto a un Renault Clio gris matrícula 5678 KLM. El conductor se llama Pedro Gil Sanz, DNI 11111111H. ";
-  return ini+({
+  const V="un Seat Ibiza blanco matrícula 1234 BCD";
+  const ini={
+    control:"Ej.: A las 23:15, en control preventivo"+(alc()||is383()?" de alcoholemia":"")+" en la Plaza Mayor, damos el alto a "+V+". ",
+    anomala:"Ej.: A las 23:15, patrullando por la avenida de Valencia, vemos "+V+" que va haciendo eses e invade dos veces el carril contrario. Le damos el alto en la Plaza Mayor. ",
+    infraccion:"Ej.: A las 23:15 vemos "+V+" que se salta el semáforo en rojo de la avenida de Valencia con la calle Duc de Llíria. Le damos el alto unos metros más adelante. ",
+    accidente:"Ej.: A las 23:15 nos avisa la central de un accidente en la avenida de Valencia. "+V.charAt(0).toUpperCase()+V.slice(1)+" ha chocado por alcance contra un Citroën C4 parado en el semáforo. No hay heridos. ",
+    rutina:"Ej.: A las 23:15, patrullando por la Plaza Mayor, damos el alto a "+V+" porque lleva el piloto trasero fundido. "
+  }[st.supuesto]||"Ej.: ";
+  if(drog())return ini+"El conductor, Luis Pérez Gil, DNI 11111111H, está muy nervioso, no para de hablar, tiene las pupilas dilatadas y se rasca la cara. Le hacemos el test de drogas y da positivo a cocaína.";
+  if(is383())return ini+"El conductor se llama Pedro Gil Sanz, DNI 11111111H. Le pedimos tres veces que sople en el etilómetro, le explicamos que negarse es delito y aun así se niega. Dice que no ha bebido y que no piensa soplar. Huele a alcohol, tiene los ojos rojos y le cuesta hablar.";
+  const per="El conductor se llama Juan Pérez García, DNI 12345678Z. ";
+  if(is379())return ini+per+"Hálito alcohólico y ojos enrojecidos. En el digital da 0,75; en el evidencial 0,70 a las 23:32 y 0,68 a las 23:44. No quiere contraste."+(con384()?" Consultada la DGT, no le consta haber obtenido nunca permiso.":"");
+  return ini+per+({
     nunca:"Requerido el permiso, manifiesta que no tiene. Consultada la base de datos de la DGT, no le consta haber obtenido nunca permiso ni licencia de conducción. El vehículo es propiedad de su padre.",
     puntos:"Requerido el permiso, manifiesta que lo tiene sin puntos. Consultada la DGT, le consta la pérdida de vigencia del permiso por pérdida total de los puntos asignados, notificada el 10 de marzo de 2026 y en vigor.",
     judicial:"Requerido el permiso, manifiesta que se lo han retirado. Consultada la DGT, le consta privación del derecho a conducir por sentencia del Juzgado de lo Penal nº 2 de Valencia, de dos años, en vigor hasta el 5 de junio de 2027."

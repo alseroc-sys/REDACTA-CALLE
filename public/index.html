@@ -159,7 +159,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v62</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v63</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -2705,7 +2705,8 @@ const FORMAL=[
  [/\b(le|les) (informamos|informo)\b/gi,"los agentes le informan"],
  [/\b(est[aá]bamos|estamos) patrullando\b/gi,"los agentes se encontraban realizando labores de patrullaje"],
  [/\b(est[aá]bamos|estamos) de servicio\b/gi,"los agentes se encontraban prestando servicio"],
- [/\bnos (llaman|llamaron|avisan|avisaron|comunican|comunicaron|pasan aviso|pasaron aviso) (?:de|desde) (?:la )?central\b/gi,"se recibe comunicado de la Central de la Policía Local"],
+ [/\bnos (?:llaman|llamaron|avisan|avisaron|comunican|comunicaron|pasan aviso|pasaron aviso|llama|llam[oó]|avisa|avis[oó]|comunica|comunic[oó]|pasa aviso|pas[oó] aviso) (?:de |desde )?(?:la )?central(?:ita)?(?: de (?:la )?polic[ií]a(?: local)?)?(?:,? (?:porque|diciendo que|para decir que|que|de que))?\b/gi,"se recibe aviso de la Central de la Policía Local, comunicando que"],
+ [/\bnos (?:llama|llam[oó]|avisa|avis[oó]) (un|una|el|la) (vecin[oa]|testigo|ciudadan[oa]|vigilante|due[ñn][oa]|encargad[oa]|camarer[oa])(?:,? (?:porque|diciendo que|que))?\b/gi,"se recibe llamada de $1 $2, comunicando que"],
  [/\bnos (llaman|llamaron|avisan|avisaron|comunican|comunicaron)\b/gi,"se recibe aviso"],
  [/\bnos (dice|dijo|cuenta|cont[oó]|explica|explic[oó]|comenta|coment[oó]|refiere|refiri[oó])\b/gi,"manifiesta a los agentes"],
  [/\b(dice|dijo|comenta|coment[oó]|cuenta|cont[oó]|explica|explic[oó]) que\b/gi,"manifiesta que"],
@@ -2726,8 +2727,10 @@ const FORMAL=[
  [/\b(le|lo|la) (llevamos|trasladamos)\b/gi,"es trasladado"],
  [/\b(le|les) (decimos|dijimos|indicamos|ordenamos)\b/gi,"los agentes le indican"],
  [/\b(le|lo|la) (pillamos|pillaron)\b/gi,"es sorprendido"],
+ [/\b(la|lo|las|los) (intervenimos|requisamos|incautamos|cogemos|recogemos)\b/gi,"se procede a su intervención"],
  [/\b(intervenimos|requisamos|le quitamos|les quitamos)\b/gi,"se procede a la intervención de"],
  [/\b(contactamos|hablamos por tel[eé]fono) con\b/gi,"se contacta con"],
+ [/\bcomunicando que,? porque\b/gi,"comunicando que"],
  [/\bhablamos con\b/gi,"los agentes se entrevistan con"],
  [/\b(hacemos|hicimos) fotos\b/gi,"se realiza reportaje fotográfico"],
  [/\b(vamos|fuimos|nos desplazamos|nos dirigimos|nos trasladamos)\b/gi,"los agentes se desplazan"],

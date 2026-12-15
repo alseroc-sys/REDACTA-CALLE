@@ -159,7 +159,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v63</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v64</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -359,7 +359,7 @@ details.grp .cnt.falta{color:var(--warn)}
       </div>
       <div id="outDoc" class="hidden">
         <div id="instrWarn"></div><div id="detWarn"></div>
-        <div id="missWarn"></div>
+        <div id="missWarn"></div><div id="dudWarn"></div>
         <div class="lbl" style="margin-top:0" id="lblDocs">Diligencias del atestado, en orden</div>
         <div class="dlist" id="dlist"></div>
         <div class="manual" id="notaCalle">Las marcadas <b>CALLE</b> se hacen a mano en el lugar y las de <b>RETÉN</b> en dependencias (por ejemplo, los protocolos del etilómetro). La app no las genera: se intercalan en su sitio.</div>
@@ -2698,15 +2698,21 @@ const FORMAL=[
  [/\b(llamamos|tocamos) (a la puerta|al timbre|al)\b/gi,"los agentes llaman $2"],[/\b(llamamos)\b/gi,"los agentes llaman"],
  [/\b(preguntamos)\b/gi,"los agentes preguntan"],[/\b(esperamos)\b/gi,"los agentes esperan"],[/\b(volvemos)\b/gi,"los agentes vuelven"],[/\b(acordonamos|balizamos)\b/gi,"los agentes acordonan"],[/\bprocedimos a\b/gi,"los agentes procedieron a"],
  [/\b(le|lo|la) (paramos|paramos|paran)\b/gi,"los agentes le dan el alto"],[/\bparamos a\b/gi,"los agentes dan el alto a"],
- [/\b(realizamos|hacemos|hicimos) (la|el|una|un) /gi,"se realiza $2 "],
- [/\b(consultamos|miramos)\b/gi,"se consulta"],[/\b(solicitamos|pedimos)\b/gi,"se solicita"],
+ [/\b(le|les) (realizamos|hacemos|hicimos) (la|el|una|un) /gi,"los agentes $1 realizan $3 "],
+ [/(?<!\b(?:le|les|lo|la|los|las|nos|me|te|se) )\b(realizamos|hacemos|hicimos) (la|el|una|un) /gi,"se realiza $2 "],
+ [/\b(lo|la|los|las) miramos\b/gi,"los agentes $1 examinan"],
+ [/(?<!\b(?:le|les|lo|la|los|las|nos|me|te|se) )\b(consultamos|miramos) en\b/gi,"se consulta en"],
+ [/(?<!\b(?:le|les|lo|la|los|las|nos|me|te|se) )\bconsultamos\b/gi,"se consulta"],
+ [/(?<!\b(?:le|les|lo|la|los|las|nos|me|te|se) )\b(solicitamos|pedimos) (la|el|los|las|una|un|que)\b/gi,"se solicita $2"],
  [/\b(se comprueba|comprobamos) tanto en\b/gi,"se comprueba tanto en"],
  [/\bvisto lo que es el\b/gi,"examinado el"],[/\bque tiene que es\b/gi,"que es"],
  [/\b(le|les) (informamos|informo)\b/gi,"los agentes le informan"],
  [/\b(est[aá]bamos|estamos) patrullando\b/gi,"los agentes se encontraban realizando labores de patrullaje"],
  [/\b(est[aá]bamos|estamos) de servicio\b/gi,"los agentes se encontraban prestando servicio"],
  [/\bnos (?:llaman|llamaron|avisan|avisaron|comunican|comunicaron|pasan aviso|pasaron aviso|llama|llam[oó]|avisa|avis[oó]|comunica|comunic[oó]|pasa aviso|pas[oó] aviso) (?:de |desde )?(?:la )?central(?:ita)?(?: de (?:la )?polic[ií]a(?: local)?)?(?:,? (?:porque|diciendo que|para decir que|que|de que))?\b/gi,"se recibe aviso de la Central de la Policía Local, comunicando que"],
- [/\bnos (?:llama|llam[oó]|avisa|avis[oó]) (un|una|el|la) (vecin[oa]|testigo|ciudadan[oa]|vigilante|due[ñn][oa]|encargad[oa]|camarer[oa])(?:,? (?:porque|diciendo que|que))?\b/gi,"se recibe llamada de $1 $2, comunicando que"],
+ [/\bnos (?:llama|llam[oó]|avisa|avis[oó]|telefonea) ((?:un|una|el|la|los|las|su|unos|unas) [^,.]{2,60}?),? (?:porque|diciendo que|para decir que|para avisar de que|ya que|que)\b/gi,"se recibe llamada de $1, comunicando que"],
+ [/\b((?:un|una|el|la|los|las|unos|unas) [a-záéíóúñ ]{2,40}?) nos (?:llama|llam[oó]|avisa|avis[oó]|llaman|avisan),? (?:porque|diciendo que|para decir que|para avisar de que|ya que)\b/gi,"se recibe llamada de $1, comunicando que"],
+ [/\bnos (?:llama|llam[oó]|avisa|avis[oó]) ((?:un|una|el|la|su) [a-záéíóúñ ]{2,40}?)(?=[,.]|$)/gi,"se recibe llamada de $1"],
  [/\bnos (llaman|llamaron|avisan|avisaron|comunican|comunicaron)\b/gi,"se recibe aviso"],
  [/\bnos (dice|dijo|cuenta|cont[oó]|explica|explic[oó]|comenta|coment[oó]|refiere|refiri[oó])\b/gi,"manifiesta a los agentes"],
  [/\b(dice|dijo|comenta|coment[oó]|cuenta|cont[oó]|explica|explic[oó]) que\b/gi,"manifiesta que"],
@@ -2714,23 +2720,41 @@ const FORMAL=[
  [/\bnos (apunta|apunt[oó])\b/gi,"apunta a los agentes"],
  [/\bnos (insulta|insult[oó])\b/gi,"insulta a los agentes"],
  [/\bnos (amenaza|amenaz[oó])\b/gi,"amenaza a los agentes"],
- [/\b(le|lo|la|les|los|las) (pedimos|pidimos|requerimos)\b/gi,"los agentes le requieren"],
+ [/\b(le|lo|la) (pedimos|pidimos|requerimos)\b/gi,"los agentes le requieren"],[/\b(les|los|las) (pedimos|pidimos|requerimos)\b/gi,"los agentes les requieren"],
  [/\b(le|les) (damos|dimos|hemos dado) el alto\b/gi,"los agentes proceden a darle el alto"],
  [/\b(damos|dimos|hemos dado) el alto a\b/gi,"los agentes proceden a dar el alto a"],
  [/\b(le|lo|la) identificamos como\b/gi,"se procede a su identificación, resultando ser"],
  [/\b(le|lo|la) identificamos\b/gi,"se procede a su identificación"],
  [/\b(va|iba|camina|caminaba)( andando)? por\b/gi,"transita por"],
+ [/\b(les|los|las) identificamos a todos\b/gi,"se procede a la identificación de todos ellos"],
  [/\b(les|los|las) identificamos\b/gi,"se procede a su identificación"],
  [/\b(le|lo|la) (detenemos|detuvimos|hemos detenido)\b/gi,"se procede a su detención"],
  [/\b(le|lo|la) (cacheamos|registramos)\b/gi,"se procede a realizar un cacheo superficial de seguridad"],
- [/\b(le|lo|la) (llevamos|trasladamos) a (dependencias|comisar[ií]a|jefatura|el ret[eé]n)\b/gi,"es trasladado a dependencias policiales"],
- [/\b(le|lo|la) (llevamos|trasladamos)\b/gi,"es trasladado"],
+ [/\b(le|lo) (llevamos|trasladamos) a (dependencias|comisar[ií]a|jefatura|el ret[eé]n)\b/gi,"es trasladado a dependencias policiales"],
+ [/\b(la) (llevamos|trasladamos) a (dependencias|comisar[ií]a|jefatura|el ret[eé]n)\b/gi,"los agentes la trasladan a dependencias policiales"],
+ [/\b(le|lo) (llevamos|trasladamos)\b/gi,"es trasladado"],[/\b(la) (llevamos|trasladamos)\b/gi,"los agentes la trasladan"],
  [/\b(le|les) (decimos|dijimos|indicamos|ordenamos)\b/gi,"los agentes le indican"],
  [/\b(le|lo|la) (pillamos|pillaron)\b/gi,"es sorprendido"],
  [/\b(la|lo|las|los) (intervenimos|requisamos|incautamos|cogemos|recogemos)\b/gi,"se procede a su intervención"],
+ [/\b(le|les) (intervenimos|requisamos|incautamos|quitamos) (la|el|los|las|una|un|unos|unas)\b/gi,"se $1 interviene $3"],
  [/\b(intervenimos|requisamos|le quitamos|les quitamos)\b/gi,"se procede a la intervención de"],
  [/\b(contactamos|hablamos por tel[eé]fono) con\b/gi,"se contacta con"],
  [/\bcomunicando que,? porque\b/gi,"comunicando que"],
+ [/\btenemos que\b/gi,"los agentes se ven obligados a"],
+ [/\bnos (vamos|fuimos|marchamos|retiramos)(?= *(?:[.,;]|$| del lugar| de all[ií]))/gi,"los agentes abandonan el lugar"],
+ [/\bnos (dimos|damos) cuenta\b/gi,"los agentes se percatan"],
+ [/\bnos (comenta|coment[oó]|dice|dijo|cuenta|cont[oó]|explica|explic[oó]) ((?:el|la|los|las|un|una|su) [a-záéíóúñ]+(?: [a-záéíóúñ]+)?) que\b/gi,"$2 manifiesta a los agentes que"],
+ [/\bse l[ií](a|ó) a\b/gi,"comienza a"],[/\bse l[ií](a|ó) a (gritar|insultar|golpear|dar golpes)\b/gi,"comienza a $2"],
+ [/\b(el|su|un) carn[eé]t?(?: de conducir)?\b/gi,"$1 permiso de conducción"],
+ [/\bcache(a)?mos\b/gi,"cacheamos"],[/\b(hemos|hubimos) de\b/gi,"los agentes se ven obligados a"],
+ [/\bnos encontramos con\b/gi,"los agentes se encuentran con"],
+ [/\bdamos con\b/gi,"los agentes localizan a"],
+ [/\b(le|les) (levantamos|hacemos|extendemos) (un )?acta\b/gi,"se $1 levanta acta-denuncia"],[/\bpor la (ley )?4\/(20)?15\b/gi,"por infracción de la Ley Orgánica 4/2015, de Protección de la Seguridad Ciudadana"],
+ [/\b(le|les) (ponemos|colocamos) (los )?grilletes\b/gi,"se procede a su engrilletamiento"],
+ [/\b(le|lo|les|los) (metemos|introducimos) en el (coche|veh[ií]culo) (patrulla|policial|camuflado)\b/gi,"se le introduce en el vehículo policial"],
+ [/\b(le|les) (leemos|leímos) (sus|los) derechos\b/gi,"se $1 informa de sus derechos"],
+ [/\b(se ha ido|se ha marchado|se ha largado|se ha pirado)(?! a)\b/gi,"ha abandonado el lugar"],[/\b(se fue|se march[oó]|se larg[oó]|se pir[oó])(?! a)\b/gi,"abandonó el lugar"],[/\b(se va|se marcha|se larga|se pira)(?! a)\b/gi,"abandona el lugar"],
+ [/\b(chicos|chavales)\b/gi,"jóvenes"],[/\bpatinete\b/gi,"patinete"],
  [/\bhablamos con\b/gi,"los agentes se entrevistan con"],
  [/\b(hacemos|hicimos) fotos\b/gi,"se realiza reportaje fotográfico"],
  [/\b(vamos|fuimos|nos desplazamos|nos dirigimos|nos trasladamos)\b/gi,"los agentes se desplazan"],
@@ -2752,17 +2776,53 @@ const FORMAL=[
  [/\b(le|la|les) (pega|peg[oó]|pegaba)\b/gi,"$1 golpea"],
  [/\bpolic[ií]a local\b/gi,"Policía Local"],[/\bguardia civil\b/gi,"Guardia Civil"],[/\bdni\b/gi,"DNI"],[/\bnie\b/gi,"NIE"]
 ];
-const COMUN=new Set(["el","la","los","las","un","una","unos","unas","se","siendo","al","a","en","tras","posteriormente","seguidamente","sobre","durante","cuando","mientras","le","lo","les","dicho","dicha","este","esta","ese","esa","una","como","que","ya","finalmente","también","ante","por","de","del","con","sin","emprende","manifiesta","exhibe","apunta","insulta","amenaza","es","son","hay","había","estaba","estaban","todo","todos","ambos","uno","otro","otra","no","y"]);
+const COMUN=new Set(["viene","saca","tira","dice","sale","llega","entra","abre","coge","lleva","tiene","está","hace","va","da","pone","mete","empieza","intenta","quiere","puede","sabe","reconoce","acaba","vuelve","sigue","sube","baja","pide","paga","firma","deja","entrega","muestra","huye","corre","lleva","mira","parece","resulta","consta","presenta","queda","pasa","dicen","vienen","salen","llegan","están","tienen","van","nos","me","mi","su","sus","al","del","este","estos","estas","aquí","allí","ahí","entonces","luego","después","antes","además","una","unas","el","la","los","las","un","una","unos","unas","se","siendo","al","a","en","tras","posteriormente","seguidamente","sobre","durante","cuando","mientras","le","lo","les","dicho","dicha","este","esta","ese","esa","una","como","que","ya","finalmente","también","ante","por","de","del","con","sin","emprende","manifiesta","exhibe","apunta","insulta","amenaza","es","son","hay","había","estaba","estaban","todo","todos","ambos","uno","otro","otra","no","y"]);
 function horaFormal(h,mm,parte){
-  h=+h;mm=mm||"00";if(parte){parte=parte.toLowerCase();if(/tarde|noche/.test(parte)&&h<12&&!(parte==="noche"&&h<5))h+=12;}
+  h=+h;mm=mm||"00";if(parte){parte=parte.toLowerCase();if(/tarde|noche/.test(parte)&&h<12&&!(parte==="noche"&&h<5))h+=12;if(parte==="noche"&&h===12)h=0;}
   return "siendo las "+String(h%24).padStart(2,"0")+":"+String(mm).padStart(2,"0")+" horas";
 }
+
+/* --- motor genérico: 1ª persona del plural -> «los agentes» + 3ª plural --- */
+const V1P_IRREG={vamos:"van",damos:"dan",somos:"son",estamos:"están",decimos:"dicen",dijimos:"dijeron",tenemos:"tienen",tuvimos:"tuvieron",ponemos:"ponen",pusimos:"pusieron",venimos:"vienen",vinimos:"vinieron",hacemos:"hacen",hicimos:"hicieron",vemos:"ven",vimos:"vieron",oímos:"oyen",oimos:"oyen",salimos:"salen",sabemos:"saben",supimos:"supieron",podemos:"pueden",pudimos:"pudieron",queremos:"quieren",quisimos:"quisieron",fuimos:"fueron",estuvimos:"estuvieron",dimos:"dieron",traemos:"traen",trajimos:"trajeron",leemos:"leen",leímos:"leyeron",caemos:"caen",reducimos:"reducen",redujimos:"redujeron",conducimos:"conducen",condujimos:"condujeron",oyemos:"oyen"};
+const V1P_IE=/^(advert|sent|cerr|empez|entend|pens|despert|comenz|perd|ment|prefer|requer|encend|defend|atend|extend|despert|calent|recomend|sugerir|herv)/;
+const V1P_UE=/^(cont|encontr|mostr|prob|record|volv|devolv|mov|solt|comprob|acost|colg|rog|son|resolv|torc|demostr|recost|absolv|envolv|promov)/;
+const V1P_I=/^(ped|segu|conseg|persegu|repet|serv|imped|med|vest|correg|eleg|desped|sonre|ri|reñ|ceñ)/;
+const V1P_NO=new Set(["gramos","kilogramos","miligramos","centigramos","ramos","tramos","mismos","últimos","ultimos","próximos","proximos","primos","extremos","máximos","maximos","mínimos","minimos","íntimos","ánimos","legítimos","anónimos","racimos","remos","supremos","amos","décimos","decimos?","óptimos","sumos","mamos","damas"]);
+function v1p3(w){const l=w.toLowerCase();if(V1P_NO.has(l))return null;if(V1P_IRREG[l])return V1P_IRREG[l];
+  let m=l.match(/^(.+)(amos|emos|imos)$/);if(!m||m[1].length<2)return null;let st=m[1],e=m[2];
+  const ch=(re,a,b)=>{if(re.test(st)){const i=st.lastIndexOf(a);if(i>=0)st=st.slice(0,i)+b+st.slice(i+a.length);}};
+  if(/[áí]bamos$/.test(l))return l.replace(/ábamos$/,"aban").replace(/íbamos$/,"iban");
+  if(/íamos$/.test(l))return l.replace(/íamos$/,"ían");
+  if(/(ié|á|é)ramos$/.test(l))return l.replace(/áramos$/,"aran").replace(/iéramos$/,"ieran").replace(/éramos$/,"eran");
+  if(/(á|ié|é)semos$/.test(l))return l.replace(/ásemos$/,"asen").replace(/iésemos$/,"iesen").replace(/ésemos$/,"esen");
+  if(/(a|e|i)remos$/.test(l)&&st.length>2)return l.replace(/remos$/,"rán");
+  if(e==="amos"){ch(V1P_IE,"e","ie");ch(V1P_UE,"o","ue");return st+"an";}
+  if(e==="emos"){ch(V1P_IE,"e","ie");ch(V1P_UE,"o","ue");return st+"en";}
+  ch(V1P_IE,"e","ie");ch(V1P_I,"e","i");return st+"en";}
+function motor1p(x){
+  const re=/(^|[\s,;(])((?:(?:me|te|se|le|les|lo|la|los|las|nos)\s+){0,2})([a-záéíóúñ]+(?:amos|emos|imos)|somos)(?=$|[\s,.;:)])/gi;
+  let out="",last=0,m;
+  while((m=re.exec(x))){const v=v1p3(m[3]);if(!v)continue;
+    let cl=m[2].trim().toLowerCase();const refl=/\bnos\b/.test(cl);cl=cl.replace(/\bnos\b/,"se").replace(/\s+/g," ");
+    const antes=out+x.slice(last,m.index+m[1].length);
+    const ya=/los agentes/i.test(antes)&&!/[.;]\s*[^.;]*$/.test(antes.slice(antes.search(/los agentes[^.;]*$/i)));
+    const suj=/los agentes[^.;]*$/i.test(antes)?"":"los agentes ";
+    out=antes+suj+(cl?cl+" ":"")+v;last=m.index+m[0].length;}
+  out+=x.slice(last);
+  out=out.replace(/\b(le|les|lo|la|los|las|se) los agentes ([a-záéíóúñ]+)/gi,"los agentes $1 $2");
+  out=out.replace(/\b(no|ya|también|tampoco|nunca) los agentes /gi,(m,w)=>"los agentes "+w.toLowerCase()+" ").replace(/\bmanifiesta a los agentes ((?:el|la|los|las|un|una|su) [a-záéíóúñ]+(?: de [a-záéíóúñ]+)?) que\b/gi,"$1 manifiesta a los agentes que");
+  out=out.replace(/\bnos ([a-záéíóúñ]+(?:a|e|ó|ió|an|en|aron|ieron))(?![\p{L}])(?! a los agentes)/giu,(mm,vv)=>/^(los|las|unos|unas|una?)$/i.test(vv)?mm:vv+" a los agentes");
+  return out.replace(/\b(se|agentes|que|y) (Le|Les|Lo|La|Los|Las)\b/g,(mm,a,b)=>a+" "+b.toLowerCase()).replace(/\b(llamada|aviso) de (Un|Una|El|La|Unos|Unas|Los|Las|Su) /g,(mm,a,b)=>a+" de "+b.toLowerCase()+" ").replace(/\bde el\b/g,"del").replace(/\ba el\b/g,"al").replace(/\b(le|les) se\b/gi,"se $1");
+}
+const NUMH={una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12};
 function formalFrase(x){
+  x=x.replace(/\b(las|la) (una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)(?= (?:y media|y cuarto|menos cuarto|en punto|de la (?:ma[ñn]ana|tarde|noche|madrugada)))/gi,(m,a,n)=>"las "+NUMH[n.toLowerCase()]).replace(/ en punto\b/gi,"");
   x=x.replace(/\b(?:sobre |hacia |a eso de )?las (\d{1,2})(?:[:.h ](\d{2}))?(?: ?h(?:oras)?)?(?: (y media|y cuarto|menos cuarto))?(?: de la (ma[ñn]ana|tarde|noche|madrugada))?/gi,(m,h,mm,fr,parte)=>{
     if(fr==="y media")mm="30";else if(fr==="y cuarto")mm="15";else if(fr==="menos cuarto"){h=+h-1;mm="45";}
     return horaFormal(h,mm,parte)+(/^(sobre|hacia|a eso)/i.test(m)?" aproximadamente":"");});
   x=x.replace(/\bsiendo (siendo las)/gi,"$1").replace(/\ba siendo las\b/gi,"siendo las");
   FORMAL.forEach(([re,t])=>{x=x.replace(re,t);});
+  x=motor1p(x);
   x=x.replace(/(se recibe (?:comunicado|aviso)[^.]*?)\b(porque|que dice que|diciendo que)\b/i,"$1 informando de que");
   x=x.replace(/(los agentes[^.]*?) (y|e) los agentes /gi,"$1 $2 ");
   return x.replace(/\s{2,}/g," ").trim();
@@ -3830,7 +3890,35 @@ function bindPages(){
   $$("#pages .undo").forEach(b=>b.addEventListener("click",()=>{delete ov[b.closest(".page").dataset.d];saveSession();renderOut(true);toast("Cambios deshechos");}));
 }
 let lastDocs=[];
+
+/* --- detector de frases dudosas tras pasar a lenguaje policial --- */
+const JERGA=/\b(chaval(?:es)?|chavala|t[ií]o|t[ií]a|pasta|movida|flip\w*|colega|poli|polis|maderos?|pill\w+|curro|mogoll[oó]n|guay|rollo|pibe|chung\w+|cabre\w+|mosque\w+|pet\w+|li[oó]|liarla|pir\w+|largarse|pringa\w*|currela|guiri|moro|pava|pavo|cani|quinqui|garito|pal|pa')\b/i;
+function dudosas(t){
+  const R=[];if(!has(t))return R;
+  String(t).split(/(?<=[.!?])\s+|\n+/).forEach(f=>{f=f.trim();if(!f)return;const m=[];
+    const v=(f.match(/\b[a-záéíóúñ]+(?:amos|emos|imos)\b/gi)||[]).filter(w=>!V1P_NO.has(w.toLowerCase()));
+    if(v.length)m.push("primera persona: «"+v[0]+"»");
+    const p=f.match(/\b(nos|nosotr[oa]s|nuestr[oa]s?|yo|me|mi|conmigo)\b/i);if(p&&!/«[^»]*\b(nos|me|mi|yo)\b[^»]*»/i.test(f))m.push("primera persona: «"+p[0]+"»");
+    const j=f.match(JERGA);if(j)m.push("expresión coloquial: «"+j[0]+"»");
+    const r=f.match(/\b(de|la|el|a|se|y|que|con|en|por) (y|de|la|el|se|que|con|en|por)\b(?! (?:la|el|los|las|lo|que|un|una))/i);
+    if(r&&!/^(de la|de el|en la|en el|por la|por el|con la|con el|a la|a el|y la|y el|y se|y de|y en|y por|y con|que la|que el|que se|que en|que de|que por|que con|se la|en que|por que|de que|con que|a que|la que|el que|de en|se de)$/i.test(r[0]))m.push("palabras que no casan: «"+r[0]+"»");
+    const rp=f.match(/\b(\p{L}{2,}) \1\b/iu);if(rp)m.push("palabra repetida: «"+rp[0]+"»");
+    if(f.length>480)m.push("frase muy larga");
+    if(m.length)R.push({f,m});});
+  return R;
+}
+function textosRevisar(){
+  const L=[];const add=(k,lbl)=>{if(has(d[k]))dudosas(d[k]).forEach(x=>L.push(Object.assign({lbl},x)));};
+  GROUPS.forEach(g=>{if(g.show&&!g.show())return;if(isActa()&&!(g.ac&&g.ac()))return;
+    g.f.forEach(f=>{if(f[2]!=="dict"&&f[0]!=="hechosPrev")return;if(f[4]&&!f[4]())return;add(f[0],typeof f[1]==="function"?f[1]():f[1]);});});
+  coops().forEach(p=>{if(has(p.coopTxt))dudosas(coopTexto(p)).forEach(x=>L.push(Object.assign({lbl:"Cooperador "+(p.nombre||"")},x)));});
+  return L;
+}
+function dudWarnUpd(){const b=$("#dudWarn");if(!b)return;let L=[];try{L=textosRevisar();}catch(e){}
+  const fd=$("#found");if(fd){fd.querySelectorAll(".dudf").forEach(e=>e.remove());if(L.length&&/Redactado/.test(fd.textContent))fd.insertAdjacentHTML("beforeend",`<span class="no dudf" style="color:#9a5b00">⚠ ${L.length} ${L.length===1?"frase":"frases"} para revisar (lo verás en el resultado)</span>`);}
+  b.innerHTML=L.length?`<div class="warnbox" style="background:#fff4d6"><b>⚠ Revisa ${L.length===1?"esta frase":"estas "+L.length+" frases"} antes de firmar:</b><ul style="margin:6px 0 0 18px;padding:0">${L.slice(0,8).map(x=>`<li style="margin-bottom:4px"><i>${esc(x.f.length>160?x.f.slice(0,160)+"…":x.f)}</i><br><small>${esc(x.lbl.replace(/\\s*\\(dicta y pulsa el botón\\)/,""))} · ${esc(x.m.join("; "))}</small></li>`).join("")}</ul>${L.length>8?"<small>…y "+(L.length-8)+" más.</small>":""}</div>`:"";}
 function renderOut(force){
+  try{dudWarnUpd();}catch(e){}
   fotosAsegurar();
   const docs=diligencias().map(applyOv); lastDocs=docs;
   const editando=!force&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#pages");

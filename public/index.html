@@ -159,7 +159,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v64</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v65</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -239,6 +239,9 @@ details.grp .cnt.falta{color:var(--warn)}
     <div class="row" style="margin-top:12px">
       <button class="btn sec" id="bFallo">🐞 Reportar un fallo</button>
       <button class="btn sec" id="bAcerca">ℹ️ Acerca de</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sec" id="bNovedades">🆕 Novedades</button>
     </div>
     <p class="hint priv">Todo se procesa en este dispositivo: la app no envía nada a internet.</p>
     <p class="hint" style="text-align:center;margin-top:18px">Redacta Calle ⚡ · © 2026 Alejandro Serra Roch. Todos los derechos reservados.<br>Incluye jsPDF (licencia MIT, © James Hall y colaboradores) y Tesseract.js (licencia Apache 2.0, © Jerome Wu y colaboradores; motor Tesseract OCR © Google).</p>
@@ -414,6 +417,13 @@ details.grp .cnt.falta{color:var(--warn)}
     <div class="f"><label>Gravedad</label><select id="falloGrav"><option>Error en un texto legal</option><option>Error de redacción o formato</option><option>La app no funciona o se cierra</option><option>Sugerencia de mejora</option></select></div>
     <div class="row" style="margin-top:12px"><button class="btn" id="bFalloEnviar">Enviar</button><button class="btn sec" id="bFalloCopiar">Copiar</button><button class="btn sec" id="bFalloX">Cerrar</button></div>
     <p class="hint" style="margin-bottom:0">«Enviar» abre WhatsApp, Telegram o el correo del móvil para que se lo mandes a quien mantiene la app. No se adjunta ningún dato del caso.</p>
+  </div>
+</div>
+<div class="modal" id="mNov">
+  <div class="sheet">
+    <h3>🆕 Novedades de Redacta Calle</h3>
+    <div id="novList" style="max-height:60vh;overflow:auto"></div>
+    <div class="row" style="margin-top:12px"><button class="btn full" id="bNovX">Entendido</button></div>
   </div>
 </div>
 <div class="modal" id="mAcerca">
@@ -1168,6 +1178,7 @@ const CFG_FIELDS=[
  ["droga","Test de drogas en saliva (marca y modelo)","DrugWipe 5S"],["labDrogas","Laboratorio de análisis de drogas","Cerba Internacional"],["evid","Etilómetro evidencial (marca y modelo)"],["evidSerie","Nº de serie del evidencial"],
  ["evidCert","Nº del certificado de verificación"],["evidVerif","Fecha de la última verificación","dd/mm/aaaa"],["evidValido","Verificación válida hasta","dd/mm/aaaa"],["evidCem","Código CEM (si lo tiene)"],["digital","Etilómetro digital (marca y modelo)"],["digitalSerie","Nº de serie del digital"]
 ];
+let HABIA_CFG=false;try{HABIA_CFG=!!localStorage.getItem("diligenciador_cfg");}catch(e){}
 let cfg=Object.assign({},CFG_DEF);
 let cfgGuardada={};
 try{const s=localStorage.getItem("diligenciador_cfg");if(s){cfgGuardada=JSON.parse(s);Object.assign(cfg,cfgGuardada);}}catch(e){}
@@ -5186,6 +5197,31 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
   if(navigator.share){try{await navigator.share({title:"Fallo en Redacta Calle",text:t});$("#mFallo").classList.remove("on");return;}catch(e){if(e&&e.name==="AbortError")return;}}
   location.href="mailto:?subject="+encodeURIComponent("Fallo en Redacta Calle "+VER_APP)+"&body="+encodeURIComponent(t);});
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
+/* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
+const CAMBIOS=[
+ ["v65",["Nueva ventana de Novedades: al actualizarse la app te cuenta qué ha cambiado. También la puedes abrir desde Inicio con el botón 🆕 Novedades."]],
+ ["v64",["«Pasar a lenguaje policial» mucho más completo: cualquier verbo en primera persona pasa a «los agentes» (separamos → separan, hablábamos → hablaban, nos dimos cuenta → se percatan…).","Aviso de frases dudosas: si queda alguna frase en primera persona, coloquial o mal construida, sale un recuadro amarillo con la frase para que la revises antes de firmar."]],
+ ["v63",["Corregidos los avisos de la Central en singular («nos llama la Central porque…») y «la intervenimos»."]],
+ ["v62",["Atestados del 384: se puede añadir como investigado al cooperador necesario (padre, familiar, amigo… que deja el vehículo sabiendo que no tiene permiso). Sale en los hechos, en la identificación, con sus derechos y su cédula de citación."]],
+ ["v61",["Cada «Cómo empezó» (control, conducción anómala, infracción, accidente, alto en servicio) tiene su propia redacción según los modelos de Llíria.","Nueva opción «Otro» para contar libremente cómo empezó la actuación."]],
+ ["v60",["El ejemplo de «Cuenta lo ocurrido» cambia según lo que elijas en «Cómo empezó»."]],
+ ["v58",["Botón verde 🖨️ Imprimir en el documento, en la pestaña Calle, en la copia del detenido y en cada hoja: abre directamente la impresora del móvil."]],
+ ["v57",["Botón 🐞 Reportar un fallo (tapa DNI, matrículas y teléfonos antes de enviarlo) y pantalla ℹ️ Acerca de."]],
+ ["v52",["Nuevo apartado de Actas: LO 4/2015 (drogas, armas y genérica), ocupación temporal, alcoholemia y drogas administrativas, derechos del perjudicado, daños municipales y privados, acta edictal, LIE (matrícula extranjera) y Protocolo Cero VioGén."]]
+];
+function novedadesHtml(desde){const L=desde?CAMBIOS.filter(([v])=>+v.slice(1)>+desde.slice(1)):CAMBIOS;
+  return (L.length?L:CAMBIOS.slice(0,1)).map(([v,it])=>`<div style="margin-bottom:12px"><b>${v}${v===VER_APP?" · la que tienes ahora":""}</b><ul style="margin:6px 0 0 18px;padding:0">${it.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join("")}</ul></div>`).join("");}
+function abrirNovedades(desde){$("#novList").innerHTML=novedadesHtml(desde);$("#mNov").classList.add("on");}
+$("#bNovedades").addEventListener("click",()=>abrirNovedades(null));
+$("#bNovX").addEventListener("click",()=>{$("#mNov").classList.remove("on");cfg.verVista=VER_APP;saveCfg();});
+$("#mNov").addEventListener("click",e=>{if(e.target.id==="mNov"){$("#mNov").classList.remove("on");cfg.verVista=VER_APP;saveCfg();}});
+setTimeout(()=>{try{const vv=cfg.verVista;
+  if(!vv&&HABIA_CFG){abrirNovedades("v64");return;}
+  if(!vv){cfg.verVista=VER_APP;saveCfg();return;}
+  if(vv!==VER_APP&&CAMBIOS.some(([v])=>+v.slice(1)>+vv.slice(1))){if($("#lock")&&!$("#lock").classList.contains("hidden")&&getComputedStyle($("#lock")).display!=="none"){const t=setInterval(()=>{if(getComputedStyle($("#lock")).display==="none"){clearInterval(t);abrirNovedades(vv);}},1000);}else abrirNovedades(vv);}
+  else if(vv!==VER_APP){cfg.verVista=VER_APP;saveCfg();}
+}catch(e){}},800);
+
 $("#bAcercaX").addEventListener("click",()=>$("#mAcerca").classList.remove("on"));
 $("#mAcerca").addEventListener("click",e=>{if(e.target.id==="mAcerca")$("#mAcerca").classList.remove("on");});
 

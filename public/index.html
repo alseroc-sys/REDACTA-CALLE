@@ -159,7 +159,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v67</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v68</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -3006,7 +3006,7 @@ function P_detencion(){
   const si=k=>d[k]==="si",no=k=>d[k]==="no";
   const sn=(tail,a,b)=>({k:"chks",items:[["SÍ",a],["NO",b]],tail});
   const fh=has(d.fechaHechos)?fc(d.fechaHechos):MISS;
-  const sv=!isFD()&&!isReq();
+  const sv=["379","384","383"].includes(st.delito);
   return {id:"detencion",n:"Detención e información de derechos",folio:1,multi:1,fs:10,b:[
     {k:"title",x:"DILIGENCIA DE DETENCIÓN E INFORMACIÓN DE DERECHOS Y DE LOS ELEMENTOS ESENCIALES DE LAS ACTUACIONES PARA IMPUGNAR LA LEGALIDAD DE LA DETENCIÓN.-"},
     {k:"p",x:"En Llíria (Valencia), a las "+hh(d.horaDet)+" horas del día "+fl(d.fechaHechos)+", el/la "+up(cfg.instrEmpleo)+" con NIP **"+nipI(cfg.instrNip)+"** como Instructor/a y el/la "+up(cfg.secEmpleo)+" con NIP **"+nipI(cfg.secNip)+"** como Secretario/a proceden a la detención de la persona que se reseña, a la que se informa, en lenguaje sencillo y accesible y en el mismo momento de la privación de libertad (o, si no entiende el idioma, en el momento más inmediato posible), de los hechos, de las razones de su detención y de sus derechos (art. 520 LECrim), entregándole copia de esta diligencia:"},
@@ -3163,7 +3163,7 @@ function P_ajg(){
     {k:"sign",c:["El/la detenido/a","Instructor/a","Secretario/a"]}]};
 }
 // si a un documento le sobra una hoja casi vacía, baja un poco la letra para ahorrarla
-function compacta(D){try{const n0=pdfDoc([D]).getNumberOfPages();if(n0<2)return D;
+function compacta(D){if(D.multi)return D;try{const n0=pdfDoc([D]).getNumberOfPages();if(n0<2)return D;
   for(let fs=(D.fs||10.5)-0.3;fs>=8.3;fs-=0.3){D.fs=Math.round(fs*10)/10;if(pdfDoc([D]).getNumberOfPages()<n0)return D;}
   delete D.fs;return D;}catch(e){return D;}}
 async function copiaDetenido(compartir){
@@ -5260,7 +5260,8 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
- ["v67",["Detenido: nueva diligencia de detención e información de derechos (art. 520.2 LECrim) con tabla de SÍ / NO, renuncia al abogado en delitos contra la seguridad vial y plazo máximo de 72 horas.","Asistencia jurídica gratuita y Habeas Corpus del detenido en una sola diligencia, explicada en lenguaje claro (antes era la ley copiada y cortada)."]],
+ ["v68",["La diligencia de detención solo ofrece la renuncia al abogado en delitos contra la seguridad vial (art. 520.8); en prevención, falsedad y requisitoria no aparece.","La copia para el detenido ya no encoge la letra."]],
+ ["v67",["Detenido (en todos los apartados: seguridad vial, diligencias de prevención, falsedad y requisitoria): nueva diligencia de detención e información de derechos (art. 520.2 LECrim) con tabla de SÍ / NO, renuncia al abogado en delitos contra la seguridad vial y plazo máximo de 72 horas.","Asistencia jurídica gratuita y Habeas Corpus del detenido en una sola diligencia, explicada en lenguaje claro (antes era la ley copiada y cortada)."]],
  ["v66",["Investigado no detenido: diligencias nuevas, más claras y más cortas. Derechos (art. 118 LECrim, cada uno en su línea), cédula de citación en hoja propia e información de asistencia jurídica gratuita, que ahora se entrega siempre.","La diligencia de impregnación alcohólica cabe en una sola hoja, con las tres pruebas en una tabla.","Alcoholemia (379.2): derechos y garantías, impregnación, derechos del investigado, citación y asistencia jurídica gratuita. Sin permiso (384): derechos, citación y asistencia jurídica gratuita."]],
  ["v65",["Nueva ventana de Novedades: al actualizarse la app te cuenta qué ha cambiado. También la puedes abrir desde Inicio con el botón 🆕 Novedades."]],
  ["v64",["«Pasar a lenguaje policial» mucho más completo: cualquier verbo en primera persona pasa a «los agentes» (separamos → separan, hablábamos → hablaban, nos dimos cuenta → se percatan…).","Aviso de frases dudosas: si queda alguna frase en primera persona, coloquial o mal construida, sale un recuadro amarillo con la frase para que la revises antes de firmar."]],

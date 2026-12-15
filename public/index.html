@@ -129,13 +129,18 @@ details.grp .cnt.falta{color:var(--warn)}
 .hidden{display:none!important}
 @media (max-width:520px){.fields{grid-template-columns:1fr}.page{padding:22px 14px}}
 #printArea{display:none}
+#printArea.measure{display:block!important;position:absolute;left:-99999px;top:0;width:186mm;visibility:hidden}
+#printArea .page{border:0;border-radius:0;margin:0;padding:0;font-size:10pt;line-height:1.38;box-shadow:none;background:#fff}
+#printArea .page .himg{width:78%;margin:0 auto 2mm}#printArea .page .fimg{margin-top:4mm}
+#printArea .page p{margin:0 0 5px}
+#printArea .brk{break-before:page;page-break-before:always;border:0!important;margin:0!important;height:0}
 .btn.imp{background:#0f7b3f}.btn.imp:active{background:#0b5e30}
 .page .prn{font-family:inherit;font-size:12px;padding:5px 9px;border-radius:8px;border:0;background:#dcf3e4;color:#0b5e30;font-weight:600}
 @page{size:A4;margin:10mm 12mm}
 @media print{
   body.printing>*:not(#printArea){display:none!important}
   body.printing #printArea{display:block!important}
-  #printArea .page{border:0;border-radius:0;margin:0;padding:0;page-break-after:always;font-size:11pt;box-shadow:none}
+  #printArea .page{page-break-after:always;break-after:page}
   #printArea .page:last-child{page-break-after:auto}
   #printArea .miss{background:none}
   .page .pbtns{display:none!important}
@@ -159,7 +164,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v68</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v69</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -3886,7 +3891,7 @@ function blockHtml(b,bi){
     case "chks":return `<p>${b.lead?esc(b.lead)+" ":""}${b.items.map(([t,on])=>`<span style="${b.col?"display:block;margin:3px 0 3px 10px":"margin-right:14px"}">${on?"☒":"☐"} ${rich(t)}</span>`).join("")}${b.tail?rich(b.tail):""}</p>`;
     case "kv":return `<p class="kv"><b>${rich(b.l)}:</b> <span${E}>${rich(b.x)}</span></p>`;
     case "gap":return `<div class="gap">${esc(b.x)}</div>`;
-    case "brk":return `<div style="border-top:1px dashed #bbb;margin:14px 0 8px"></div>`;
+    case "brk":return `<div class="brk" style="border-top:1px dashed #bbb;margin:14px 0 8px"></div>`;
     case "sign":return `<div class="sg">${b.c.map(c=>`<span>${c}</span>`).join("")}</div>`;
     case "table":return `<table class="${b.big?"tb":""}">${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<td colspan="${c.w}"><small>${esc(c.l)}</small><div contenteditable="true" data-ek="${bi}:${ri}:${ci}">${rich(c.x).replace(/\n/g,"<br>")}</div></td>`).join("")}</tr>`).join("")}</table>`;
   }
@@ -5189,6 +5194,10 @@ function imprimirHtml(html){
   let a=$("#printArea");if(!a){a=document.createElement("div");a.id="printArea";document.body.appendChild(a);}
   a.innerHTML=html;$$("#printArea .pbtns,#printArea .cp,#printArea .prn,#printArea .undo").forEach(e=>e.remove());
   $$("#printArea [contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));
+  // ajusta cada diligencia a sus hojas: si se pasa un poco, se reduce lo justo para que no salga una hoja de más
+  try{a.classList.add("measure");const avail=277*96/25.4-6;
+    $$("#printArea .page").forEach(p=>{p.style.zoom="";const H=p.getBoundingClientRect().height;const k=Math.max(1,Math.ceil(H/avail-0.3));if(H>k*avail)p.style.zoom=(Math.floor(k*avail/H*1000)/1000).toString();});
+  }catch(e){}finally{a.classList.remove("measure");}
   document.body.classList.add("printing");
   const fin=()=>{document.body.classList.remove("printing");a.innerHTML="";window.removeEventListener("afterprint",fin);};
   window.addEventListener("afterprint",fin);
@@ -5260,6 +5269,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v69",["Botón 🖨️ Imprimir: cada diligencia ocupa sus hojas, como en el PDF, sin hojas de más con solo las firmas."]],
  ["v68",["La diligencia de detención solo ofrece la renuncia al abogado en delitos contra la seguridad vial (art. 520.8); en prevención, falsedad y requisitoria no aparece.","La copia para el detenido ya no encoge la letra."]],
  ["v67",["Detenido (en todos los apartados: seguridad vial, diligencias de prevención, falsedad y requisitoria): nueva diligencia de detención e información de derechos (art. 520.2 LECrim) con tabla de SÍ / NO, renuncia al abogado en delitos contra la seguridad vial y plazo máximo de 72 horas.","Asistencia jurídica gratuita y Habeas Corpus del detenido en una sola diligencia, explicada en lenguaje claro (antes era la ley copiada y cortada)."]],
  ["v66",["Investigado no detenido: diligencias nuevas, más claras y más cortas. Derechos (art. 118 LECrim, cada uno en su línea), cédula de citación en hoja propia e información de asistencia jurídica gratuita, que ahora se entrega siempre.","La diligencia de impregnación alcohólica cabe en una sola hoja, con las tres pruebas en una tabla.","Alcoholemia (379.2): derechos y garantías, impregnación, derechos del investigado, citación y asistencia jurídica gratuita. Sin permiso (384): derechos, citación y asistencia jurídica gratuita."]],

@@ -159,7 +159,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v66</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v67</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -3003,36 +3003,50 @@ function resumenDetTxt(){if(has(d.resumenDet))return d.resumenDet;
   return "Conducía el vehículo "+(veh||MISS)+(has(d.lugar)?" por "+d.lugar.replace(/^(la|el)\s+/i,m=>m.toLowerCase()):"")
     +(drog()?", presentando signos externos de haber consumido drogas y dando positivo en el test indiciario de drogas en saliva"+(drSust().length?" a "+lista(drSust()):"")+".":is383()?", negándose a someterse a las pruebas legalmente establecidas tras ser informado de que la negativa constituye delito"+(conc383()?" y presentando síntomas de conducir bajo la influencia":"")+".":is379()?", presentando síntomas de haber ingerido bebidas alcohólicas y arrojando en las pruebas de alcoholemia una tasa de "+[d.tasa1,d.tasa2].filter(has).map(tasa).join(" y ")+" mg/l de alcohol en aire espirado.":", "+delCorto().replace(/^conducir\s+(un\s+veh[ií]culo\s+a\s+motor\s+o\s+ciclomotor\s+)?/i,"")+".");}
 function P_detencion(){
-  const si=k=>d[k]==="si";
-  return {id:"detencion",n:"Detención e información de derechos",b:[
-    {k:"title",x:"DILIGENCIA DE DETENCIÓN E INFORMACIÓN DE DERECHOS Y DE LOS ELEMENTOS ESENCIALES DE LAS ACTUACIONES PARA IMPUGNAR LA LEGALIDAD DE LA DETENCIÓN."},
-    {k:"p",x:"---En "+v(cfg.municipio)+", a las "+hh(d.horaDet)+" horas del día "+fl(d.fechaHechos)+", por los agentes de la Policía Local de Llíria con Número de Identidad Profesional "+v(cfg.instrNip)+" y "+v(cfg.secNip)+" se procede a la detención de la persona que a continuación se reseña, habiendo sido informada de sus derechos en un lenguaje sencillo y accesible, en el mismo momento de la privación de libertad o, en el caso de no entender la lengua o idioma utilizado, en el momento más inmediato posible, y bajo las circunstancias que igualmente se expresan:"},
-    {k:"p",x:"**FILIACIÓN DEL DETENIDO/A:** "+up(d.nombre)+", con "+(d.docTipo||"DNI")+" "+up(d.dni)+"."},
-    {k:"p",x:"---El detenido es informado por escrito de los siguientes hechos y razones motivadoras de su detención:"},
-    {k:"p",ind:1,x:"**1. Lugar, fecha y hora de la detención:** "+v(d.lugarDet||d.lugar)+", el "+(has(d.fechaHechos)?fc(d.fechaHechos):MISS)+", a las "+hh(d.horaDet)+" horas."},
-    {k:"p",ind:1,x:"**2. Lugar, fecha y hora de la comisión del delito:** "+v(d.lugar)+", el "+(has(d.fechaHechos)?fc(d.fechaHechos):MISS)+", a las "+hh(d.horaHechos)+" horas."},
-    {k:"p",ind:1,x:"**3. Breve resumen de los hechos:** "+resumenDetTxt()},
-    {k:"p",ind:1,x:"**4. Calificación penal provisional de los hechos:** "+String(califDet()).replace(/\.$/,"")+"."},
-    {k:"p",ind:1,x:"**5. Relación de indicios de los que se deduce la participación del detenido en los hechos:** "+String(indiciosDet()).replace(/\.$/,"")+"."},
-    {k:"p",x:"---Seguidamente el detenido, de conformidad con lo dispuesto en el art. 520 de la Ley de Enjuiciamiento Criminal, es informado de los derechos que le asisten y especialmente de los siguientes:"},
-    ...DER520.map(x=>({k:"p",ind:1,x})),
-    {k:"p",x:"---En uso de los expresados derechos, el detenido manifiesta su deseo de:"},
-    {k:"chks",col:1,items:[
-      ["Ser asistido por el abogado D./Dña. "+(d.letrado==="particular"&&has(d.letradoNombre)?d.letradoNombre:"______________"),d.letrado==="particular"],
-      ["Ser asistido por el abogado del turno de oficio.",d.letrado==="oficio"],
-      ["Que comuniquen su detención a "+(has(d.comunicarA)?d.comunicarA:"______________")+".",has(d.comunicarA)],
-      ["Comunicarse telefónicamente con un tercero de su elección"+(has(d.terceroDatos)?", siendo este "+d.terceroDatos:"")+".",si("telTercero")],
-      ["Ser asistido por un intérprete.",si("interprete")],["Ser reconocido por un médico.",si("medico")],["Sí desea declarar.",si("declarar")],
-      ["Acceder a los elementos esenciales para impugnar la legalidad de la detención.",si("elementos")],
-      ["Que comuniquen su detención a su Consulado.",si("consulado")],["Solicita asistencia jurídica gratuita.",si("ajgSol")]]},
-    {k:"p",x:"---Asimismo, y a su requerimiento, se le informa de los siguientes elementos esenciales de las actuaciones para impugnar la legalidad de la detención:"},
-    {k:"p",ind:1,x:"- "+(d.elementos==="si"&&has(d.elemInfo)?d.elemInfo.replace(/\.$/,"")+".":"No es requerido.")},
-    {k:"p",x:"---El acceso a tales elementos se ha realizado del siguiente modo:"},
-    {k:"p",ind:1,x:"- "+(d.elementos==="si"&&has(d.elemModo)?d.elemModo.replace(/\.$/,"")+".":"No es requerido.")},
-    {k:"p",x:"---Se ha denegado el acceso a los siguientes elementos solicitados por el detenido para impugnar la detención por las razones que a continuación se exponen:"},
-    {k:"p",ind:1,x:"- "+(d.elementos==="si"?(has(d.elemDeneg)?d.elemDeneg.replace(/\.$/,"")+".":"Ninguno."):"No es requerido.")},
-    {k:"p",x:"---Y para que conste, se extiende la presente que firma el detenido, tras haberla leído por sí, en unión del Instructor y de mí, el Secretario, entregando copia de la misma al detenido."},
-    {k:"sign",c:["El detenido/a","El Instructor","El Secretario"]}]};
+  const si=k=>d[k]==="si",no=k=>d[k]==="no";
+  const sn=(tail,a,b)=>({k:"chks",items:[["SÍ",a],["NO",b]],tail});
+  const fh=has(d.fechaHechos)?fc(d.fechaHechos):MISS;
+  const sv=!isFD()&&!isReq();
+  return {id:"detencion",n:"Detención e información de derechos",folio:1,multi:1,fs:10,b:[
+    {k:"title",x:"DILIGENCIA DE DETENCIÓN E INFORMACIÓN DE DERECHOS Y DE LOS ELEMENTOS ESENCIALES DE LAS ACTUACIONES PARA IMPUGNAR LA LEGALIDAD DE LA DETENCIÓN.-"},
+    {k:"p",x:"En Llíria (Valencia), a las "+hh(d.horaDet)+" horas del día "+fl(d.fechaHechos)+", el/la "+up(cfg.instrEmpleo)+" con NIP **"+nipI(cfg.instrNip)+"** como Instructor/a y el/la "+up(cfg.secEmpleo)+" con NIP **"+nipI(cfg.secNip)+"** como Secretario/a proceden a la detención de la persona que se reseña, a la que se informa, en lenguaje sencillo y accesible y en el mismo momento de la privación de libertad (o, si no entiende el idioma, en el momento más inmediato posible), de los hechos, de las razones de su detención y de sus derechos (art. 520 LECrim), entregándole copia de esta diligencia:"},
+    {k:"table",rows:[
+      [{l:"Nombre y apellidos",x:up(d.nombre),w:2},{l:d.docTipo||"DNI/NIE",x:up(d.dni),w:1},{l:"Fecha de nacimiento",x:fc(d.fnac)||MISS,w:1}],
+      [{l:"Nacionalidad",x:upo(d.nacionalidad),w:1},{l:"Domicilio",x:up(d.domicilio),w:2},{l:"Teléfono",x:vo(d.telefono),w:1}]]},
+    {k:"table",rows:[
+      [{l:"1. Lugar, fecha y hora de la detención",x:(has(d.lugarDet)?sinArt(d.lugarDet):has(d.lugar)?sinArt(d.lugar):"______")+", "+fh+", "+hh(d.horaDet)+" h",w:2},{l:"2. Lugar, fecha y hora de los hechos",x:(has(d.lugar)?sinArt(d.lugar):"______")+", "+fh+", "+hh(d.horaHechos)+" h",w:2}],
+      [{l:"3. Breve resumen de los hechos",x:resumenDetTxt(),w:4}],
+      [{l:"4. Calificación penal provisional",x:String(califDet()).replace(/\.$/,""),w:4}],
+      [{l:"5. Indicios de su participación",x:String(indiciosDet()).replace(/\.$/,""),w:4}]]},
+    {k:"p",x:"**DERECHOS QUE LE ASISTEN (art. 520.2 LECrim):**"},
+    {k:"p",ind:1,x:"a) A guardar silencio, no declarando si no quiere, a no contestar alguna o algunas de las preguntas que le formulen o a manifestar que solo declarará ante el Juez."},
+    {k:"p",ind:1,x:"b) A no declarar contra sí mismo/a y a no confesarse culpable."},
+    {k:"p",ind:1,x:"c) A designar abogado/a y a ser asistido/a por él sin demora injustificada, incluido entrevistarse reservadamente con él antes y después de declarar. Si no lo designa, se le nombrará uno del turno de oficio."+(sv?" Podrá renunciar a la asistencia letrada si los hechos son exclusivamente delitos contra la seguridad vial, tras ser informado/a claramente del contenido de este derecho y de las consecuencias de la renuncia, que podrá revocar en cualquier momento (art. 520.8).":"")},
+    {k:"p",ind:1,x:"d) A acceder a los elementos de las actuaciones que sean esenciales para impugnar la legalidad de la detención."},
+    {k:"p",ind:1,x:"e) A que se ponga en conocimiento del familiar o persona que desee, sin demora injustificada, su privación de libertad y el lugar de custodia en que se halle en cada momento. Si es extranjero/a, a que se comunique a su oficina consular."},
+    {k:"p",ind:1,x:"f) A comunicarse telefónicamente, sin demora injustificada, con un tercero de su elección, en presencia de un funcionario/a de policía."},
+    {k:"p",ind:1,x:"g) A ser visitado/a por las autoridades consulares de su país, a comunicarse y a mantener correspondencia con ellas."},
+    {k:"p",ind:1,x:"h) A ser asistido/a gratuitamente por un intérprete si no comprende o no habla el castellano o la lengua oficial de la actuación, o si es persona sorda, con discapacidad auditiva o con dificultades del lenguaje."},
+    {k:"p",ind:1,x:"i) A ser reconocido/a por el médico forense o su sustituto legal y, en su defecto, por el de la institución en que se encuentre o por otro dependiente de las Administraciones Públicas."},
+    {k:"p",ind:1,x:"j) A solicitar asistencia jurídica gratuita, y a ser informado/a del procedimiento para hacerlo y de las condiciones para obtenerla."},
+    {k:"p",x:"Se le informa, además, de que el **plazo máximo de la detención** es el tiempo estrictamente necesario para las averiguaciones, sin exceder de **72 horas** hasta su puesta en libertad o a disposición judicial, y de su derecho a instar el procedimiento de **«Habeas Corpus»** si considera ilegal su detención (se le entrega información por escrito)."},
+    {k:"p",x:"**En uso de estos derechos, el/la detenido/a MANIFIESTA:**"},
+    sn("Desea declarar",si("declarar"),no("declarar")),
+    sn("Ser asistido/a por el/la abogado/a D./Dña. "+(d.letrado==="particular"&&has(d.letradoNombre)?d.letradoNombre:"__________________________"),d.letrado==="particular",false),
+    sn("Ser asistido/a por abogado/a del turno de oficio",d.letrado==="oficio",false),
+    ...(sv?[sn("Renuncia a la asistencia de abogado/a (delito contra la seguridad vial)",d.letrado==="renuncia",false)]:[]),
+    sn("Que se comunique su detención a "+(has(d.comunicarA)?d.comunicarA:"__________________________"),has(d.comunicarA),false),
+    sn("Comunicarse por teléfono con "+(has(d.terceroDatos)?d.terceroDatos:"__________________________"),si("telTercero"),no("telTercero")),
+    sn("Que se comunique a su consulado y ser visitado/a por él",si("consulado"),no("consulado")),
+    sn("Ser asistido/a por un intérprete",si("interprete"),no("interprete")),
+    sn("Ser reconocido/a por un médico",si("medico"),no("medico")),
+    sn("Solicitar asistencia jurídica gratuita",si("ajgSol"),no("ajgSol")),
+    sn("Acceder a los elementos esenciales para impugnar la detención",si("elementos"),no("elementos")),
+    {k:"table",rows:[
+      [{l:"Elementos esenciales facilitados",x:d.elementos==="si"&&has(d.elemInfo)?d.elemInfo:"No es requerido",w:4}],
+      [{l:"Modo de acceso",x:d.elementos==="si"&&has(d.elemModo)?d.elemModo:"No es requerido",w:2},{l:"Elementos denegados y motivo",x:d.elementos==="si"?(has(d.elemDeneg)?d.elemDeneg:"Ninguno"):"No es requerido",w:2}]]},
+    {k:"p",x:"Y para que conste, firma el/la detenido/a tras leerla y entenderla, en unión de los agentes actuantes, entregándosele copia."},
+    {k:"sign",c:["El/la detenido/a","Instructor/a","Secretario/a"]}]};
 }
 function P_lista(id,n,titulo,intro,k){const L=lineas(k);if(!L.length)return null;
   return {id,n,b:[{k:"title",x:titulo},{k:"p",x:aperturaVinfo()},{k:"p",x:intro},...L.map(t=>({k:"p",ind:1,x:"- "+t.replace(/\.$/,"")+"."})),{k:"p",x:CIERRE},{k:"sign",c:["Instructor","Secretario"]}]};}
@@ -3123,11 +3137,30 @@ const AJG_TXT=[
  ["p","Asimismo, lo podrá iniciar, de oficio, el Juez competente a que se refiere el artículo anterior."]
 ];
 function P_ajg(){
-  return {id:"ajg",n:"Asistencia jurídica gratuita y «Habeas Corpus»",fs:9,b:[{k:"title",x:"SOLICITUD DE ASISTENCIA JURÍDICA GRATUITA E INFORMACIÓN SOBRE EL PROCEDIMIENTO DE «HABEAS CORPUS»"},
-    {k:"p",x:"**Detenido/a:** "+up(d.nombre)+", con "+(d.docTipo||"DNI")+" "+up(d.dni)+"."},
-    ...AJG_TXT.map(([t,x])=>t==="t"?{k:"p",x:"**"+x+"**"}:t==="i"?{k:"p",ind:1,x}:{k:"p",x}),
-    {k:"p",x:"---El detenido/a recibe copia del presente documento"+(d.ajgSol==="si"?" y manifiesta su deseo de solicitar asistencia jurídica gratuita.":".")},
-    {k:"sign",c:["El detenido/a","El Instructor","El Secretario"]}]};
+  const I=600*12,f=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";
+  return {id:"ajg",n:"Asistencia jurídica gratuita y «Habeas Corpus»",folio:1,multi:1,fs:10.8,b:[
+    {k:"title",x:"INFORMACIÓN AL DETENIDO/A SOBRE LA ASISTENCIA JURÍDICA GRATUITA Y EL PROCEDIMIENTO DE «HABEAS CORPUS».-"},
+    {k:"p",x:"**Detenido/a:** "+up(d.nombre)+", con "+(d.docTipo||"DNI")+" "+up(d.dni)+". Conforme al artículo 520.2 de la LECrim, se le informa de lo siguiente:"},
+    {k:"p",x:"**I. ASISTENCIA JURÍDICA GRATUITA (Ley 1/1996, de 10 de enero)**"},
+    {k:"p",x:"**1. Qué es.** El derecho por el que quienes acrediten insuficiencia de recursos para litigar quedan dispensados de pagar los honorarios de abogado/a y procurador/a y los gastos del proceso. En el orden penal lo tienen todas las personas, aunque sean extranjeras y no residan legalmente en España, que acrediten insuficiencia de recursos."},
+    {k:"p",x:"**2. Requisitos económicos (art. 3).** Recursos e ingresos brutos anuales, por unidad familiar, que no superen:"},
+    {k:"table",rows:[[{l:"Persona no integrada en unidad familiar",x:"2 veces el IPREM: "+f(2*I),w:2},{l:"Unidad familiar de menos de 4 miembros",x:"2,5 veces el IPREM: "+f(2.5*I),w:1},{l:"Unidad familiar de 4 o más miembros",x:"3 veces el IPREM: "+f(3*I),w:1}]]},
+    {k:"p",x:"IPREM anual vigente en 2026: "+f(I)+". Sin necesidad de acreditar recursos: víctimas de violencia de género, terrorismo y trata, y menores o personas con discapacidad intelectual o enfermedad mental víctimas de abuso o maltrato, en los procesos relacionados con su condición."},
+    {k:"p",x:"**3. Qué incluye (art. 6).** Asistencia de abogado/a al detenido/a que no lo haya designado; asesoramiento previo; defensa y representación gratuitas por abogado/a y procurador/a; inserción gratuita de edictos; exención de tasas y depósitos; asistencia pericial gratuita; copias y actas notariales gratuitas; y reducción del 80 % de los aranceles notariales y registrales."},
+    {k:"p",x:"**4. Cómo solicitarla (arts. 12 y 13).** Mediante el impreso oficial ante el Colegio de Abogados de Valencia o el juzgado, aportando la documentación económica y familiar. Si lo ha pedido en la diligencia de derechos, el/la abogado/a de oficio que le asista le orientará. Si se le reconoce y después se acredita que no reunía los requisitos, o mejora su situación en los tres años siguientes, deberá abonar los honorarios y gastos."},
+    {k:"p",x:"**II. PROCEDIMIENTO DE «HABEAS CORPUS» (Ley Orgánica 6/1984, de 24 de mayo)**"},
+    {k:"p",x:"**1. Qué es (art. 1).** Un procedimiento para obtener la inmediata puesta a disposición del Juez competente de cualquier persona detenida ilegalmente."},
+    {k:"p",x:"**2. Se considera detención ilegal (art. 1):**"},
+    {k:"p",ind:1,x:"a) La practicada por una autoridad, agente, funcionario/a o particular sin que concurran los supuestos legales o sin cumplir las formalidades y requisitos exigidos por las leyes."},
+    {k:"p",ind:1,x:"b) El internamiento ilícito en cualquier establecimiento o lugar."},
+    {k:"p",ind:1,x:"c) La que se prolonga más allá del plazo legal sin poner a la persona en libertad o a disposición del Juez más próximo al lugar de la detención."},
+    {k:"p",ind:1,x:"d) Aquella en que no se respetan los derechos que la Constitución y las leyes procesales garantizan a toda persona detenida."},
+    {k:"brk"},
+    {k:"p",x:"**3. Quién puede pedirlo (art. 3).** La propia persona detenida, su cónyuge o pareja, descendientes, ascendientes, hermanos y, respecto de menores o personas con la capacidad modificada, sus representantes legales; el Ministerio Fiscal y el Defensor del Pueblo. También el Juez puede iniciarlo de oficio."},
+    {k:"p",x:"**4. Cómo (arts. 2, 4 y 5).** Por escrito o de palabra (por comparecencia), **sin necesidad de abogado/a ni procurador/a**, ante el Juez de Instrucción del lugar donde se encuentre la persona detenida, haciendo constar sus datos, el lugar de custodia y los motivos por los que considera ilegal la detención. Los agentes que le custodian están obligados a poner la solicitud **inmediatamente** en conocimiento del Juez."},
+    {k:"p",x:"**5. Plazo máximo de la detención.** El tiempo estrictamente necesario para las averiguaciones y, en todo caso, un máximo de 72 horas hasta su puesta en libertad o a disposición judicial (art. 17.2 de la Constitución y art. 520.1 LECrim)."},
+    {k:"p",x:"El/la detenido/a recibe copia de esta información"+(d.ajgSol==="si"?" y manifiesta su deseo de solicitar asistencia jurídica gratuita.":".")},
+    {k:"sign",c:["El/la detenido/a","Instructor/a","Secretario/a"]}]};
 }
 // si a un documento le sobra una hoja casi vacía, baja un poco la letra para ahorrarla
 function compacta(D){try{const n0=pdfDoc([D]).getNumberOfPages();if(n0<2)return D;
@@ -3850,9 +3883,10 @@ function blockHtml(b,bi){
     case "center":return `<div class="ce ${b.big?"big":""}"${E}>${rich(b.x)}</div>`;
     case "gap0":return `<div style="height:14px"></div>`;
     case "img":return FOTOS[b.id]?`<div style="text-align:center;margin:8px 0"><img src="${FOTOS[b.id]}" style="max-width:80%;max-height:320px;border:1px solid #bbb"></div>`:"";
-    case "chks":return `<p>${b.lead?esc(b.lead)+" ":""}${b.items.map(([t,on])=>`<span style="${b.col?"display:block;margin:3px 0 3px 10px":"margin-right:14px"}">${on?"☒":"☐"} ${rich(t)}</span>`).join("")}</p>`;
+    case "chks":return `<p>${b.lead?esc(b.lead)+" ":""}${b.items.map(([t,on])=>`<span style="${b.col?"display:block;margin:3px 0 3px 10px":"margin-right:14px"}">${on?"☒":"☐"} ${rich(t)}</span>`).join("")}${b.tail?rich(b.tail):""}</p>`;
     case "kv":return `<p class="kv"><b>${rich(b.l)}:</b> <span${E}>${rich(b.x)}</span></p>`;
     case "gap":return `<div class="gap">${esc(b.x)}</div>`;
+    case "brk":return `<div style="border-top:1px dashed #bbb;margin:14px 0 8px"></div>`;
     case "sign":return `<div class="sg">${b.c.map(c=>`<span>${c}</span>`).join("")}</div>`;
     case "table":return `<table class="${b.big?"tb":""}">${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<td colspan="${c.w}"><small>${esc(c.l)}</small><div contenteditable="true" data-ek="${bi}:${ri}:${ci}">${rich(c.x).replace(/\n/g,"<br>")}</div></td>`).join("")}</tr>`).join("")}</table>`;
   }
@@ -4141,9 +4175,10 @@ function docxXml(docs,cuerpo){
           body+=para(imgRun("rIdFt_"+b.id,[b.w||4,b.h||3],cm,ref.n++),pb()+'<w:keepNext/><w:spacing w:before="120" w:after="80"/><w:jc w:val="center"/>');break;}
         case "kv":body+=para(runs("**"+b.l+":** ")+runs(b.x),pb()+'<w:jc w:val="both"/>');break;
         case "gap":{const n=b.h?Math.round(b.h/5.2):14;for(let i=0;i<n;i++)body+=para("",i===0?pb():"");break;}
+        case "brk":body+=para('<w:r><w:br w:type="page"/></w:r>',"");break;
         case "chks":{const box=on=>`<w:r><w:rPr><w:rFonts w:ascii="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol"/></w:rPr><w:t xml:space="preserve">${on?"☒":"☐"} </w:t></w:r>`;
           if(b.col)b.items.forEach(([t,on],i)=>{body+=para(box(on)+runs(t),(i===0?pb():"")+'<w:spacing w:after="60"/><w:ind w:left="567" w:hanging="300"/><w:jc w:val="both"/>');});
-          else body+=para((b.lead?runs(b.lead+" "):"")+b.items.map(([t,on])=>box(on)+runs(t)+'<w:r><w:t xml:space="preserve">     </w:t></w:r>').join(""),pb());
+          else body+=para((b.lead?runs(b.lead+" "):"")+b.items.map(([t,on])=>box(on)+runs(t)+'<w:r><w:t xml:space="preserve">     </w:t></w:r>').join("")+(b.tail?runs(b.tail):""),pb());
           break;}
         case "sign":{
           const pos=b.c.length===3?[1500,4535,7570]:[2000,7070];
@@ -4314,9 +4349,11 @@ function pdfDoc(docs){
               if(xx+bx+1.8+w2>R){y+=5;xx=L;}draw(xx);
               const saveY=y;rich(t,{x:xx+bx+1.8,w:w2+2,align:"left",noBreak:1});y=saveY;xx+=bx+1.8+w2+7;}
           });
-          if(!b.col)y+=5.2;else y+=0.6;break;}
+          if(b.tail&&!b.col){const sy=y;rich(b.tail,{x:xx,w:R-xx,align:"left"});if(y===sy)y+=5.2;else y+=1.2;}
+          else if(!b.col)y+=5.2;else y+=0.6;break;}
         case "kv":rich("**"+b.l+":** "+b.x);y+=1.8;break;
         case "gap":{const gh=b.h||60;ensure(Math.min(gh,BOT-60));y+=Math.min(gh,BOT-y-2);break;}
+        case "brk":ensure(BOT+999);break;
         case "sign":{ensure(20);y+=15;P.setFont("helvetica","bold");P.setFontSize(10.5);
           const pos=b.c.length===3?[L+W*0.15,L+W/2,L+W*0.85]:[L+W*0.22,L+W*0.78];b.c.forEach((c,i)=>P.text(c,pos[i],y,{align:"center"}));y+=6;break;}
         case "table":{
@@ -4797,6 +4834,7 @@ function renderCalle(){
 function docsCalle(){return CALLE_DOCS().filter(([id])=>calleSel[id]).map(([id,,f])=>f(calleHora[id]||nowHm()));}
 function ajustarHoja(D){
   // busca la letra más grande con la que la diligencia cabe en una sola hoja
+  if(D.multi)return D;
   for(let fs=10;fs>=8.2;fs-=0.2){D.fs=Math.round(fs*10)/10;try{if(pdfDoc([D]).getNumberOfPages()===1)return D;}catch(e){break;}}
   D.fs=9.6;return D;
 }
@@ -5222,6 +5260,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v67",["Detenido: nueva diligencia de detención e información de derechos (art. 520.2 LECrim) con tabla de SÍ / NO, renuncia al abogado en delitos contra la seguridad vial y plazo máximo de 72 horas.","Asistencia jurídica gratuita y Habeas Corpus del detenido en una sola diligencia, explicada en lenguaje claro (antes era la ley copiada y cortada)."]],
  ["v66",["Investigado no detenido: diligencias nuevas, más claras y más cortas. Derechos (art. 118 LECrim, cada uno en su línea), cédula de citación en hoja propia e información de asistencia jurídica gratuita, que ahora se entrega siempre.","La diligencia de impregnación alcohólica cabe en una sola hoja, con las tres pruebas en una tabla.","Alcoholemia (379.2): derechos y garantías, impregnación, derechos del investigado, citación y asistencia jurídica gratuita. Sin permiso (384): derechos, citación y asistencia jurídica gratuita."]],
  ["v65",["Nueva ventana de Novedades: al actualizarse la app te cuenta qué ha cambiado. También la puedes abrir desde Inicio con el botón 🆕 Novedades."]],
  ["v64",["«Pasar a lenguaje policial» mucho más completo: cualquier verbo en primera persona pasa a «los agentes» (separamos → separan, hablábamos → hablaban, nos dimos cuenta → se percatan…).","Aviso de frases dudosas: si queda alguna frase en primera persona, coloquial o mal construida, sale un recuadro amarillo con la frase para que la revises antes de firmar."]],

@@ -159,7 +159,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="Redacta Calle" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>Redacta Calle <span class="rayo">⚡</span><small>v65</small></h1>
+  <h1>Redacta Calle <span class="rayo">⚡</span><small>v66</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -3725,7 +3725,7 @@ function diligenciasPrev(){
   if(isJidl())return diligenciasJidl();
   const L=[P_portada(),P_hechos(),P_ident()];
   if(isDet())L.push(P_detencion(),P_ajg());
-  else if(isFD()){L.push(C_derechos(val("horaInstr")||nowHm()));}
+  else if(isFD()){L.push(C_derechos(val("horaInstr")||nowHm()),C_ajgInv(val("horaInstr")||nowHm()));}
   if(isFD()&&d.fd379==="si"){const h=val("horaInstr")||nowHm();L.splice(3,0,C_garantias(d.horaOrient||h),C_impregnacion(d.hora2||h),D_aprec());}
   [P_lista("objetos","Objetos intervenidos","DILIGENCIA PARA HACER CONSTAR LOS OBJETOS INTERVENIDOS.","---Que durante la intervención se procede a la intervención de los siguientes objetos:","objetos"),
    isDet()?P_lista("pertenencias",isReq()?"Reseña de objetos personales":"Pertenencias del detenido",isReq()?"DILIGENCIA RESEÑA DE OBJETOS PERSONALES.":"DILIGENCIA DE PERTENENCIAS DEL DETENIDO.",(isReq()?"---Que se informa al detenido de que todos los objetos personales serán entregados en el Cuartel de la Guardia Civil de Llíria. ":"")+"---Que se procede a revisar los objetos personales que porta el detenido, "+up(d.nombre)+", con "+(d.docTipo||"DNI")+" "+up(d.dni)+", siendo los siguientes:","pertenencias"):null,
@@ -3778,8 +3778,8 @@ function diligencias(){
   else if(is379()){L.push(C("garantias","Derechos y garantías de las pruebas de alcoholemia"),C("impregnacion","Grado de impregnación alcohólica (etilómetro)"),D_aprec(),R("protocolos","Protocolos del etilómetro evidencial"));if(esMix())L.push(D_dgt());}
   else L.push(D_dgt());
   if(isDet())L.push(P_detencion(),P_ajg(),C("cedula","Cédula de citación"));
-  else L.push(C("derechos","Información de derechos al investigado no detenido"),C("ajg","Asistencia jurídica gratuita"),C("cedula","Cédula de citación"));
-  coops().forEach(p=>L.push(C("derechos_"+p.id,"Información de derechos al investigado no detenido (cooperador "+coopNombre(p)+")"),C("cedula_"+p.id,"Cédula de citación (cooperador "+coopNombre(p)+")")));
+  else L.push(C("derechos","Información de derechos al investigado no detenido"),C("cedula","Cédula de citación"),C("ajginv","Información sobre asistencia jurídica gratuita"));
+  coops().forEach(p=>L.push(C("derechos_"+p.id,"Información de derechos al investigado no detenido (cooperador "+coopNombre(p)+")"),C("cedula_"+p.id,"Cédula de citación (cooperador "+coopNombre(p)+")"),C("ajginv_"+p.id,"Información sobre asistencia jurídica gratuita (cooperador "+coopNombre(p)+")")));
   L.push(D_antecedentes());
   const m=D_medidas(); if(m)L.push(m);
   if(viaAdmOn())L.push(D_viaAdm());
@@ -4348,13 +4348,13 @@ function horaCalle(id){return calleHora[id]||(id==="c_drogas"&&has(d.drHora)?d.d
 function docsIncluidos(){
   const todos=diligencias().map(applyOv).map(D=>expFmt==="pdf"&&(D.id==="detencion"||D.id==="ajg")?compacta(D):D);
   if(expCont!=="completo")return todos.filter(D=>!D.calle&&!excl.has(D.id));
-  const fun={c_garantias:C_garantias,c_impregnacion:C_impregnacion,c_derechos:C_derechos,c_cedula:C_cedula,c_negativa:C_negativa,c_drogas:C_drogas};
+  const fun={c_garantias:C_garantias,c_impregnacion:C_impregnacion,c_derechos:C_derechos,c_cedula:C_cedula,c_ajginv:C_ajgInv,c_negativa:C_negativa,c_drogas:C_drogas};
   const out=[];
   todos.forEach(D=>{
     if(!D.calle){if(!excl.has(D.id))out.push(D);return;}
     if(D.id==="r_protocolos"){out.push(D_tickets());return;}
-    const cp=/^c_(derechos|cedula)_(.+)$/.exec(D.id);
-    if(cp){const pp=coops().find(x=>x.id===cp[2]);if(pp){const C=(cp[1]==="derechos"?C_derechos:C_cedula)(horaCalle(D.id),pp);out.push(expFmt==="pdf"?ajustarHoja(C):C);}return;}
+    const cp=/^c_(derechos|cedula|ajginv)_(.+)$/.exec(D.id);
+    if(cp){const pp=coops().find(x=>x.id===cp[2]);if(pp){const C=({derechos:C_derechos,cedula:C_cedula,ajginv:C_ajgInv})[cp[1]](horaCalle(D.id),pp);out.push(expFmt==="pdf"?ajustarHoja(C):C);}return;}
     if(fun[D.id]){const C=fun[D.id](horaCalle(D.id));out.push(expFmt==="pdf"?ajustarHoja(C):C);}
   });
   return out;
@@ -4680,18 +4680,20 @@ function C_garantias(h){
 }
 function C_impregnacion(h){
   const m=motivos();const dig=has(cfg.digital)?cfg.digital:"______";
-  return {id:"c_impregnacion",n:"Grado de impregnación alcohólica (etilómetro)",folio:1,b:[
+  const ct=edited.has("contraste")||autoSet.has("contraste");
+  return {id:"c_impregnacion",n:"Grado de impregnación alcohólica (etilómetro)",folio:1,fs:10,b:[
     {k:"title",x:"DILIGENCIA PARA LA DETERMINACIÓN DEL GRADO DE IMPREGNACIÓN ALCOHÓLICA MEDIANTE AIRE ESPIRADO, CON ETILÓMETRO.-"},
-    {k:"p",x:encCalle(h,true)+", para hacer constar:"},
-    {k:"p",x:"A tenor de lo preceptuado en el artículo 14 del Real Decreto Legislativo 6/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial y artículos 20, 21, 22, 23 y 24 del Reglamento General de Circulación, aprobado por el artículo único del Real Decreto 1428/2003, de 21 de noviembre, se requiere a dicho conductor para que se someta a la prueba de determinación del grado de impregnación alcohólica por el método de aire espirado, debido a:"},
-    {k:"chks",col:1,items:[["Encontrarse implicado directamente como posible responsable en un accidente de circulación.",m.acc],["Mostrar síntomas evidentes, manifestaciones que denoten o hechos que permitan razonablemente presumir que conduce bajo la influencia de bebidas alcohólicas.",m.sin],["Haber cometido infracción al artículo "+(m.inf&&has(d.infArt)?d.infArt:"______")+", por "+(m.inf&&has(d.detalle)?d.detalle:"______________________"),m.inf],["Ser requerido en Control Preventivo de Alcoholemia establecido conforme al programa ordenado por la Autoridad.",m.con]]},
-    {k:"p",x:"Se procede a informar a **D/Dª "+up(d.nombre)+"** de su obligatoriedad a someterse a las pruebas de detección correspondientes, así como del carácter inicial orientativo de las mismas, dando su conformidad a su realización, por lo que seguidamente se efectúan mediante Etilómetro Digital "+dig+(has(cfg.digitalSerie)?", número de serie "+cfg.digitalSerie:", número de serie ______")+", siendo las **"+hh(d.horaOrient)+"** horas, del día **"+fl(d.fechaHechos)+"**, por lo que al haber obtenido un resultado **POSITIVO** en esta prueba de **"+tasa(d.tasaOrient)+" MG/L** miligramos de alcohol por litro de aire espirado, se informa al conductor/a que de acuerdo a la legislación vigente, deben contrastarse los resultados obtenidos con un Etilómetro Evidencial de Precisión."},
-    {k:"p",x:"Siendo las "+hh(d.hora1)+" horas del día "+fl(d.fechaHechos)+", se efectúa una **PRIMERA**, mediante etilómetro Evidencial "+v(cfg.evid)+", número de serie "+v(cfg.evidSerie)+(has(cfg.evidCem)?", con Código CEM número "+cfg.evidCem:"")+(certTxt()?", con "+certTxt():"")+", dando como resultado la existencia de **"+tasa(d.tasa1)+"** miligramos de alcohol por litro de aire espirado."},
-    {k:"p",x:"Habiéndose obtenido un resultado **POSITIVO**, y con objeto de que desaparezcan los posibles residuos de alcohol en la boca, y que el aire espirado sea totalmente alveolar, a efectos de contraste, y espaciada durante "+minEntre(d.hora1,d.hora2)+" minutos de la realizada anteriormente con el mismo etilómetro, se le informa al conductor/a de que debe realizarse una **SEGUNDA** prueba, siendo las "+hh(d.hora2)+" horas del día "+fl(d.fechaHechos)+", y resultando la existencia de **"+tasa(d.tasa2)+"** miligramos de alcohol por litro de aire espirado, habiendo permanecido en ambas pruebas sin comer, beber, fumar o realizar ejercicio físico alguno, ni tomar medicamentos o productos que pudieran influir en el resultado de las mismas, siendo además informado, de su derecho a controlar por sí mismo o por terceros, el tiempo mediado entre ambas pruebas, en todo caso superior a diez minutos, así como a formular las alegaciones u observaciones que estimase convenientes."},
-    {k:"p",x:"Que habiendo las tasas de alcohol obtenidas dado **POSITIVO**, se adjuntan en posteriores Diligencias los protocolos resumen expedidos por el ETILÓMETRO EVIDENCIAL DE PRECISIÓN."},
-    {k:"p",x:"Que una vez concluidas las pruebas de medición mediante el aire espirado, se informa al implicado que tiene **DERECHO** a realizar una prueba de contraste, mediante la extracción de una muestra de sangre para su análisis etílico en un Centro Hospitalario, quedando enterado que en caso que el resultado obtenido sea **POSITIVO**, deberá abonar los gastos originados para su realización, manifestando el implicado que:"},
-    {k:"chks",items:[["**SÍ** desea realizarla",edited.has("contraste")||autoSet.has("contraste")?d.contraste==="si":false],["**NO** desea realizarla",edited.has("contraste")||autoSet.has("contraste")?d.contraste!=="si":false]]},
-    {k:"p",x:"Y para que así conste firma la presente diligencia de conformidad con la misma en presencia de la Fuerza Actuante en el lugar fecha y hora arriba señalados."},
+    {k:"p",x:"En Llíria (Valencia), a las "+hh(h)+" horas del día "+fl(d.fechaHechos)+", el/la "+up(cfg.instrEmpleo)+" con NIP **"+nipI(cfg.instrNip)+"** como Instructor/a y el/la "+up(cfg.secEmpleo)+" con NIP **"+nipI(cfg.secNip)+"** como Secretario/a hacen constar que, conforme al artículo 14 del Texto Refundido de la Ley sobre Tráfico (RDL 6/2015) y a los artículos 20 a 24 del Reglamento General de Circulación (RD 1428/2003), se requiere a **D/Dª "+up(d.nombre)+"** para que se someta a la prueba de determinación del grado de impregnación alcohólica por aire espirado, por:"},
+    {k:"chks",col:1,items:[["Estar implicado/a directamente como posible responsable en un accidente de circulación.",m.acc],["Presentar síntomas evidentes, manifestaciones o hechos que permiten presumir razonablemente que conduce bajo la influencia de bebidas alcohólicas.",m.sin],["Haber cometido infracción al artículo "+(m.inf&&has(d.infArt)?d.infArt:"______")+", por "+(m.inf&&has(d.detalle)?d.detalle:"______________________")+".",m.inf],["Ser requerido/a en control preventivo de alcoholemia establecido conforme al programa ordenado por la Autoridad.",m.con]]},
+    {k:"p",x:"Informado/a de su obligación de someterse a las pruebas y del carácter orientativo de la primera, da su conformidad y se efectúan con el siguiente resultado:"},
+    {k:"table",rows:[
+      [{l:"Prueba",x:"**Orientativa**",w:1},{l:"Hora",x:hh(d.horaOrient),w:0.6},{l:"Etilómetro digital",x:dig+(has(cfg.digitalSerie)?" · nº "+cfg.digitalSerie:""),w:1.6},{l:"Resultado (mg/l aire)",x:"**"+tasa(d.tasaOrient)+"**",w:0.8}],
+      [{l:"Prueba",x:"**1ª evidencial**",w:1},{l:"Hora",x:hh(d.hora1),w:0.6},{l:"Etilómetro evidencial",x:v(cfg.evid)+" · nº "+v(cfg.evidSerie)+(has(cfg.evidCem)?" · CEM "+cfg.evidCem:""),w:1.6},{l:"Resultado (mg/l aire)",x:"**"+tasa(d.tasa1)+"**",w:0.8}],
+      [{l:"Prueba",x:"**2ª evidencial**",w:1},{l:"Hora",x:hh(d.hora2),w:0.6},{l:"Mismo etilómetro evidencial",x:certTxt()?certTxt():"—",w:1.6},{l:"Resultado (mg/l aire)",x:"**"+tasa(d.tasa2)+"**",w:0.8}]]},
+    {k:"p",x:"Al resultar **POSITIVA** la prueba orientativa, se le informa de que debe contrastarse con el etilómetro evidencial. Entre la primera y la segunda prueba evidencial median **"+minEntre(d.hora1,d.hora2)+" minutos** (mínimo diez), para que desaparezcan los posibles residuos de alcohol en la boca y el aire espirado sea totalmente alveolar, permaneciendo el/la conductor/a sin comer, beber, fumar, realizar ejercicio físico ni tomar medicamentos o productos que pudieran influir en el resultado. Se le informa de su derecho a controlar, por sí o por terceros, el tiempo entre ambas pruebas y a formular las alegaciones u observaciones que estime convenientes. Los tiques o protocolos resumen del etilómetro evidencial se adjuntan en diligencia posterior."},
+    {k:"p",x:"Concluidas las pruebas, se le informa de su **DERECHO** a realizar una prueba de contraste mediante extracción de sangre para su análisis en un centro sanitario, cuyos gastos deberá abonar si el resultado es **POSITIVO**, manifestando que:"},
+    {k:"chks",items:[["**SÍ** desea realizarla",ct?d.contraste==="si":false],["**NO** desea realizarla",ct?d.contraste!=="si":false]]},
+    {k:"p",x:"Y para que así conste, firma la presente de conformidad en presencia de la fuerza actuante, en el lugar, fecha y hora indicados."},
     {k:"sign",c:["Conductor/a","Instructor/a","Secretario/a"]}]};
 }
 function coopNombre(p){return has(p.nombre)?up(p.nombre):"______";}
@@ -4705,61 +4707,82 @@ function coopParrafos(p){
 }
 function C_derechos(h,pp){
   const X=pp||{nombre:d.nombre,dni:d.dni,docTipo:d.docTipo};
-  const lugarH=has(d.lugar)?sinArt(d.lugar).toUpperCase():"______";
-  const fh=has(d.fechaHechos)?(()=>{const[y,mo,dd]=d.fechaHechos.split("-").map(Number);return dd+" DE "+MESES[mo-1].toUpperCase();})():"______";
-  return {id:pp?"c_derechos_"+pp.id:"c_derechos",n:"Información de derechos al investigado no detenido"+(pp?" ("+coopNombre(pp)+")":""),folio:1,b:[
+  const fh=has(d.fechaHechos)?fl(d.fechaHechos):"______";
+  const veh=[d.marca,d.modelo].filter(has).join(" ");
+  return {id:pp?"c_derechos_"+pp.id:"c_derechos",n:"Información de derechos al investigado no detenido"+(pp?" ("+coopNombre(pp)+")":""),folio:1,fs:10.2,b:[
     {k:"title",x:"DILIGENCIA DE INFORMACIÓN DE DERECHOS AL INVESTIGADO NO DETENIDO.-"},
-    {k:"p",x:encCalle(h,false)+", se procede a informar de sus derechos en un lenguaje sencillo y accesible, o en el caso de no entender la lengua o idioma utilizado, en el momento más inmediato posible, que a continuación se reseña y bajo las circunstancias que igualmente se detallan:"},
-    {k:"p",x:"**FILIACIÓN INVESTIGADO NO DETENIDO/A:**"},
-    {k:"p",x:"D/Dña. **"+up(X.nombre)+".**",ind:1},{k:"p",x:(X.docTipo==="Pasaporte"?"Pasaporte ":"DNI/NIE ")+up(X.dni)+".",ind:1},
-    {k:"p",x:"Asimismo se le informa por escrito de los siguientes extremos:",ind:1},
-    {k:"p",x:"1. Lugar, fecha y hora de la comisión del delito: **EL DÍA "+fh+" A LAS "+hh(d.horaHechos)+" EN "+lugarH+".**"},
-    {k:"p",x:"2. Breve resumen de los hechos: **"+(pp?coopResumen(pp):resumenDerechos())+"**"},
-    {k:"p",x:"3. Calificación penal provisional de los hechos: "+(pp?"COOPERACIÓN NECESARIA (ART. 28 B) C.P.) EN UN DELITO CONTRA LA SEGURIDAD VIAL, POR "+DELITO[st.sub384].corto.toUpperCase()+" (ART. 384 C.P.).":isFD()?lista(fdDelitos().map(x=>x.cal))+".":"DELITO CONTRA LA SEGURIDAD VIAL, POR "+delCorto().toUpperCase()+" ("+delArt().toUpperCase()+").")},
-    {k:"p",x:"4. Relación de indicios de los que se deduce la participación del investigado en el hecho: **"+(pp?"PRESUNTO/A COOPERADOR/A NECESARIO/A DEL DELITO, AL HABER FACILITADO EL VEHÍCULO AL CONDUCTOR CONOCIENDO QUE CARECÍA DE PERMISO.":"PRESUNTO/A AUTOR/A DEL DELITO.")+"**"},
-    {k:"p",x:"Seguidamente el investigado, de conformidad con lo dispuesto en el art. 520 de la LECrim, es informado de los derechos que le asisten y especialmente de los siguientes:"},
-    {k:"p",x:"**a) Derecho a guardar silencio no declarando si no quiere, a no contestar alguna o algunas de las preguntas que le formulen, o a manifestar que sólo declarará ante el Juez.**"},
-    {k:"p",x:"**b) Derecho a no declarar contra sí mismo y a no confesarse culpable.**"},
-    {k:"p",x:"**c) Derecho a designar Abogado y a ser asistido por él sin demora injustificada, que incluye el derecho a entrevistarse con el letrado previamente y con posterioridad a su declaración. Si el investigado no designara Abogado, se procederá a la designación de uno del turno de oficio. No obstante, el investigado podrá renunciar a la preceptiva asistencia de abogado si su detención lo fuere por hechos susceptibles de ser tipificados exclusivamente como delitos contra la seguridad del tráfico, siempre que se le haya facilitado información clara y suficiente en un lenguaje sencillo y comprensible sobre el contenido de dicho derecho y las consecuencias de la renuncia. El investigado podrá revocar su renuncia en cualquier momento (Art. 520-8 LECrim).**"},
-    {k:"p",x:"**d) Derecho a que se ponga en conocimiento del familiar o persona que desee, sin demora injustificada, el hecho de la detención y el lugar de custodia en que se halle en cada momento. Los extranjeros tendrán derecho a que las circunstancias anteriores se comuniquen a la Oficina Consular de su país.**"},
-    {k:"p",x:"**e) Derecho a ser asistido gratuitamente por un intérprete, cuando se trate de extranjero que no comprenda o no hable el castellano o la lengua oficial de la actuación de que se trate, o de personas sordas o con discapacidad auditiva, así como de otras personas con dificultades del lenguaje.**"},
-    {k:"p",x:"**f) Derecho a solicitar asistencia jurídica gratuita, procedimiento para hacerlo y condiciones para obtenerla.**"},
-    {k:"p",x:"En uso de los expresados derechos, el investigado manifiesta su deseo de:"},
-    {k:"chks",lead:"Desea declarar:",items:[["**Sí**",false],["**No**",false]]},
-    {k:"chks",col:1,items:[["**Ser asistido por el letrado D. ______________________**",false],["**Ser asistido por el letrado del turno de oficio.**",false],["**Ser asistido por un intérprete.**",false],["**Solicita asistencia jurídica gratuita.**",false]]},
-    {k:"p",x:"Y para que así conste, se extiende por diligencia, en el lugar y fecha anteriormente señalados, firmándola el/la investigado/a y los Agentes actuantes como Instructor y Secretario.--"},
-    {k:"sign",c:["Instructor","Secretario","Investigado"]}]};
+    {k:"p",x:"En Llíria (Valencia), a las "+hh(h)+" horas del día "+fh+", el/la "+up(cfg.instrEmpleo)+" con NIP **"+nipI(cfg.instrNip)+"** como Instructor/a y el/la "+up(cfg.secEmpleo)+" con NIP **"+nipI(cfg.secNip)+"** como Secretario/a informan, en lenguaje sencillo y accesible, a la persona que se reseña de los hechos que se le atribuyen y de sus derechos (arts. 118 y 771.2ª LECrim):"},
+    {k:"table",rows:[
+      [{l:"Nombre y apellidos",x:up(X.nombre),w:3},{l:X.docTipo||"DNI/NIE",x:up(X.dni),w:1}],
+      (has(d.matricula)||!isFD()?[{l:"Vehículo",x:up(veh),w:2},{l:"Matrícula",x:up(d.matricula),w:1},{l:isFD()?"Diligencias nº":"Atestado nº",x:v(d.expte),w:1}]:[{l:"Diligencias nº",x:v(d.expte),w:4}])]},
+    {k:"p",x:"**1. Lugar, fecha y hora de los hechos:** el "+fh+" a las "+hh(d.horaHechos)+" en "+(has(d.lugar)?sinArt(d.lugar):"______")+"."},
+    {k:"p",x:"**2. Breve resumen de los hechos:** "+(pp?coopResumen(pp):resumenDerechos())},
+    {k:"p",x:"**3. Calificación penal provisional:** "+(pp?"cooperación necesaria (art. 28 b) C.P.) en un delito contra la seguridad vial, por "+DELITO[st.sub384].corto+" (art. 384 C.P.).":isFD()?lista(fdDelitos().map(x=>x.cal))+".":"delito contra la seguridad vial, por "+delCorto()+" ("+delArt()+").")+"   **4. Indicios:** "+(pp?"presunto/a cooperador/a necesario/a, por haber facilitado el vehículo al conductor conociendo que carecía de permiso.":"presunto/a autor/a.")},
+    {k:"p",x:"**DERECHOS QUE LE ASISTEN (art. 118.1 LECrim):**"},
+    {k:"p",ind:1,x:"a) A ser informado/a de los hechos que se le atribuyen y de cualquier cambio relevante en el objeto de la investigación."},
+    {k:"p",ind:1,x:"b) A examinar las actuaciones con la debida antelación y, en todo caso, antes de declarar."},
+    {k:"p",ind:1,x:"c) A actuar en el proceso penal para ejercer su derecho de defensa."},
+    {k:"p",ind:1,x:"d) A designar libremente abogado/a. Si no lo designa, se le nombrará uno del turno de oficio."},
+    {k:"p",ind:1,x:"e) A solicitar asistencia jurídica gratuita (se le entrega información sobre el procedimiento y las condiciones)."},
+    {k:"p",ind:1,x:"f) A la traducción e interpretación gratuitas."},
+    {k:"p",ind:1,x:"g) A guardar silencio, no declarar si no quiere, no contestar alguna o algunas preguntas o manifestar que solo declarará ante el Juez."},
+    {k:"p",ind:1,x:"h) A no declarar contra sí mismo/a y a no confesarse culpable."},
+    {k:"p",x:"**En uso de estos derechos, MANIFIESTA:**"},
+    {k:"chks",lead:"Desea declarar:",items:[["SÍ",false],["NO",false]]},
+    {k:"chks",col:1,items:[["Ser asistido/a por abogado/a del turno de oficio.",false],["Ser asistido/a por el/la abogado/a D./Dña. ____________________________",false],["Ser asistido/a por un intérprete o traductor.",false],["Solicitar asistencia jurídica gratuita.",false]]},
+    {k:"p",x:"Firma el/la investigado/a tras leerla y entenderla, en unión de los agentes actuantes."},
+    {k:"sign",c:["Instructor/a","Secretario/a","Investigado/a"]}]};
+}
+function C_ajgInv(h,pp){
+  const I=600*12,f=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";
+  return {id:pp?"c_ajginv_"+pp.id:"c_ajginv",n:"Información sobre asistencia jurídica gratuita"+(pp?" ("+coopNombre(pp)+")":""),folio:1,fs:9.8,b:[
+    {k:"title",x:"INFORMACIÓN AL INVESTIGADO/A NO DETENIDO/A SOBRE EL PROCEDIMIENTO Y LAS CONDICIONES PARA OBTENER ASISTENCIA JURÍDICA GRATUITA.-"},
+    {k:"p",x:"De conformidad con el artículo 118.1 e) de la Ley de Enjuiciamiento Criminal, el artículo 119 de la Constitución y la Ley 1/1996, de 10 de enero, de Asistencia Jurídica Gratuita, se le informa de lo siguiente:"},
+    {k:"p",x:"**1. Qué es.** Es el derecho por el que quienes acrediten insuficiencia de recursos para litigar quedan dispensados de pagar, entre otros, los honorarios de abogado/a y procurador/a y los gastos del proceso."},
+    {k:"p",x:"**2. Requisitos económicos (art. 3 Ley 1/1996).** Se reconoce a las personas físicas que, careciendo de patrimonio suficiente, tengan unos recursos e ingresos económicos brutos, computados anualmente por todos los conceptos y por unidad familiar, que no superen:"},
+    {k:"table",rows:[[{l:"Persona no integrada en unidad familiar",x:"2 veces el IPREM: "+f(2*I),w:2},{l:"Unidad familiar de menos de 4 miembros",x:"2,5 veces el IPREM: "+f(2.5*I),w:1},{l:"Unidad familiar de 4 o más miembros",x:"3 veces el IPREM: "+f(3*I),w:1}]]},
+    {k:"p",x:"IPREM anual vigente en 2026: "+f(I)+". Forman la unidad familiar los cónyuges no separados legalmente y, si los hubiera, los hijos menores no emancipados; o el padre o la madre y los hijos que reúnan esos requisitos."},
+    {k:"p",x:"**3. Qué incluye (art. 6 Ley 1/1996):**"},
+    {k:"p",ind:1,x:"• Asesoramiento y orientación gratuitos previos al proceso."},
+    {k:"p",ind:1,x:"• Defensa y representación gratuitas por abogado/a y procurador/a en el procedimiento judicial."},
+    {k:"p",ind:1,x:"• Inserción gratuita de anuncios o edictos que deban publicarse en periódicos oficiales."},
+    {k:"p",ind:1,x:"• Exención de tasas judiciales y del pago de depósitos para interponer recursos."},
+    {k:"p",ind:1,x:"• Asistencia pericial gratuita en los términos que establece la ley."},
+    {k:"p",ind:1,x:"• Obtención gratuita de copias, testimonios, instrumentos y actas notariales."},
+    {k:"p",ind:1,x:"• Reducción del 80 % de los derechos arancelarios notariales y de los registros de la propiedad y mercantil."},
+    {k:"p",x:"**4. En el orden penal,** tienen derecho a la asistencia letrada y a la defensa y representación gratuitas todas las personas, aunque sean extranjeras y no residan legalmente en España, que acrediten insuficiencia de recursos para litigar."},
+    {k:"p",x:"**5. Sin necesidad de acreditar recursos** (art. 2 g Ley 1/1996), en los procesos relacionados con su condición: las víctimas de violencia de género, de terrorismo y de trata de seres humanos, y los menores de edad y las personas con discapacidad intelectual o enfermedad mental víctimas de abuso o maltrato."},
+    {k:"p",x:"**6. Cómo solicitarla (arts. 12 y 13 Ley 1/1996).** Mediante el impreso oficial, ante el Colegio de Abogados de Valencia o ante el juzgado de su domicilio o del lugar donde se siga el proceso, indicando las prestaciones que solicita y aportando los documentos que acrediten su situación económica y familiar. Si en la diligencia de derechos ha manifestado que desea solicitarla, el/la abogado/a de oficio que le asista le orientará en el trámite."},
+    {k:"p",x:"**7. Importante.** Si se le reconoce el derecho y después se acredita que no reunía los requisitos, o mejora su situación económica en los tres años siguientes a la sentencia, deberá abonar los honorarios y gastos devengados."},
+    {k:"p",x:"El/la investigado/a recibe copia de esta información."},
+    {k:"sign",c:["Instructor/a","Recibe copia: el/la investigado/a"]}]};
 }
 function C_cedula(h,pp){
   const X=pp||{nombre:d.nombre,dni:d.dni,docTipo:d.docTipo,domicilio:d.domicilio,telefono:d.telefono};
+  const fh=has(d.fechaHechos)?fl(d.fechaHechos):"______";
+  const fjr=has(d.jrFecha)?fl(d.jrFecha):"______";
   const sede=d.sedeJuz||"";
-  const fjr=has(d.jrFecha)?(()=>{const[y,mo,dd]=d.jrFecha.split("-").map(Number);return dd+" de "+MESES[mo-1].toUpperCase()+" de "+y;})():"______";
-  return {id:pp?"c_cedula_"+pp.id:"c_cedula",n:"Cédula de citación"+(pp?" ("+coopNombre(pp)+")":""),folio:1,b:[
-    {k:"title",x:"CÉDULA DE CITACIÓN PARA JUICIOS RÁPIDOS POR DELITO.-"},
-    {k:"chks",lead:"En Calidad de:",items:[["Denunciado",true],["Perjudicado",false],["Testigo",false],["Perito o facultativo",false]]},
-    {k:"p",x:"en el Atestado nº "+v(d.expte)+" de fecha "+fl(d.fechaHechos)+" de la Policía Local de Llíria (Valencia), por la presente se le comunica que deberá personarse el día **"+fjr+"** a las **"+hh(d.jrHora)+"** horas, en el juzgado número **"+v(d.juzgado)+"** de Primera Instancia e Instrucción de los de Llíria (Valencia) sito en:"},
-    {k:"chks",col:1,items:[["calle José Pérez Martínez de Llíria S/N",sede==="jpm"],["calle Manuel López Varela nº 10 de Llíria",sede==="mlv"]]},
-    {k:"p",x:"Se le informa de su derecho a comparecer en dicho Juzgado asistido de Abogado:"},
-    {k:"chks",items:[["**DENUNCIADO:**",true]]},
-    {k:"p",x:"• Designar al Abogado/a D/Dª ______________________ colegiado nº ________",ind:1},
-    {k:"p",x:"• No designar letrado, se solicita de oficio al colegio de Abogados de Valencia.",ind:1},
-    {k:"chks",items:[["**PERJUDICADO U OFENDIDO:**",false]]},
-    {k:"p",x:"• Designar al Abogado/a D/Dª ______________________ colegiado nº ________",ind:1},
-    {k:"p",x:"• No designar abogado",ind:1},
-    {k:"p",x:"• Se le informa que tiene derecho a instar el nombramiento de Abogado de oficio en caso de ser titular del derecho a la asistencia jurídica gratuita",ind:1},
-    {k:"p",x:"**APERCIBIMIENTO:**"},
-    {k:"chks",col:1,items:[["**DENUNCIADO:** Se le informa que en caso de incomparecencia en el juzgado en el día y hora señalados, la orden de comparecencia podrá convertirse en orden de detención (Art. 487 de la Ley de Enjuiciamiento Criminal).",true],["**PERJUDICADO U OFENDIDO:** De no comparecer en la causa y no hacer renuncia ni reserva de acciones civiles, el Ministerio Fiscal las ejercitará si correspondiente.",false],["**TESTIGO, PERITO O FACULTATIVO:** Se le informa que conforme a los artículos 796.1.4ª y 797.1.4ª de la Ley de Enjuiciamiento Criminal, en caso de incomparecencia sin justa causa incurrirá en multa de 200 a 5.000 Euros, y si persistiere en su resistencia podrá ser conducido a la presencia del Juez Instructor por los Agentes de la Autoridad, y perseguido por el delito de Obstrucción a la justicia, conforme a lo previsto en el artículo 420 de la Ley de Enjuiciamiento Criminal.",false]]},
-    {k:"center",x:"En Llíria (Valencia) a las "+hh(h)+" horas del día "+fl(d.fechaHechos)},
-    {k:"gap0"},{k:"p",x:"**ENTERADO:**"},{k:"gap0"},{k:"gap0"},
-    {k:"p",x:"**Fdo.: D/Dª** "+up(X.nombre)+", **"+(X.docTipo||"DNI")+":** "+up(X.dni)},
-    {k:"p",x:"**Domicilio:** "+up(X.domicilio)+", **Teléfono:** "+vo(X.telefono)}]};
+  return {id:pp?"c_cedula_"+pp.id:"c_cedula",n:"Cédula de citación"+(pp?" ("+coopNombre(pp)+")":""),folio:1,fs:10.5,b:[
+    {k:"title",x:"CÉDULA DE CITACIÓN PARA JUICIO RÁPIDO POR DELITO.-"},
+    {k:"table",rows:[[{l:"Nombre y apellidos",x:up(X.nombre),w:3},{l:X.docTipo||"DNI/NIE",x:up(X.dni),w:1}],[{l:"Domicilio",x:up(X.domicilio),w:3},{l:"Teléfono",x:vo(X.telefono),w:1}]]},
+    {k:"p",x:"En calidad de **INVESTIGADO/A** en el atestado nº **"+v(d.expte)+"** de fecha "+fh+" de la Policía Local de Llíria, se le comunica que deberá personarse:"},
+    {k:"table",rows:[[{l:"Día",x:fjr,w:2},{l:"Hora",x:hh(d.jrHora)+" horas",w:1},{l:"Juzgado",x:"Instrucción nº "+v(d.juzgado),w:1}]]},
+    {k:"p",x:"En el **Juzgado de Primera Instancia e Instrucción de Llíria**, sito en:"},
+    {k:"chks",col:1,items:[["Calle José Pérez Martínez, s/n",sede==="jpm"],["Calle Manuel López Varela, nº 10",sede==="mlv"]]},
+    {k:"p",x:"**Se le informa de su derecho a comparecer asistido/a de abogado/a:**"},
+    {k:"chks",col:1,items:[["Designa al abogado/a D./Dña. ______________________________, colegiado/a nº ________",false],["No designa abogado/a: se solicita uno de oficio al Colegio de Abogados de Valencia.",false]]},
+    {k:"p",x:"**APERCIBIMIENTO:** en caso de no comparecer en el día y hora señalados sin causa justificada, la orden de comparecencia podrá convertirse en orden de detención (art. 487 de la Ley de Enjuiciamiento Criminal)."},
+    {k:"p",x:"En Llíria (Valencia), a las "+hh(h)+" horas del día "+fh+"."},
+    {k:"sign",c:["Instructor/a","Secretario/a","Enterado/a: el/la investigado/a"]}]};
 }
-const CALLE_DOCS=()=>CALLE_DOCS0().concat(coops().flatMap(p=>[["c_derechos_"+p.id,"Derechos al investigado no detenido — cooperador "+coopNombre(p),h=>C_derechos(h,p)],["c_cedula_"+p.id,"Cédula de citación — cooperador "+coopNombre(p),h=>C_cedula(h,p)]]));
+const CALLE_DOCS=()=>CALLE_DOCS0().concat(coops().flatMap(p=>[["c_derechos_"+p.id,"Derechos al investigado no detenido — cooperador "+coopNombre(p),h=>C_derechos(h,p)],["c_cedula_"+p.id,"Cédula de citación — cooperador "+coopNombre(p),h=>C_cedula(h,p)],["c_ajginv_"+p.id,"Asistencia jurídica gratuita — cooperador "+coopNombre(p),h=>C_ajgInv(h,p)]]));
 const CALLE_DOCS0=()=>{if(isJidl())return jidlCalleDocs();const der=isDet()?[["c_detencion","Detención e información de derechos (copia para el detenido)",()=>P_detencion()],["c_ajgdoc","Asistencia jurídica gratuita y «Habeas Corpus» (copia para el detenido)",()=>P_ajg()]]
-    :[["c_derechos","Información de derechos al investigado no detenido",C_derechos],["c_ajgdoc","Asistencia jurídica gratuita y «Habeas Corpus» (opcional)",()=>P_ajg()]];
-  if(drog())return [["c_drogas","Derechos de la persona sometida a pruebas de drogas",C_drogas]].concat(der,[["c_cedula","Cédula de citación",C_cedula]]);
-  if(is383())return ((d.negSust||"alcohol")!=="drogas"?[["c_garantias","Derechos y garantías de las pruebas de alcoholemia",C_garantias]]:[]).concat([["c_negativa","Acta de requerimiento y negativa a las pruebas",C_negativa]],der,[["c_cedula","Cédula de citación",C_cedula]]);
-  return (is379()?[["c_garantias","Derechos y garantías de las pruebas de alcoholemia",C_garantias],["c_impregnacion","Grado de impregnación alcohólica (etilómetro)",C_impregnacion]]:[]).concat(der,[["c_cedula","Cédula de citación",C_cedula]]);};
+    :[["c_derechos","Información de derechos al investigado no detenido",C_derechos]];
+  const ced=isDet()?[["c_cedula","Cédula de citación",C_cedula]]:[["c_cedula","Cédula de citación",C_cedula],["c_ajginv","Información sobre asistencia jurídica gratuita",C_ajgInv]];
+  if(isFD())return isDet()?der:der.concat([["c_ajginv","Información sobre asistencia jurídica gratuita",C_ajgInv]]);
+  if(drog())return [["c_drogas","Derechos de la persona sometida a pruebas de drogas",C_drogas]].concat(der,ced);
+  if(is383())return ((d.negSust||"alcohol")!=="drogas"?[["c_garantias","Derechos y garantías de las pruebas de alcoholemia",C_garantias]]:[]).concat([["c_negativa","Acta de requerimiento y negativa a las pruebas",C_negativa]],der,ced);
+  return (is379()?[["c_garantias","Derechos y garantías de las pruebas de alcoholemia",C_garantias],["c_impregnacion","Grado de impregnación alcohólica (etilómetro)",C_impregnacion]]:[]).concat(der,ced);};
 let calleSel={},calleHora={};
 function renderCalle(){
   const box=$("#calleList");if(!box)return;
@@ -5199,6 +5222,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v66",["Investigado no detenido: diligencias nuevas, más claras y más cortas. Derechos (art. 118 LECrim, cada uno en su línea), cédula de citación en hoja propia e información de asistencia jurídica gratuita, que ahora se entrega siempre.","La diligencia de impregnación alcohólica cabe en una sola hoja, con las tres pruebas en una tabla.","Alcoholemia (379.2): derechos y garantías, impregnación, derechos del investigado, citación y asistencia jurídica gratuita. Sin permiso (384): derechos, citación y asistencia jurídica gratuita."]],
  ["v65",["Nueva ventana de Novedades: al actualizarse la app te cuenta qué ha cambiado. También la puedes abrir desde Inicio con el botón 🆕 Novedades."]],
  ["v64",["«Pasar a lenguaje policial» mucho más completo: cualquier verbo en primera persona pasa a «los agentes» (separamos → separan, hablábamos → hablaban, nos dimos cuenta → se percatan…).","Aviso de frases dudosas: si queda alguna frase en primera persona, coloquial o mal construida, sale un recuadro amarillo con la frase para que la revises antes de firmar."]],
  ["v63",["Corregidos los avisos de la Central en singular («nos llama la Central porque…») y «la intervenimos»."]],

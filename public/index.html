@@ -165,7 +165,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v73</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v74</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -4922,17 +4922,20 @@ function leerDniTexto(txt){
   // los rótulos se buscan tolerando errores típicos de lectura (0→O, 1→I, sin tildes…)
   const UL=U.map(l=>l.replace(/0/g,"O").replace(/[1|!]/g,"I").replace(/5/g,"S"));
   const LBL=/(LUGAR DE NAC|NACIMIENTO|HIJ[OA]|D[O]MICI?L|APELLID|NOMBRE|SEXO|NACIONALIDAD|FECHA|VALIDEZ|DOCUMENTO|EQUIPO|IDESP|<<)/;
-  const limpia=t=>t.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9ºª.,\/ -]/g,"").trim();
+  const limpia=t=>t.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñÀÈÒÏÇàèòïç0-9ºª.,\/ -]/g,"").trim();
+  // DNI bilingüe (Comunitat Valenciana, Cataluña, Baleares, País Vasco, Galicia): el rótulo lleva su traducción detrás («APELLIDOS / COGNOMS»)
+  const TRAD=/^\s*\/?\s*(COGNOMS|NOMS?|LLOC\s+DE\s+NAIXEMENT|DATA\s+DE\s+NAIXEMENT|DOMICILI|SEXE|NACIONALITAT|FILL\s*\/?\s*A?\s*DE|FILL|VALIDESA|ABIZENAK|IZENA|JAIOTZE\w*|HELBIDEA|APELIDOS|NOME|LUGAR\s+DE\s+NACEMENTO|DATA\s+DE\s+NACEMENTO|ENDEREZO)\b\s*(\/\s*)?/i;
+  const sinTrad=t=>{let x=t,k=0;while(TRAD.test(x)&&k++<3)x=x.replace(TRAD,"");return x.trim();};
   const tras=(re,max)=>{const i=UL.findIndex(l=>re.test(l));if(i<0)return [];const out=[];
     // si el valor viene en la misma línea que el rótulo («DOMICILIO C. MAYOR 1»)
-    const mm=UL[i].match(re);const resto=limpia(lines[i].slice(mm.index+mm[0].length).replace(/^\s*[:.\-]?\s*/,""));
-    if(resto.length>=4&&/\d|\s/.test(resto)&&!LBL.test(UL[i].slice(mm.index+mm[0].length)))out.push(resto);
-    for(let k=i+1;k<U.length&&out.length<max;k++){if(LBL.test(UL[k]))break;const v=limpia(lines[k]);if(v.length>=2)out.push(v);}return out;};
+    const mm=UL[i].match(re);const crudo=limpia(lines[i].slice(mm.index+mm[0].length).replace(/^\s*[:.\-]?\s*/,"")),resto=sinTrad(crudo),trad=crudo!==resto;
+    if(resto.length>=(trad?2:4)&&(trad||/\d|\s/.test(resto))&&!LBL.test(UL[i].slice(mm.index+mm[0].length)))out.push(resto);
+    for(let k=i+1;k<U.length&&out.length<max;k++){if(LBL.test(UL[k]))break;const v=sinTrad(limpia(lines[k]));if(v.length>=2&&!/^\//.test(v))out.push(v);}return out;};
   const ln=tras(/LUGAR\s+DE\s+NAC\w*/,2);if(ln.length)r.lugarNac=cap(ln[0].toLowerCase())+(ln[1]&&ln[1].toUpperCase()!==ln[0].toUpperCase()?" ("+cap(ln[1].toLowerCase())+")":"");
   const hp=tras(/HIJ[OA](\s*\/\s*[OA])?(\s+DE)?\b/,1);if(hp.length){const ps=hp[0].split(/\s*\/\s*/).filter(Boolean);if(ps.length)r.padres=ps.map(x=>cap(x.toLowerCase())).join(" y ");}
   const dm=tras(/D[O]MICI?LI?O?/,3);if(dm.length){r.domicilio=dm[0].toUpperCase()+(dm[1]?", "+dm[1].toUpperCase():"")+(dm[2]?" ("+dm[2].toUpperCase()+")":"");}
   if(!r.nombre){const ap=tras(/APELLID[O]?S?/,2),no=tras(/NOMBRE/,1);if(ap.length&&no.length)r.nombre=cap((no[0]+" "+ap.join(" ")).toLowerCase());}
-  if(!r.fnac){const m=all.match(/NACIMIENTO[^0-9]{0,15}(\d{2})\s?[\/.\s]\s?(\d{2})\s?[\/.\s]\s?(\d{4})/);if(m)r.fnac=m[3]+"-"+m[2]+"-"+m[1];}
+  if(!r.fnac){const m=all.match(/NACIMIENTO[^0-9]{0,40}(\d{2})\s?[\/.\s]\s?(\d{2})\s?[\/.\s]\s?(\d{4})/);if(m)r.fnac=m[3]+"-"+m[2]+"-"+m[1];}
   return r;
 }
 let dniCaras=0,dniMsgTxt="";const dniSrc={};
@@ -5283,6 +5286,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v74",["Lectura del DNI mejorada en los DNI bilingües (valenciano, catalán, gallego, euskera): ya no confunde los rótulos «Cognoms» o «Nom» con el nombre, y lee la fecha de nacimiento aunque lleve la traducción delante."]],
  ["v73",["Nuevo «Modo impresora térmica» en Ajustes › Impresión: para impresoras portátiles como Phomemo o Vretti. Saca el PDF en negro puro, con letra algo más gruesa, membrete y pie oscurecidos y sin recuadros grises, para que se lea más nítido."]],
  ["v72",["La aplicación vuelve a llamarse RedacPol, con su icono. Tus casos, ajustes y PIN se conservan."]],
  ["v71",["Nombre definitivo: la aplicación pasa a llamarse RedacPol, con icono nuevo. Tus casos, ajustes y PIN se conservan."]],

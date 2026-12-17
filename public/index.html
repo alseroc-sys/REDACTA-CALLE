@@ -163,12 +163,14 @@ details.grp .cnt.falta{color:var(--warn)}
 .mcamb .mbtns{display:flex;flex-direction:column;gap:8px}.mcamb .mbtns .btn{width:100%}
 .fth{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:8px;border:1px solid #d5dbe5;border-radius:10px}.fth img{width:92px;height:92px;object-fit:cover;border-radius:6px;background:#eee}.ftc{flex:1;display:flex;flex-direction:column;gap:6px}
 @media print{html.termica #printArea, html.termica #printArea *{color:#000!important;-webkit-text-stroke:.3px #000;border-color:#000!important}html.termica #printArea img{filter:grayscale(1) contrast(4)}html.termica #printArea mark{background:none!important}}
+.rl div{border-bottom:1px solid #999;height:30px}
+@media print{.rl div{height:8mm}}
 </style>
 </head>
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v76</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v77</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -204,6 +206,7 @@ details.grp .cnt.falta{color:var(--warn)}
         <button class="mop" data-ates="acta" data-actat="ocupacion"><b>Ocupación temporal de objetos</b><span>Armas u objetos peligrosos (art. 18.2 LO 4/2015)</span></button>
         <button class="mop" data-ates="acta" data-actat="alcoholAdm"><b>Alcoholemia administrativa</b><span>Derechos y pruebas (art. 23 RGC)</span></button>
         <button class="mop" data-ates="acta" data-actat="drogasAdm"><b>Drogas administrativa</b><span>Derechos y test en saliva (art. 14 LSV)</span></button>
+        <button class="mop" data-ates="acta" data-actat="declaracion"><b>Acta de declaración</b><span>Testigo, perjudicado o denunciante · en blanco para rellenar a mano</span></button>
         <button class="mop" data-ates="acta" data-actat="perjudicado"><b>Derechos del perjudicado</b><span>Ofrecimiento de acciones (art. 771.1ª LECrim)</span></button>
         <button class="mop" data-ates="acta" data-actat="danosMun"><b>Daños a bienes municipales</b><span>Accidente con daños: causante y compromiso</span></button>
         <button class="mop" data-ates="acta" data-actat="danosPriv"><b>Daños a propiedad privada</b><span>Causante, perjudicado y compromiso</span></button>
@@ -1250,6 +1253,7 @@ const ACTA_T={
  alcoholAdm:{n:"Alcoholemia administrativa",r1:"Persona sometida a la prueba",veh:1},
  drogasAdm:{n:"Drogas administrativa",r1:"Persona sometida a la prueba",veh:1},
  perjudicado:{n:"Derechos del perjudicado",r1:"Perjudicado u ofendido",veh:0},
+ declaracion:{n:"Acta de declaración",r1:"Declarante",veh:0},
  danosMun:{n:"Daños a bienes municipales",r1:"Causante de los daños",veh:1,fotos:1},
  danosPriv:{n:"Daños a propiedad privada",r1:"Causante de los daños",r2:"Perjudicado",veh:1,fotos:1},
  edictal:{n:"Acta edictal",r1:"Conductor",veh:1},
@@ -1444,6 +1448,14 @@ const GROUPS=[
   ["acInmov","¿Inmovilización del vehículo?","select",[["si","Sí"],["no","No"]]],
   ["acCargo","Persona que se hace cargo del vehículo (nombre y DNI)","text",null,()=>d.acInmov!=="no",1,"Ana Gómez Ruiz, DNI 12345678Z"],
   ["acObs","Observaciones","text",null,null,1]
+ ]},
+ {t:"Declaración",show:()=>isActa()&&d.acTipo==="declaracion",ac:()=>true,po:0.2,nodict:1,f:[
+  ["dcModo","Cómo la quieres","select",[["blanco","En blanco, para rellenar a mano"],["relleno","Rellenada con los datos del caso"]]],
+  ["dcCaras","Espacio para escribir","select",[["1","Una cara"],["2","Dos caras (más líneas)"]],()=>d.dcModo!=="relleno"],
+  ["dcCal","En calidad de","select",[["testigo","Testigo"],["perjudicado","Perjudicado/a"],["denunciante","Denunciante"],["otro","Otra"]],()=>d.dcModo==="relleno"],
+  ["dcCalOtro","¿Cuál?","text",null,()=>d.dcModo==="relleno"&&d.dcCal==="otro",0,"conductor implicado"],
+  ["dcAsunto","En relación con","text",null,()=>d.dcModo==="relleno",1,"accidente de circulación en la Plaza Mayor"],
+  ["dcTexto","Lo que manifiesta (con sus palabras)","textarea",null,()=>d.dcModo==="relleno",1,"Que sobre las 10:30 horas caminaba por la acera cuando vio…"]
  ]},
  {t:"Perjudicado",show:()=>isActa()&&d.acTipo==="perjudicado",ac:()=>true,po:0.2,nodict:1,f:[
   ["pjActua","Actúa","select",[["si","Por sí"],["rep","En representación de"]]],
@@ -3525,6 +3537,23 @@ function A_drogasAdm(){
     {k:"p",x:"**9º** Los gastos que pudieran ocasionarse por la inmovilización del vehículo serán de cuenta del conductor o de quien legalmente deba responder por él."},
     acFirmaB(),{k:"sign",c:["El Agente ("+nipI(cfg.instrNip)+")","Agente testigo ("+nipI(cfg.secNip)+")","Persona interesada"]}]};
 }
+function A_declaracion(){
+  const bl=d.dcModo!=="relleno",E=" \n ";
+  const persona=bl?[[{l:"Apellidos y nombre",x:E,w:2},{l:"DNI/NIE/Pasaporte",x:E,w:1},{l:"Nacionalidad",x:E,w:1}],[{l:"Fecha de nacimiento",x:E,w:1},{l:"Lugar de nacimiento",x:E,w:1},{l:"Nombre de los padres",x:E,w:2}],[{l:"Domicilio",x:E,w:3},{l:"Teléfono",x:E,w:1}]]:acPersona(acP1());
+  const cal=[["testigo","Testigo"],["perjudicado","Perjudicado/a"],["denunciante","Denunciante"],["otro","Otra: "+(!bl&&d.dcCal==="otro"&&has(d.dcCalOtro)?d.dcCalOtro:"__________")]];
+  const B=[{k:"title",x:"ACTA DE DECLARACIÓN"+(has(d.acNum)?" · EXP. "+d.acNum.trim():"")},
+    {k:"table",rows:[[{l:"Hora",x:bl?E:hh(d.acHora),w:1},{l:"Fecha",x:bl?E:(fc(d.acFecha)||MISS),w:1},{l:"Lugar",x:bl?E:up(d.acLugar),w:2}],[{l:"NIP Agente",x:has(cfg.instrNip)?nipI(cfg.instrNip):E,w:2},{l:"NIP Agente",x:has(cfg.secNip)?nipI(cfg.secNip):E,w:2}]]},
+    {k:"p",x:"Ante los agentes de la Policía Local de Llíria arriba reseñados comparece la persona cuyos datos constan a continuación, quien manifiesta de forma libre y voluntaria lo que se recoge en la presente acta:"},
+    {k:"table",rows:persona},
+    {k:"chks",lead:"En calidad de:",items:cal.map(([k,t])=>[t,!bl&&d.dcCal===k])},
+    {k:"p",x:"**En relación con:** "+(bl?"________________________________________________________________":(has(d.dcAsunto)?d.dcAsunto.trim():MISS))},
+    {k:"p",x:"**MANIFIESTA:**"}];
+  if(bl){if(d.dcCaras==="2")B.push({k:"lines",n:12},{k:"brk"},{k:"p",x:"**MANIFIESTA (continuación):**"},{k:"lines",n:21});else B.push({k:"lines",n:8});}
+  else{lineas("dcTexto").forEach(x=>B.push({k:"p",x}));if(!has(d.dcTexto))B.push({k:"lines",n:10});}
+  B.push({k:"p",x:"Leída por sí misma la presente, se afirma y ratifica en su contenido y la firma en prueba de conformidad junto con los agentes actuantes, en el lugar, fecha y hora indicados."},
+    {k:"sign",c:["El/la declarante","Agente","Agente"]});
+  return {id:"acta",n:"Acta de declaración",folio:1,multi:d.dcCaras==="2"&&bl?1:0,b:B};
+}
 function A_perjudicado(){
   return {id:"acta",n:"Derechos del perjudicado",folio:1,b:[{k:"title",x:"ACTA DE INFORMACIÓN DE DERECHOS AL PERJUDICADO U OFENDIDO"+(has(d.acNum)?" · EXP. "+d.acNum.trim():"")},
     {k:"table",rows:[[{l:"Comparecencia: hora",x:hh(d.acHora),w:1},{l:"Fecha",x:fc(d.acFecha)||MISS,w:1},{l:"Lugar",x:up(d.acLugar),w:2}],[{l:"NIP Instructor",x:nipI(cfg.instrNip),w:2},{l:"NIP Secretario",x:nipI(cfg.secNip),w:2}]]},
@@ -3608,7 +3637,7 @@ function A_viogen(){
 }
 function A_fotos(){const D=I_fotos();if(!D)return null;D.id="fotosacta";return D;}
 function diligenciasActa(){
-  const f={lo4:A_lo4,ocupacion:A_ocupacion,alcoholAdm:A_alcoholAdm,drogasAdm:A_drogasAdm,perjudicado:A_perjudicado,danosMun:()=>A_danos(false),danosPriv:()=>A_danos(true),edictal:A_edictal,iedmt:A_iedmt,viogen:A_viogen}[d.acTipo||"lo4"];
+  const f={lo4:A_lo4,ocupacion:A_ocupacion,alcoholAdm:A_alcoholAdm,drogasAdm:A_drogasAdm,perjudicado:A_perjudicado,declaracion:A_declaracion,danosMun:()=>A_danos(false),danosPriv:()=>A_danos(true),edictal:A_edictal,iedmt:A_iedmt,viogen:A_viogen}[d.acTipo||"lo4"];
   return [f(),acT().fotos?A_fotos():null].filter(Boolean);
 }
 function resumenTgActa(){
@@ -3617,7 +3646,7 @@ function resumenTgActa(){
   if(has(d.nombre))L.push(acT().r1+": "+d.nombre+(has(d.dni)?" ("+d.dni+")":""));
   if(acT().r2&&has(d.p2Nombre))L.push(acT().r2.replace(/ \(opcional\)/,"")+": "+d.p2Nombre+(has(d.p2Dni)?" ("+d.p2Dni+")":""));
   if(acT().veh&&has(d.matricula))L.push("Vehículo: "+[d.marca,d.modelo,d.matricula].filter(has).join(" "));
-  const h={lo4:"lo4Hechos",ocupacion:"ocCirc",danosMun:"dnForma",danosPriv:"dnForma",viogen:"vgObs"}[d.acTipo];if(h&&has(d[h]))L.push("","Hechos: "+acRedacta(h));
+  const h={lo4:"lo4Hechos",ocupacion:"ocCirc",danosMun:"dnForma",danosPriv:"dnForma",viogen:"vgObs",declaracion:"dcTexto"}[d.acTipo];if(h&&has(d[h]))L.push("","Hechos: "+acRedacta(h));
   if(d.acTipo==="lo4"&&has(d.lo4Obj))L.push("Aprehendido: "+d.lo4Obj);
   if(d.acTipo==="alcoholAdm")L.push("Pruebas: "+[d.tasa1,d.tasa2].filter(has).map(tasa).join(" y ")+" mg/l");
   if(d.acTipo==="drogasAdm")L.push("Test: positivo a "+(drSust().join(", ")||"—"));
@@ -3899,6 +3928,7 @@ function blockHtml(b,bi){
     case "chks":return `<p>${b.lead?esc(b.lead)+" ":""}${b.items.map(([t,on])=>`<span style="${b.col?"display:block;margin:3px 0 3px 10px":"margin-right:14px"}">${on?"☒":"☐"} ${rich(t)}</span>`).join("")}${b.tail?rich(b.tail):""}</p>`;
     case "kv":return `<p class="kv"><b>${rich(b.l)}:</b> <span${E}>${rich(b.x)}</span></p>`;
     case "gap":return `<div class="gap">${esc(b.x)}</div>`;
+    case "lines":return `<div class="rl">${"<div></div>".repeat(b.n||10)}</div>`;
     case "brk":return `<div class="brk" style="border-top:1px dashed #bbb;margin:14px 0 8px"></div>`;
     case "sign":return `<div class="sg">${b.c.map(c=>`<span>${c}</span>`).join("")}</div>`;
     case "table":return `<table class="${b.big?"tb":""}">${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<td colspan="${c.w}"><small>${esc(c.l)}</small><div contenteditable="true" data-ek="${bi}:${ri}:${ci}">${rich(c.x).replace(/\n/g,"<br>")}</div></td>`).join("")}</tr>`).join("")}</table>`;
@@ -3911,6 +3941,7 @@ function dilText(D){
   return D.b.map(b=>{
     if(b.k==="sign"||b.k==="gap0"||b.k==="img")return "";
     if(b.k==="gap")return "["+b.x+"]";
+    if(b.k==="lines")return Array(b.n||10).fill("_".repeat(60)).join("\n");
     if(b.k==="kv")return plain(b.l)+": "+plain(b.x);
     if(b.k==="table")return b.rows.map(r=>r.map(c=>c.l+": "+plain(c.x)).join(" · ")).join("\n");
     return plain(b.x);
@@ -4194,6 +4225,7 @@ function docxXml(docs,cuerpo){
           body+=para(imgRun("rIdFt_"+b.id,[b.w||4,b.h||3],cm,ref.n++),pb()+'<w:keepNext/><w:spacing w:before="120" w:after="80"/><w:jc w:val="center"/>');break;}
         case "kv":body+=para(runs("**"+b.l+":** ")+runs(b.x),pb()+'<w:jc w:val="both"/>');break;
         case "gap":{const n=b.h?Math.round(b.h/5.2):14;for(let i=0;i<n;i++)body+=para("",i===0?pb():"");break;}
+        case "lines":{for(let i=0;i<(b.n||10);i++)body+=para("",(i===0?pb():"")+'<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="808080"/></w:pBdr><w:spacing w:before="200" w:after="0"/>');break;}
         case "brk":body+=para('<w:r><w:br w:type="page"/></w:r>',"");break;
         case "chks":{const box=on=>`<w:r><w:rPr><w:rFonts w:ascii="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol"/></w:rPr><w:t xml:space="preserve">${on?"☒":"☐"} </w:t></w:r>`;
           if(b.col)b.items.forEach(([t,on],i)=>{body+=para(box(on)+runs(t),(i===0?pb():"")+'<w:spacing w:after="60"/><w:ind w:left="567" w:hanging="300"/><w:jc w:val="both"/>');});
@@ -4376,6 +4408,7 @@ function pdfDoc(docs){
           else if(!b.col)y+=5.2;else y+=0.6;break;}
         case "kv":rich("**"+b.l+":** "+b.x);y+=1.8;break;
         case "gap":{const gh=b.h||60;ensure(Math.min(gh,BOT-60));y+=Math.min(gh,BOT-y-2);break;}
+        case "lines":{y+=1;for(let i=0;i<(b.n||10);i++){ensure(8.5);y+=8;P.setDrawColor(150);P.setLineWidth(0.2);P.line(L,y,R,y);}y+=6;break;}
         case "brk":ensure(BOT+999);break;
         case "sign":{ensure(20);y+=15;P.setFont("helvetica","bold");P.setFontSize(10.5);
           const pos=b.c.length===3?[L+W*0.15,L+W/2,L+W*0.85]:[L+W*0.22,L+W*0.78];b.c.forEach((c,i)=>P.text(c,pos[i],y,{align:"center"}));y+=6;break;}
@@ -5164,6 +5197,7 @@ $("#bHome").addEventListener("click",()=>{const irInicio=()=>{renderHist();show(
   if(cambiosPendientes())siCambios(irInicio);else{histGuardar(true);irInicio();}});
 $("#bAnal").addEventListener("click",()=>{
   const txt=$("#relato").value.trim(); if(!txt){toast("Escribe o dicta primero el relato");return;}
+  if(isActa()&&d.acTipo==="declaracion"){d.dcModo="relleno";d.dcTexto=txt;edited.add("dcTexto");$("#found").innerHTML='<span>✓ Copiado tal cual en «Lo que manifiesta» (con sus palabras)</span>';renderForm();renderOut();saveSession();histGuardar();return;}
   if(isActa()){const id={lo4:"lo4Hechos",ocupacion:"ocCirc",danosMun:"dnForma",danosPriv:"dnForma",viogen:"vgObs"}[d.acTipo]||"acObs";
     d[id]=formalizar(txt);edited.add(id);$("#found").innerHTML='<span>✓ Redactado en lenguaje policial en los hechos del acta</span>';renderForm();renderOut();saveSession();histGuardar();return;}
   if(isInf()){
@@ -5302,6 +5336,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v77",["Nueva «Acta de declaración» en Actas: para testigos, perjudicados o denunciantes. Se puede imprimir en blanco para rellenarla a mano (en una o dos caras, con líneas para escribir) o rellenada con los datos del caso. Si dictas lo que cuenta, se copia con sus propias palabras, sin pasarlo a lenguaje policial."]],
  ["v76",["Lectura del DNI bilingüe más robusta: descarta los rótulos en valenciano o catalán, gallego y euskera («Cognoms», «Nom»…) aunque el lector los haya leído con alguna letra mal, y busca también los datos a partir del rótulo en valenciano."]],
  ["v75",["Vuelve el apartado «Actas de este atestado» en los atestados, para añadir actas de la LO 4/2015 al mismo caso.","Nuevo botón 💾 en la barra de abajo para guardar el caso cuando quieras, y un aviso «✓ Guardado» cada vez que se guarda solo (al leer el DNI, dictar o escribir)."]],
  ["v74",["Lectura del DNI mejorada en los DNI bilingües (valenciano, catalán, gallego, euskera): ya no confunde los rótulos «Cognoms» o «Nom» con el nombre, y lee la fecha de nacimiento aunque lleve la traducción delante."]],

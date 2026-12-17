@@ -120,6 +120,9 @@ details.grp .cnt.falta{color:var(--warn)}
 .miss{background:#ffe9a8;border-radius:3px;padding:0 2px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:8px;z-index:15}
 .bar .btn{flex:1}
+.guardInfo{position:absolute;left:12px;top:-30px;background:#e6f6ee;color:#0b7a43;border:1px solid #b9e6cf;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}
+.guardInfo.on{opacity:1}
+.guardInfo.err{background:#fde7e7;color:#9b1c1c;border-color:#f3b9b9}
 .modal{position:fixed;inset:0;background:rgba(10,20,40,.45);z-index:40;display:none;align-items:flex-end;justify-content:center}
 .modal.on{display:flex}
 .sheet{background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:720px;max-height:92vh;overflow:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
@@ -165,7 +168,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v74</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v75</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -396,6 +399,8 @@ details.grp .cnt.falta{color:var(--warn)}
 </main>
 
 <div class="bar hidden" id="bar">
+  <div id="guardInfo" class="guardInfo"></div>
+  <button class="btn sec" id="bGuardar" style="flex:0 0 auto;padding-left:16px;padding-right:16px" title="Guardar el caso">💾</button>
   <button class="btn sec" id="bNew">Nuevo caso</button>
   <button class="btn" id="bGoOut">Ver resultado</button>
 </div>
@@ -4504,10 +4509,15 @@ function histGuardar(ya){
     const all=histAll();if(!curId)curId="a"+Date.now().toString(36);
     const prev=all[curId];
     all[curId]={id:curId,creado:prev?prev.creado:Date.now(),mod:Date.now(),data:snapshot()};
-    histPut(all);try{sessionStorage.setItem("diligenciador_cur",curId);localStorage.setItem("diligenciador_ultimo",curId);}catch(e){}
+    const ok=histPut(all);try{sessionStorage.setItem("diligenciador_cur",curId);localStorage.setItem("diligenciador_ultimo",curId);}catch(e){}
+    marcaGuardado(ok);
   };
   if(ya)run();else histT=setTimeout(run,400);
 }
+let guardT;
+function marcaGuardado(ok){const g=document.getElementById("guardInfo");if(!g)return;const h=new Date();
+  g.textContent=ok?"✓ Guardado "+String(h.getHours()).padStart(2,"0")+":"+String(h.getMinutes()).padStart(2,"0"):"⚠ No se ha podido guardar";
+  g.classList.toggle("err",!ok);g.classList.add("on");clearTimeout(guardT);guardT=setTimeout(()=>g.classList.remove("on"),ok?2500:6000);}
 function histTitulo(rec){const x=rec.data.d||{},s=rec.data.st||{};
   return [x.expte?"Exp. "+x.expte:"",x.matricula||"",x.nombre?String(x.nombre).toUpperCase():""].filter(Boolean).join(" · ");}
 function fechaHora(ms){const t=new Date(ms);return String(t.getDate()).padStart(2,"0")+"/"+String(t.getMonth()+1).padStart(2,"0")+"/"+t.getFullYear()+" "+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");}
@@ -4984,7 +4994,7 @@ function nuevaActa(tipo){
   setTimeout(()=>{const el=document.querySelector('#actasList .acta:last-child textarea');if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.focus();}},150);
 }
 function renderActas(){
-  {const c=$("#cardActas");if(c)c.classList.toggle("hidden",isInf()||isActa()||!(Array.isArray(d.actas)&&d.actas.length));}
+  {const c=$("#cardActas");if(c)c.classList.toggle("hidden",isInf()||isActa());}
   const box=$("#actasList");if(!box)return;
   const L=actasDe();
   box.innerHTML=L.length?L.map((a,i)=>{const T=ACTAS[a.tipo];return `<div class="acta" data-i="${i}">
@@ -5103,7 +5113,7 @@ function relatoGuia(){
   }[st.sub384]||"");
 }
 function prevUI(){
-  {const c=$("#cardActas");if(c)c.classList.toggle("hidden",isInf()||isActa()||!(Array.isArray(d.actas)&&d.actas.length));}
+  {const c=$("#cardActas");if(c)c.classList.toggle("hidden",isInf()||isActa());}
   const p=isPrev();
   const gw=$("#guiaBox");if(gw){const g=GUIA[drog()?"379d":st.delito];if(isInf()){if(!has(d.infFecha))d.infFecha=todayIso();if(!has(d.infHora))d.infHora=nowHm();if(!has(d.infFechaH))d.infFechaH=d.infFecha;}gw.innerHTML=g?'<div class="warnbox" style="background:#eef3ff">'+g.replace(/^<b>([^<]*)<\/b>/,'<b>$1</b> <button type="button" class="ibtn" data-guia="1" aria-label="Ver la guía">i</button><div class="gcuerpo hidden">')+'</div></div>':"";
     const gb=gw.querySelector("[data-guia]");if(gb)gb.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();gw.querySelector(".gcuerpo").classList.toggle("hidden");});}
@@ -5235,6 +5245,7 @@ $("#fRestore").addEventListener("change",e=>{if(e.target.files[0])importarCopia(
 $("#bAbrir").addEventListener("click",()=>$("#fAbrir").click());
 $("#fAbrir").addEventListener("change",e=>{if(e.target.files[0])abrirAtestado(e.target.files[0]);e.target.value="";});
 $("#bGoOut").addEventListener("click",()=>$("#cardOut").scrollIntoView({behavior:"smooth"}));
+$("#bGuardar").addEventListener("click",()=>{if(casoVacio()){toast("Todavía no hay datos que guardar");return;}histGuardar(true);snapOrig=null;toast("Caso guardado en este móvil");});
 $("#bNew").addEventListener("click",()=>{const pend=cambiosPendientes();const habia=!casoVacio();if(!pend)histGuardar(true);(pend?siCambios:(f=>f()))(()=>{casoNuevo();window.scrollTo(0,0);toast(habia?"Nuevo caso: el anterior queda guardado":"Nuevo caso");});});
 let newArmed=0;
 function confirmNew(){ if(Date.now()-newArmed<3000)return true; newArmed=Date.now(); toast("Pulsa otra vez para borrar el caso"); return false; }
@@ -5286,6 +5297,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v75",["Vuelve el apartado «Actas de este atestado» en los atestados, para añadir actas de la LO 4/2015 al mismo caso.","Nuevo botón 💾 en la barra de abajo para guardar el caso cuando quieras, y un aviso «✓ Guardado» cada vez que se guarda solo (al leer el DNI, dictar o escribir)."]],
  ["v74",["Lectura del DNI mejorada en los DNI bilingües (valenciano, catalán, gallego, euskera): ya no confunde los rótulos «Cognoms» o «Nom» con el nombre, y lee la fecha de nacimiento aunque lleve la traducción delante."]],
  ["v73",["Nuevo «Modo impresora térmica» en Ajustes › Impresión: para impresoras portátiles como Phomemo o Vretti. Saca el PDF en negro puro, con letra algo más gruesa, membrete y pie oscurecidos y sin recuadros grises, para que se lea más nítido."]],
  ["v72",["La aplicación vuelve a llamarse RedacPol, con su icono. Tus casos, ajustes y PIN se conservan."]],

@@ -170,7 +170,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v78</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v79</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -2728,6 +2728,14 @@ const PLACA_WH=[480,470];
 const escB64=()=>isPrev()?PLACA_B64:ESC_B64, escWH=()=>isPrev()?PLACA_WH:ESC_WH;
 /* --- pasar el relato a lenguaje policial (reglas fijas: no inventa nada) --- */
 const FORMAL=[
+ [/\b(informando|informan|informa|inform[oó]|avisando|avisan|avisa|comunicando|comunica) que\b/gi,"$1 de que"],
+ [/\b(?:funciones|labores|tareas) propias de (?:nuestro|mi) cargo\b/gi,"funciones propias de su cargo"],[/\b(?:nuestro|mi) cargo\b/gi,"su cargo"],
+ [/\bnuestra presencia\b/gi,"la presencia policial"],[/\bnuestra llegada\b/gi,"la llegada de los agentes"],[/\bnuestro (?:veh[ií]culo|coche|patrulla)\b/gi,"el vehículo policial"],[/\bnuestra (?:dotaci[oó]n|patrulla)\b/gi,"la dotación actuante"],
+ [/,?\s*(?:visto |dado |ya )?que puede (?:que|ser que) (?:los agentes )?(?:est[eé]n|se encuentren) ante (?:un )?(?:posible |presunto )?/gi,", al poder tratarse de un presunto "],
+ [/,?\s*(?:y |con )?(?:su )?(?:identificaci[oó]n|filiaci[oó]n) complet[ao] (?:en|consta en|constar[aá] en|se recoge en) (?:la )?diligencia posterior\b/gi,", cuya filiación completa consta en diligencia posterior"],
+ [/\brequ?[ie]r?iente\b/gi,"requirente"],[/\brequeriente\b/gi,"requirente"],
+ [/\b(observa|observan|ve|ven|comprueba|comprueban|aprecia|aprecian) como\b/gi,"$1 cómo"],
+ [/\besten\b/g,"estén"],[/\bestan\b/g,"están"],[/\btambien\b/g,"también"],[/\bdespues\b/g,"después"],[/\bvia p[uú]blica\b/gi,"vía pública"],[/\bdia\b/g,"día"],
  [/\b(nosotros|nosotras)\b/gi,"los agentes actuantes"],
  [/\b(son|eran|ser[ií]an) (siendo las)\b/gi,"$2"],
  [/\bprocedemos a\b/gi,"los agentes proceden a"],
@@ -2864,7 +2872,7 @@ function formalFrase(x){
   return x.replace(/\s{2,}/g," ").trim();
 }
 function formalizar(txt){
-  const fr=String(txt).replace(/\r/g,"").split(/(?<=[.!?])\s+|\n+/).map(t=>t.trim()).filter(t=>t.length>1);
+  const fr=String(txt).replace(/\r/g,"").split(/(?<!(?:^|[\s.(])[A-ZÁÉÍÓÚÑ]\.)(?<!\b(?:Sr|Sra|Sres|Dña|Dª|núm|Núm|aprox|Avda|avda|Excmo|Ilmo|art|Art|pág)\.)(?<=[.!?])\s+|\n+/).map(t=>t.trim()).filter(t=>t.length>1);
   const S=fr.map(t=>{
     let x=formalFrase(t.replace(/[.!?…]+$/,"")).replace(/^(y |pues |bueno,? |entonces,? |luego,? )/i,"").replace(/^que\s+/i,"");
     const w=(x.match(/^[^\s,]+/)||[""])[0];
@@ -2879,7 +2887,43 @@ function formalizar(txt){
     if(a.length<120&&S[i+1]&&S[i+1].length<120&&!/^siendo las/i.test(S[i+1])){a=a+". "+may(S[++i]);}
     P.push(a);
   }
-  return P.map((p,i)=>i===0?"Que "+p+".":"Que "+p+".").join("\n");
+  let out=P.map((p,i)=>i===0?"Que "+p+".":"Que "+p+".").join("\n");
+  const m1=out.match(/\b(requirente|reclamante)s?\b/i);
+  if(m1){const w=m1[1].toLowerCase(),o=w==="requirente"?"reclamante":"requirente";out=out.replace(new RegExp("\\b"+o+"(s?)\\b","gi"),w+"$1");}
+  return out.replace(/,\s*,/g,",").replace(/\s+,/g,",");
+}
+/* sugerencias para completar (plantillas con huecos; nunca añaden hechos por su cuenta) */
+const HUECO="______";
+function sugerencias(txt){
+  const t=String(txt).toLowerCase(),L=[],add=(c,x)=>L.push([c,x]);
+  const dan=/romp|rot[oa]s?\b|daños?|dañad|destroz|partid|pintad|grafit|ray[oóa]/.test(t);
+  if(dan){
+    if(!/valor|euros|€/.test(t))add("Descripción y valoración de los daños","Los daños observados consisten en "+HUECO+", sin que en este momento pueda determinarse su valoración económica.");
+    if(!/foto/.test(t))add("Reportaje fotográfico","Se realiza reportaje fotográfico de los daños observados, que se adjunta a las presentes diligencias.");
+    if(!/titular|propiedad|municipal|ayuntamiento/.test(t))add("Titular de los bienes","Los bienes dañados son de titularidad "+HUECO+".");
+    else if(/municipal|ayuntamiento|parque|columpio|mobiliario/.test(t))add("Aviso al servicio municipal","Se da traslado de lo sucedido a "+HUECO+" para la reparación y valoración de los desperfectos.");
+  }
+  if(/hurt|rob|sustra|llev[oóa] (?:el|la|los|las|un|una)|quit[oóa]/.test(t)&&!/valor|euros|€/.test(t))add("Objetos sustraídos y valor","Los efectos sustraídos son "+HUECO+", con un valor aproximado de "+HUECO+" euros según manifiesta el perjudicado.");
+  if(/lesi[oó]n|herid|golpe|agred|pegad|puñetazo|sangr/.test(t)&&!/sanitari|ambulancia|samu|centro de salud|hospital|médic/.test(t))add("Asistencia sanitaria","La persona lesionada es atendida por "+HUECO+" / rehúsa ser atendida por los servicios sanitarios.");
+  if(/central|aviso|requerid|llamada|112|091/.test(t)&&!/descripci|describ|vest[ií]a|vestido|ropa|complexi/.test(t))add("Descripción facilitada","La requirente describe al autor de los hechos como "+HUECO+".");
+  if(/coincid|descripci/.test(t)&&!/vest[ií]a|vestido|ropa|pantal|camiset|sudadera|chaqueta/.test(t))add("Cómo coincide con la descripción","El varón viste "+HUECO+", prendas que coinciden con las indicadas por la requirente.");
+  if(/identific|niega|manifiest|indica|dice/.test(t)&&!/preguntad/.test(t))add("Manifestaciones del implicado","Preguntado por los agentes sobre lo sucedido, manifiesta "+HUECO+".");
+  if(!/testig/.test(t))add("Testigos","No se localizan testigos presenciales de los hechos. / Se identifica como testigo a "+HUECO+", quien manifiesta "+HUECO+".");
+  if(/calle|plaza|avenida|parque|camino|pol[ií]gono/.test(t)&&!/c[aá]mara|videovigilancia/.test(t))add("Cámaras en la zona","Se comprueba la existencia de cámaras de videovigilancia en la zona, "+HUECO+".");
+  if(!/llega|person[ae]n|personan|desplaza/.test(t))add("Llegada al lugar","Los agentes se personan en el lugar siendo las "+HUECO+" horas.");
+  if(/denuncia|perjudicad|reclamante|requirente|v[ií]ctima/.test(t)&&!/derecho a denunciar|ofrecimiento|acciones/.test(t))add("Información a la persona perjudicada","Se informa a "+HUECO+" de su derecho a interponer denuncia y del ofrecimiento de acciones.");
+  return L.slice(0,8);
+}
+function pintaSug(txt,campo){
+  const fd=$("#found");if(!fd)return;const S=sugerencias(txt);fd.querySelectorAll(".sugw").forEach(e=>e.remove());if(!S.length)return;
+  fd.insertAdjacentHTML("beforeend",`<div class="sugw" style="flex-basis:100%;margin-top:8px"><div style="font-size:13px;color:var(--muted,#555);margin-bottom:6px">➕ <b>Para completar</b> (añade un párrafo con huecos <b>${HUECO}</b> que rellenas tú; no se inventa nada):</div><div class="chips">${S.map(([c],i)=>`<button class="chip" data-sug="${i}">+ ${esc(c)}</button>`).join("")}</div></div>`);
+  fd.querySelectorAll("[data-sug]").forEach(b=>b.addEventListener("click",()=>{
+    const x=S[+b.dataset.sug][1];const prev=String(d[campo]||"").trim();
+    d[campo]=(prev?prev+"\n":"")+x;edited.add(campo);b.disabled=true;b.style.opacity=".45";
+    renderForm();renderOut();saveSession();histGuardar();
+    setTimeout(()=>{const g=$("#f_"+campo);if(g){const det=g.closest("details");if(det)det.open=true;g.scrollIntoView({behavior:"smooth",block:"center"});const k=g.value.indexOf(HUECO);if(k>=0&&g.setSelectionRange){g.focus();g.setSelectionRange(k,k+HUECO.length);}}},200);
+    toast("Añadido: rellena los huecos "+HUECO);
+  }));
 }
 
 /* ================= implicados (lista, con dictado y DNI por persona) ================= */
@@ -5199,11 +5243,11 @@ $("#bAnal").addEventListener("click",()=>{
   const txt=$("#relato").value.trim(); if(!txt){toast("Escribe o dicta primero el relato");return;}
   if(isActa()&&d.acTipo==="declaracion"){d.dcModo="relleno";d.dcTexto=txt;edited.add("dcTexto");$("#found").innerHTML='<span>✓ Copiado tal cual en «Lo que manifiesta» (con sus palabras)</span>';renderForm();renderOut();saveSession();histGuardar();return;}
   if(isActa()){const id={lo4:"lo4Hechos",ocupacion:"ocCirc",danosMun:"dnForma",danosPriv:"dnForma",viogen:"vgObs"}[d.acTipo]||"acObs";
-    d[id]=formalizar(txt);edited.add(id);$("#found").innerHTML='<span>✓ Redactado en lenguaje policial en los hechos del acta</span>';renderForm();renderOut();saveSession();histGuardar();return;}
+    d[id]=formalizar(txt);edited.add(id);$("#found").innerHTML='<span>✓ Redactado en lenguaje policial en los hechos del acta</span>';renderForm();renderOut();saveSession();histGuardar();pintaSug(txt,id);return;}
   if(isInf()){
     if(has(d.infComp)&&!confirm("Ya hay texto en «Lo que habéis comprobado». ¿Sustituirlo por la nueva redacción?"))return;
     d.infComp=formalizar(txt);edited.add("infComp");$("#found").innerHTML='<span>✓ Redactado en lenguaje policial en «Lo que habéis comprobado»</span>';
-    renderForm();renderOut();saveSession();histGuardar();return;
+    renderForm();renderOut();saveSession();histGuardar();pintaSug(txt,"infComp");return;
   }
   if(isPrev()){
     const {r}=analizar(txt);const ok=["nombre","dni","docTipo","lugar","horaHechos","fechaHechos"];
@@ -5215,7 +5259,7 @@ $("#bAnal").addEventListener("click",()=>{
     d.hechosPrev=fx;edited.delete("hechosPrev");autoSet.add("hechosPrev");
     if(!has(d.horaInstr)&&!edited.has("horaInstr"))d.horaInstr=nowHm();
     $("#found").innerHTML='<span>✓ Redactado en lenguaje policial</span>'+ok.filter(k=>k!=="docTipo").map(k=>`<span class="${has(r[k])?"":"no"}">${has(r[k])?"✓":"–"} ${({nombre:"Nombre",dni:"Documento",lugar:"Lugar",horaHechos:"Hora",fechaHechos:"Fecha"})[k]}</span>`).join("");
-    renderForm();renderOut();saveSession();histGuardar();
+    renderForm();renderOut();saveSession();histGuardar();pintaSug(txt,"hechosPrev");
     setTimeout(()=>{const g=$("#f_hechosPrev");if(g){const det=g.closest("details");if(det)det.open=true;g.scrollIntoView({behavior:"smooth",block:"center"});}},200);
     toast("Revisa el texto: puedes corregirlo en «Exposición de los hechos»");
     return;
@@ -5336,6 +5380,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v79",["Redacción más cuidada: «informando de que», «funciones propias de su cargo», «al poder tratarse de un presunto delito», iniciales como «P.P.» sin romper la frase y el mismo término (requirente o reclamante) en todo el texto","Nuevo «➕ Para completar» tras redactar: botones que añaden párrafos típicos (daños y su valoración, reportaje fotográfico, testigos, cámaras, manifestaciones del implicado…) con huecos ______ que rellenas tú. No se inventa ningún hecho"]],
  ["v77",["Nueva «Acta de declaración» en Actas: para testigos, perjudicados o denunciantes. Se puede imprimir en blanco para rellenarla a mano (en una o dos caras, con líneas para escribir) o rellenada con los datos del caso. Si dictas lo que cuenta, se copia con sus propias palabras, sin pasarlo a lenguaje policial."]],
  ["v76",["Lectura del DNI bilingüe más robusta: descarta los rótulos en valenciano o catalán, gallego y euskera («Cognoms», «Nom»…) aunque el lector los haya leído con alguna letra mal, y busca también los datos a partir del rótulo en valenciano."]],
  ["v75",["Vuelve el apartado «Actas de este atestado» en los atestados, para añadir actas de la LO 4/2015 al mismo caso.","Nuevo botón 💾 en la barra de abajo para guardar el caso cuando quieras, y un aviso «✓ Guardado» cada vez que se guarda solo (al leer el DNI, dictar o escribir)."]],

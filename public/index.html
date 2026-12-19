@@ -170,7 +170,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v86</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v87</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -1766,7 +1766,7 @@ function bindForm(){
   $$("#form input[data-multi]").forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.multi;const S=new Set(d[k]||[]);c.checked?S.add(c.dataset.mk):S.delete(c.dataset.mk);d[k]=[...S];c.parentElement.classList.toggle("on",c.checked);changed(k==="drSigG"||k==="drSigE");}));
   $$("#form input[data-fdi]").forEach(c=>c.addEventListener("change",()=>{const S=new Set(d.fdIndicios||[]);c.checked?S.add(c.dataset.fdi):S.delete(c.dataset.fdi);d.fdIndicios=[...S];c.parentElement.classList.toggle("on",c.checked);changed(false);}));
   $$("#form input[data-ic]").forEach(c=>c.addEventListener("change",()=>{const S=circKeys();c.checked?S.add(c.dataset.ic):S.delete(c.dataset.ic);d.instrCirc=[...S];c.parentElement.classList.toggle("on",c.checked);edited.add("instrCirc");changed(false);}));
-  const bdc=document.getElementById("bDniCam");if(bdc){bdc.addEventListener("click",e=>{e.preventDefault();camaraDni(c=>leerDni([c]),()=>$("#fDniCam").click());});$("#bDniGal").addEventListener("click",e=>{e.preventDefault();$("#fDniGal").click();});["#fDniCam","#fDniGal"].forEach(id=>$(id).addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)leerDni(fs);}));}
+  const bdc=document.getElementById("bDniCam");if(bdc){bdc.addEventListener("click",e=>{e.preventDefault();camaraDni(c=>leerDni([c]),()=>$("#fDniCam").click(),()=>$("#fDniGal").click());});$("#bDniGal").addEventListener("click",e=>{e.preventDefault();$("#fDniGal").click();});$("#fDniCam").addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)leerDni(fs);});$("#fDniGal").addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)recortaVarios(fs,cs=>leerDni(cs));});}
   $$("#form [data-anx]").forEach(cb=>cb.addEventListener("change",()=>{const cur=new Set(anexosSel());cb.checked?cur.add(cb.dataset.anx):cur.delete(cb.dataset.anx);d.anexosSel=ANEXOS.map(x=>x[0]).filter(k=>cur.has(k));cb.parentElement.classList.toggle("on",cb.checked);changed(false);}));
   $$("#form .mic:not(.dnib)").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const box=b.nextElementSibling;if(!box)return;box.classList.remove("hidden");b.classList.add("hidden");const ta=box.querySelector("textarea");ta.focus();}));
   $$("#form [data-cn]").forEach(b=>b.addEventListener("click",()=>{const box=b.closest(".dictbox");box.classList.add("hidden");box.previousElementSibling.classList.remove("hidden");}));
@@ -2991,9 +2991,9 @@ function bindPersonas(){
     const txt=document.querySelector(`#persList [data-pdict="${i}"]`).value.trim();if(!txt){toast("Dicta primero sus datos");return;}
     const n=dictarPersona(personas()[i],txt);pr();toast(n?n+" datos rellenados":"No he reconocido datos: di «DNI…», «domicilio…», «teléfono…»");}));
   let objetivo=null;
-  $$("#persList [data-pcam]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();objetivo=+b.dataset.pcam;const ob=objetivo;camaraDni(c=>leerDniPersona([c],ob),()=>$("#fPCam").click());}));
+  $$("#persList [data-pcam]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();objetivo=+b.dataset.pcam;const ob=objetivo;camaraDni(c=>leerDniPersona([c],ob),()=>$("#fPCam").click(),()=>$("#fPGal").click());}));
   $$("#persList [data-pgal]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();objetivo=+b.dataset.pgal;$("#fPGal").click();}));
-  ["#fPCam","#fPGal"].forEach(id=>$(id).addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length&&objetivo!==null)leerDniPersona(fs,objetivo);}));
+  $("#fPCam").addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length&&objetivo!==null)leerDniPersona(fs,objetivo);});$("#fPGal").addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";const ob=objetivo;if(fs.length&&ob!==null)recortaVarios(fs,cs=>leerDniPersona(cs,ob));});
 }
 function dictarPersona(p,txt){
   const ids=["nombre","dni","fnac","lugarNac","padres","telefono","domicilio"];
@@ -5007,19 +5007,19 @@ const DIG=s=>s.replace(/[OQD]/g,"0").replace(/[IL|]/g,"1").replace(/Z/g,"2").rep
 // segunda lectura de la franja de abajo (zona MRZ del reverso) ampliada y en blanco y negro: ahí van nombre, DNI y fecha
 let ocrUltimo="";
 /* cámara con recuadro guía para el DNI: recorta solo la tarjeta */
-function camaraDni(onCanvas,fallback){
+function camaraDni(onCanvas,fallback,galeria){
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){fallback();return;}
   let st=null;const ov=document.createElement("div");
   ov.style.cssText="position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column";
   ov.innerHTML=`<div style="position:relative;flex:1;overflow:hidden"><video playsinline autoplay muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
    <div class="cfr" style="position:absolute;left:5%;width:90%;top:50%;transform:translateY(-50%);aspect-ratio:1.586;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.55)"><div style="position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:#fff;font:600 15px system-ui">Encaja el DNI dentro del marco</div></div>
    <div style="position:absolute;top:14px;left:0;right:0;text-align:center;color:#fff;font:14px system-ui;padding:0 16px">Con luz, sin reflejos y el DNI bien plano. Sirve igual la cara de delante que la de detrás.</div></div>
-   <div style="display:flex;gap:10px;padding:14px;background:#000"><button class="btn sec cx" style="flex:1">Cancelar</button><button class="btn sec cn" style="flex:1">Cámara normal</button><button class="btn cc" style="flex:1.4;font-size:17px">📸 Capturar</button></div>`;
+   <div style="display:flex;gap:10px;padding:14px;background:#000"><button class="btn sec cx" style="flex:1">Cancelar</button><button class="btn sec cg" style="flex:1">🖼️ Galería</button><button class="btn cc" style="flex:1.4;font-size:17px">📸 Capturar</button></div>`;
   document.body.appendChild(ov);
   const vid=ov.querySelector("video"),fr=ov.querySelector(".cfr");
   const cerrar=()=>{try{st&&st.getTracks().forEach(t=>t.stop());}catch(e){}ov.remove();};
   ov.querySelector(".cx").onclick=cerrar;
-  ov.querySelector(".cn").onclick=()=>{cerrar();fallback();};
+  ov.querySelector(".cg").onclick=()=>{cerrar();(galeria||fallback)();};
   navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false})
    .then(s=>{st=s;vid.srcObject=s;try{const tr=s.getVideoTracks()[0],cap=tr.getCapabilities?tr.getCapabilities():{};if(cap.focusMode&&cap.focusMode.includes("continuous"))tr.applyConstraints({advanced:[{focusMode:"continuous"}]}).catch(()=>{});}catch(e){}})
    .catch(()=>{cerrar();fallback();});
@@ -5036,6 +5036,42 @@ function camaraDni(onCanvas,fallback){
     cerrar();onCanvas(c);
   };
 }
+/* foto de la galería: se encaja a mano dentro del mismo marco (arrastrar, pellizcar para ampliar, girar) */
+async function recortaVarios(files,done){const out=[];for(let i=0;i<files.length;i++){const c=await recortaDni(files[i],i+1,files.length);if(c)out.push(c);}if(out.length)done(out);}
+function recortaDni(file,n,tot){return new Promise(async res=>{
+  let src;try{const url=URL.createObjectURL(file);const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url;});src=document.createElement("canvas");src.width=im.naturalWidth;src.height=im.naturalHeight;src.getContext("2d").drawImage(im,0,0);URL.revokeObjectURL(url);}catch(e){toast("No se puede abrir la foto");res(null);return;}
+  const ov=document.createElement("div");ov.style.cssText="position:fixed;inset:0;z-index:9999;background:#111;display:flex;flex-direction:column;touch-action:none";
+  ov.innerHTML=`<div class="ar" style="position:relative;flex:1;overflow:hidden;touch-action:none"><canvas class="ic" style="position:absolute;left:0;top:0;transform-origin:0 0"></canvas>
+   <div class="cfr" style="position:absolute;left:5%;width:90%;top:50%;transform:translateY(-50%);aspect-ratio:1.586;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.6);pointer-events:none"><div style="position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:#fff;font:600 15px system-ui">Mueve y amplía hasta encajar el DNI</div></div>
+   <div style="position:absolute;top:12px;left:0;right:0;text-align:center;color:#fff;font:14px system-ui;padding:0 14px">${tot>1?"Foto "+n+" de "+tot+" · ":""}Arrastra con un dedo y pellizca con dos para ampliar</div>
+   <div style="position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;gap:8px"><button class="btn sec zi" style="width:52px;font-size:22px">＋</button><button class="btn sec zo" style="width:52px;font-size:22px">－</button><button class="btn sec rt" style="width:52px;font-size:20px">⟳</button></div></div>
+   <div style="display:flex;gap:10px;padding:14px;background:#111"><button class="btn sec cx" style="flex:1">${tot>1?"Saltar":"Cancelar"}</button><button class="btn cc" style="flex:1.6;font-size:17px">✓ Leer este DNI</button></div>`;
+  document.body.appendChild(ov);
+  const ar=ov.querySelector(".ar"),ic=ov.querySelector(".ic"),fr=ov.querySelector(".cfr");
+  let tx=0,ty=0,sc=1;
+  const pinta=()=>{ic.width=src.width;ic.height=src.height;ic.getContext("2d").drawImage(src,0,0);};
+  const aplica=()=>{ic.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;};
+  const encaja=()=>{const a=ar.getBoundingClientRect(),f=fr.getBoundingClientRect();sc=Math.max(f.width/src.width,f.height/src.height);tx=(f.left-a.left)+(f.width-src.width*sc)/2;ty=(f.top-a.top)+(f.height-src.height*sc)/2;aplica();};
+  pinta();requestAnimationFrame(encaja);
+  const zoom=(k,cx,cy)=>{const a=ar.getBoundingClientRect();if(cx===undefined){const f=fr.getBoundingClientRect();cx=f.left+f.width/2;cy=f.top+f.height/2;}cx-=a.left;cy-=a.top;tx=cx-(cx-tx)*k;ty=cy-(cy-ty)*k;sc*=k;aplica();};
+  ov.querySelector(".zi").onclick=()=>zoom(1.25);ov.querySelector(".zo").onclick=()=>zoom(0.8);
+  ov.querySelector(".rt").onclick=()=>{const r=rotaCanvas(src,90);src=r;pinta();encaja();};
+  const P=new Map();let last=null;
+  ar.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;ar.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});last=null;});
+  ar.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const prev=P.get(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===1){tx+=e.clientX-prev.x;ty+=e.clientY-prev.y;aplica();}
+    else if(P.size===2){const [a,b]=[...P.values()];const dd=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;if(last){zoom(dd/last.d,mx,my);tx+=mx-last.x;ty+=my-last.y;aplica();}last={d:dd,x:mx,y:my};}});
+  const up=e=>{P.delete(e.pointerId);last=null;};ar.addEventListener("pointerup",up);ar.addEventListener("pointercancel",up);
+  ar.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.1:0.9,e.clientX,e.clientY);},{passive:false});
+  ov.querySelector(".cx").onclick=()=>{ov.remove();res(null);};
+  ov.querySelector(".cc").onclick=()=>{
+    const a=ar.getBoundingClientRect(),f=fr.getBoundingClientRect();
+    let sx=(f.left-a.left-tx)/sc,sy=(f.top-a.top-ty)/sc,sw=f.width/sc,sh=f.height/sc;
+    const k=Math.max(1,1600/sw);const c=document.createElement("canvas");c.width=Math.round(sw*k);c.height=Math.round(sh*k);
+    const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(src,sx,sy,sw,sh,0,0,c.width,c.height);
+    const id=x.getImageData(0,0,c.width,c.height),p=id.data;for(let i=0;i<p.length;i+=4){const g=Math.min(p[i],p[i+1],p[i+2]);p[i]=p[i+1]=p[i+2]=g;}x.putImageData(id,0,0);
+    ov.remove();res(c);};
+});}
 function rotaCanvas(c,g){const z=document.createElement("canvas");const v=g%180!==0;z.width=v?c.height:c.width;z.height=v?c.width:c.height;const x=z.getContext("2d");x.translate(z.width/2,z.height/2);x.rotate(g*Math.PI/180);x.drawImage(c,-c.width/2,-c.height/2);return z;}
 function puntosDni(r){return ["nombre","dni","fnac","lugarNac","padres","domicilio"].filter(k=>r[k]).length+(r._mrz&&r._mrz.size?2:0);}
 async function pasadaDni(w,c){
@@ -5518,6 +5554,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v87",["🖼️ Galería: la foto se abre dentro del mismo marco; la mueves, la amplías o la giras hasta encajar el DNI y pulsas «Leer este DNI»","Desde la cámara con marco también hay botón de Galería"]],
  ["v86",["📷 Foto del DNI: se abre la cámara con un marco del tamaño del DNI; la app recorta solo la tarjeta y la lee (si prefieres, «Cámara normal»)","Lectura más limpia: se borran las rayas rojas y amarillas del fondo del DNI antes de leer","Reverso: lugar de nacimiento, padres y domicilio por su posición aunque los rótulos no se lean; el nombre de delante y el de detrás se combinan para corregirse entre sí"]],
  ["v85",["DNI: si haces foto también de la cara de delante, el nombre completo de delante sustituye al del reverso (que va recortado)","DNI: quita la letra basura que a veces se cuela delante del primer apellido","DNI: domicilio más tolerante y opción «🔍 Ver lo que ha leído el lector» para revisar fallos"]],
  ["v84",["DNI: ya no rellena nombres con letras sueltas (tipo «Nn N Nana»): si no se lee bien, lo deja en blanco","DNI: la fecha de nacimiento del reverso solo se usa si cuadra su dígito de control (evita años como 1929 en vez de 1979)","DNI: domicilio completo aunque alguna palabra salga en minúsculas"]],

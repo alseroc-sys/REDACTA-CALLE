@@ -170,7 +170,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v84</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v85</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -1717,7 +1717,7 @@ function renderForm(){
     const cntTxt=ob.length?(okn<ob.length?"faltan "+(ob.length-okn)+" *":"✓ completo"):"opcional";
     const inner=fs.map(f=>fieldHtml(f)).join("");
     const isOpen=open.size?open.has(String(gi)):(isPrev()?(g.po??99)<=3:gi<4);
-    return `<details class="grp" data-g="${gi}" ${isOpen?"open":""}><summary>${g.tt?g.tt():g.t} <span class="cnt ${ob.length&&okn<ob.length?"falta":""}">${cntTxt}</span></summary>${g.t==="Conductor"?'<div class="dict"><div style="display:flex;gap:8px"><button class="mic dnib" id="bDniCam" style="flex:2">📷 '+(dniCaras===1?"Foto de la otra cara":"Foto del DNI")+'</button><button class="mic dnib" id="bDniGal" style="flex:1">🖼️ Galería</button></div><input type="file" accept="image/*" capture="environment" id="fDniCam" class="hidden"><input type="file" accept="image/*" multiple id="fDniGal" class="hidden"><p class="hint" id="dniMsg" style="margin:6px 0 0">'+(dniMsgTxt||"Haz foto de las dos caras del DNI, una detrás de otra. Desde la galería puedes elegir las dos a la vez. 🔒 La foto no se guarda: se lee en el propio móvil, sin internet, y solo quedan los datos escritos.")+'</p></div>':""}${g.nodict?"":`<div class="dict"><button class="mic" data-g="${gi}">🎤 Dictar estos datos</button><div class="dictbox hidden" data-g="${gi}"><textarea rows="3" placeholder="Ej.: ${esc(DICT_HINT[gi]||"")}"></textarea><div class="row"><button class="btn" data-ap="${gi}">Aplicar</button><button class="btn sec" data-cn="${gi}">Cancelar</button></div></div></div>`}${g.nota&&g.nota()?`<p class="hint" style="margin:0 0 8px;color:#8a5a00"><b>⚠️ ${esc(g.nota())}</b></p>`:""}<div class="fields">${inner}</div></details>`;
+    return `<details class="grp" data-g="${gi}" ${isOpen?"open":""}><summary>${g.tt?g.tt():g.t} <span class="cnt ${ob.length&&okn<ob.length?"falta":""}">${cntTxt}</span></summary>${g.t==="Conductor"?'<div class="dict"><div style="display:flex;gap:8px"><button class="mic dnib" id="bDniCam" style="flex:2">📷 '+(dniCaras===1?"Foto de la otra cara":"Foto del DNI")+'</button><button class="mic dnib" id="bDniGal" style="flex:1">🖼️ Galería</button></div><input type="file" accept="image/*" capture="environment" id="fDniCam" class="hidden"><input type="file" accept="image/*" multiple id="fDniGal" class="hidden"><p class="hint" id="dniMsg" style="margin:6px 0 0">'+(dniMsgTxt||"Haz foto de las dos caras del DNI, una detrás de otra. Desde la galería puedes elegir las dos a la vez. 🔒 La foto no se guarda: se lee en el propio móvil, sin internet, y solo quedan los datos escritos.")+'</p>'+(ocrUltimo?'<details style="margin-top:6px"><summary class="hint" style="cursor:pointer">🔍 Ver lo que ha leído el lector</summary><pre style="white-space:pre-wrap;font-size:11px;background:#f4f6fb;padding:8px;border-radius:8px;max-height:260px;overflow:auto">'+esc(ocrUltimo)+'</pre><p class="hint">No se guarda: desaparece al cerrar la app.</p></details>':'')+'</div>':""}${g.nodict?"":`<div class="dict"><button class="mic" data-g="${gi}">🎤 Dictar estos datos</button><div class="dictbox hidden" data-g="${gi}"><textarea rows="3" placeholder="Ej.: ${esc(DICT_HINT[gi]||"")}"></textarea><div class="row"><button class="btn" data-ap="${gi}">Aplicar</button><button class="btn sec" data-cn="${gi}">Cancelar</button></div></div></div>`}${g.nota&&g.nota()?`<p class="hint" style="margin:0 0 8px;color:#8a5a00"><b>⚠️ ${esc(g.nota())}</b></p>`:""}<div class="fields">${inner}</div></details>`;
   }).join("");
   $("#form").innerHTML=html;
   bindForm();
@@ -3018,7 +3018,7 @@ async function leerDniPersona(files,i){
     for(const file of files){
       const r=leerDniTexto(await textoDni(w,await imagenACanvas(file)));const mz=r._mrz;delete r._mrz;
       if(Object.keys(r).length)leidos++;
-      Object.entries(r).forEach(([k,x])=>{const src=mz.has(k)?"mrz":"txt";if(has(p[k])&&p._src[k]==="mrz"&&src!=="mrz")return;p[k]=x;p._src[k]=src;});
+      Object.entries(r).forEach(([k,x])=>{const src=mz.has(k)?"mrz":"txt";if(has(p[k])&&p._src[k]==="mrz"&&src!=="mrz"&&k!=="nombre")return;p[k]=x;p._src[k]=src;});
     }
     const falta=Object.keys(nombres).filter(k=>!has(p[k]));
     p._caras=leidos&&falta.length?1:0;
@@ -5028,6 +5028,8 @@ async function textoDni(w,c,onRot){
   ocrUltimo=(ocrUltimo?ocrUltimo+"\n----\n":"")+best;
   return best;
 }
+function limpiaApMrz(w){const ok=/^(BL|BR|CL|CR|CH|DR|FL|FR|GL|GR|GU|LL|PL|PR|QU|RR|TR|TX|TZ|TS|TH|PH|SH|KR|KL|CZ|SZ|ST|SC|SP|SM|SN|SK|SL|SW|WR|MC)/;
+  return w.length>4&&/^[^AEIOU][^AEIOUY]/.test(w)&&!ok.test(w)?w.slice(1):w;}
 function nombreOk(n){
   const w=String(n).trim().split(/\s+/).filter(Boolean);if(w.length<2||w.length>7)return false;
   const cortas=w.filter(p=>p.length<3&&!/^(de|del|la|las|los|y|i)$/i.test(p)).length;if(cortas>0)return false;
@@ -5044,7 +5046,7 @@ function leerDniTexto(txt){
   for(const l of mrz){const m=l.match(/([0-9OIZSBGQD]{6})[0-9OIZSBGQD]([MF<])([0-9OIZSBGQD]{6})[0-9OIZSBGQD]([A-Z]{3})/);if(m){l2=m;break;}}
   if(l2){let b=DIG(l2[1]);const ck=DIG(l2[0].charAt(6));let fOk=mrzCk(b)===+ck;if(!fOk){const alt=corrigeMrz(b,+ck);if(alt){b=alt;fOk=true;}}let yy=+b.slice(0,2);const cy=new Date().getFullYear()%100;r.fnac=(yy>cy?"19":"20")+b.slice(0,2)+"-"+b.slice(2,4)+"-"+b.slice(4,6);r._mrz.add("fnac");if(!parseFecha(b.slice(4,6)+"/"+b.slice(2,4)+"/"+(yy>cy?"19":"20")+b.slice(0,2))||!fOk){delete r.fnac;r._mrz.delete("fnac");}}
   const nl=mrz.map(l=>l.replace(/[0-9]/g,c=>({"0":"O","1":"I","5":"S","8":"B"}[c]||c))).find(l=>/^[A-Z]+(<[A-Z]+)*<<[A-Z]+(<[A-Z]+)*<*$/.test(l.replace(/K{2,}$/,m=>"<".repeat(m.length))));
-  if(nl){const [ap,no]=nl.replace(/<+$/,"").split("<<");r.nombre=cap(((no||"").replace(/</g," ")+" "+ap.replace(/</g," ")).trim());r._mrz.add("nombre");}
+  if(nl){let [ap,no]=nl.replace(/<+$/,"").split("<<");ap=ap.split("<").map((w,i)=>i===0?limpiaApMrz(w):w).join("<");r.nombre=cap(((no||"").replace(/</g," ")+" "+ap.replace(/</g," ")).trim());r._mrz.add("nombre");}
   else{
     // línea del nombre leída con ruido: «SERRA<ROCH<<ALEJANDRO<<K<<«<<» , espacios en vez de «<», etc.
     const cands=U.map(l=>l.replace(/[«‹(\[{]/g,"<").replace(/\s*<\s*/g,"<").replace(/[0-9]/g,c=>({"0":"O","1":"I","5":"S","8":"B"}[c]||c)))
@@ -5053,7 +5055,7 @@ function leerDniTexto(txt){
       const t=c.replace(/\s+/g,"<").replace(/[^A-ZÑ<]/g,"");const k=t.indexOf("<<");if(k<2)continue;
       const ok=w=>w.length>=3&&!/^[KLCE]+$/.test(w)&&!/(.)\1{2,}/.test(w)&&/[AEIOU]/.test(w);
       const A=t.slice(0,k).split("<").filter(Boolean),N=t.slice(k+2).split("<").filter(Boolean);
-      const ap=A.filter(ok),no=N.filter(ok);
+      const ap=A.filter(ok).map((w,i)=>i===0?limpiaApMrz(w):w),no=N.filter(ok);
       if((A.length-ap.length)+(N.slice(0,no.length+1).length-no.length)>1)continue;
       if(ap.length&&no.length&&ap.length<=3&&no.length<=3&&(c.match(/[A-ZÑ<]/g)||[]).length/c.replace(/\s/g,"").length>0.9){r.nombre=cap((no.join(" ")+" "+ap.join(" ")).toLowerCase());r._mrz.add("nombre");break;}
     }
@@ -5092,13 +5094,15 @@ function leerDniTexto(txt){
   const esReverso=mrz.length>0||/IDESP/.test(all.replace(/\s/g,""));
   if(esReverso){
     const pal=l=>l.split(/\s+/).map(w=>w.toUpperCase().replace(/[|_~*"“”]/g,"")).filter(w=>/^[A-ZÑÇÁÉÍÓÚÀÈÒÜ0-9.,ºª\/'-]+$/.test(w)&&w.replace(/[^A-Z0-9ÑÇ]/g,"").length>=1).join(" ").replace(/[.,]+$/,"").trim();
-    if(!r.domicilio){const i=U.findIndex(l=>/^(?:[A-Z]{1,3}\s+)?(C\/|C\.|CL\.?|CALLE|AV\.?|AVDA\.?|AVENIDA|PZ\.?|PL\.?|PLAZA|PS\.?|PASEO|CAMINO|CMNO\.?|CTRA\.?|CARRETERA|URB\.?|URBANIZACI[OÓ]N|PDA\.?|PARTIDA|TRAV\.?|TRAVES[IÍ]A|RONDA|GLORIETA|POL\.?)\s+\S/.test(l));
+    if(!r.domicilio){const i=U.findIndex(l=>/^(?:[^A-Z0-9]{0,3}|[A-Z]{1,3}\s+)?(C\/|C\.|C,|C\s(?=[A-ZÑ]{3})|CL\.?|CALLE|AV\.?|AVDA\.?|AVENIDA|PZ\.?|PL\.?|PLAZA|PS\.?|PASEO|CAMINO|CMNO\.?|CTRA\.?|CARRETERA|URB\.?|URBANIZACI[OÓ]N|PDA\.?|PARTIDA|TRAV\.?|TRAVES[IÍ]A|RONDA|GLORIETA|POL\.?)\s+\S/.test(l));
       if(i>=0){const O=lines.map(l=>l.replace(/^\s*(?:\S*[a-z]\S*\s+)+/,""));const out=[pal(O[i].replace(/^[A-Z]{1,3}\s+(?=(C\/|C\.|CL|CALLE|AV|PZ|PL|PS|CAMINO|CTRA|URB|PDA|TRAV))/,""))];
         for(let k=i+1;k<Math.min(U.length,i+3);k++){if(/LUGAR|LLOC|NACIM|NAIXEM|HIJ|FILL|IDESP|<</.test(UL[k]))break;const v=pal(O[k]);if(v.length>=3&&!/\d{5,}/.test(v))out.push(v);}
         r.domicilio=out[0]+(out[1]?", "+out[1]:"")+(out[2]?" ("+out[2]+")":"");}}
     if(!r.padres){const l=U.find(l=>/^[A-ZÑÇ]{3,}(?:\s+[A-ZÑÇ]{2,})*\s*\/\s*[A-ZÑÇ]{3,}(?:\s+[A-ZÑÇ]{2,})*\s*\/*\s*$/.test(l.replace(/\/{2,}.*$/,"").trim()));
-      if(l){const ps=l.replace(/\/{2,}.*$/,"").split("/").map(x=>x.trim()).filter(Boolean);if(ps.length===2)r.padres=ps.map(x=>cap(x.toLowerCase())).join(" y ");}}
+      if(l){const ps=l.replace(/\/{2,}.*$/,"").split("/").map(x=>x.trim()).filter(Boolean);if(ps.length===2&&!ps.some(x=>x.split(/\s+/).some(esRot)))r.padres=ps.map(x=>cap(x.toLowerCase())).join(" y ");}}
   }
+  {let ap=tras(/AP[EF]LLID[O]?S?/,2);if(!ap.length)ap=tras(/C[O0]GN[O0]MS?/,2);let no=tras(/N[O0]MBRE/,1);if(!no.length)no=tras(/^\s*N[O0]M\b/,1);
+   if(r.nombre&&ap.length&&no.length){const n2=cap((no[0]+" "+ap.join(" ")).toLowerCase());if(nombreOk(n2)){r.nombre=n2;r._mrz.delete("nombre");}}}
   if(!r.nombre){let ap=tras(/AP[EF]LLID[O]?S?/,2);if(!ap.length)ap=tras(/C[O0]GN[O0]MS?/,2);let no=tras(/N[O0]MBRE/,1);if(!no.length)no=tras(/^\s*N[O0]M\b/,1);if(ap.length&&no.length)r.nombre=cap((no[0]+" "+ap.join(" ")).toLowerCase());}
   if(r.nombre&&!nombreOk(r.nombre)){delete r.nombre;r._mrz.delete("nombre");}
   if(!r.fnac){const m=all.match(/NACIMIENTO[^0-9]{0,40}(\d{2})\s?[\/.\s]\s?(\d{2})\s?[\/.\s]\s?(\d{4})/);if(m)r.fnac=m[3]+"-"+m[2]+"-"+m[1];}
@@ -5109,7 +5113,7 @@ async function leerDni(files){
   const msg=$("#dniMsg");const say=t=>{dniMsgTxt=t;const m=$("#dniMsg");if(m)m.textContent=t;};
   const nombres={nombre:"nombre",dni:"documento",fnac:"fecha de nacimiento",lugarNac:"lugar de nacimiento",padres:"padres",domicilio:"domicilio"};
   try{
-    say("Preparando el lector (la primera vez tarda unos segundos)…");
+    say("Preparando el lector (la primera vez tarda unos segundos)…");ocrUltimo="";
     const w=await getOCR(m=>{if(m.status==="recognizing text")say("Leyendo "+(files.length>1?"las fotos":"la foto")+"… "+Math.round((m.progress||0)*100)+"%");});
     let leidos=0;
     for(const file of files){
@@ -5121,7 +5125,7 @@ async function leerDni(files){
         const src=mz.has(k)?"mrz":"txt";
         // no se pisa lo que el agente ha escrito a mano, ni un dato de la zona MRZ (la más fiable) con uno leído del texto
         if(edited.has(k)&&has(d[k]))return;
-        if(has(d[k])&&dniSrc[k]==="mrz"&&src!=="mrz")return;
+        if(has(d[k])&&dniSrc[k]==="mrz"&&src!=="mrz"&&k!=="nombre")return;
         d[k]=x;dniSrc[k]=src;autoSet.add(k);
       });
     }
@@ -5455,6 +5459,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v85",["DNI: si haces foto también de la cara de delante, el nombre completo de delante sustituye al del reverso (que va recortado)","DNI: quita la letra basura que a veces se cuela delante del primer apellido","DNI: domicilio más tolerante y opción «🔍 Ver lo que ha leído el lector» para revisar fallos"]],
  ["v84",["DNI: ya no rellena nombres con letras sueltas (tipo «Nn N Nana»): si no se lee bien, lo deja en blanco","DNI: la fecha de nacimiento del reverso solo se usa si cuadra su dígito de control (evita años como 1929 en vez de 1979)","DNI: domicilio completo aunque alguna palabra salga en minúsculas"]],
  ["v83",["Lectura del DNI: si la foto sale girada, la app la gira sola y vuelve a leerla","Reverso del DNI: saca domicilio y padres aunque los rótulos pequeños no se lean bien","Se evita rellenar el nombre con letras sueltas mal leídas"]],
  ["v82",["Dictado de datos: ahora coge el nombre aunque lo digas al principio sin decir «nombre» (p. ej. «Juan Pérez García, DNI…»)","Lectura del DNI: segunda pasada ampliada sobre la franja de abajo del reverso para sacar mejor nombre, DNI y fecha"]],

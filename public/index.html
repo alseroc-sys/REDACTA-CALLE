@@ -170,7 +170,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v87</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v88</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -5009,30 +5009,51 @@ let ocrUltimo="";
 /* cámara con recuadro guía para el DNI: recorta solo la tarjeta */
 function camaraDni(onCanvas,fallback,galeria){
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){fallback();return;}
-  let st=null;const ov=document.createElement("div");
+  let st=null,tr=null,cap={},zoomV=1,torchOn=false;const ov=document.createElement("div");
   ov.style.cssText="position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column";
-  ov.innerHTML=`<div style="position:relative;flex:1;overflow:hidden"><video playsinline autoplay muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
-   <div class="cfr" style="position:absolute;left:5%;width:90%;top:50%;transform:translateY(-50%);aspect-ratio:1.586;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.55)"><div style="position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:#fff;font:600 15px system-ui">Encaja el DNI dentro del marco</div></div>
-   <div style="position:absolute;top:14px;left:0;right:0;text-align:center;color:#fff;font:14px system-ui;padding:0 16px">Con luz, sin reflejos y el DNI bien plano. Sirve igual la cara de delante que la de detrás.</div></div>
+  ov.innerHTML=`<div class="va" style="position:relative;flex:1;overflow:hidden"><video playsinline autoplay muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+   <div class="cfr" style="position:absolute;left:5%;width:90%;top:50%;transform:translateY(-50%);aspect-ratio:1.586;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.55);pointer-events:none"><div style="position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:#fff;font:600 15px system-ui">Encaja el DNI dentro del marco</div></div>
+   <div class="fring" style="position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:2px solid #ffd400;border-radius:50%;display:none;pointer-events:none"></div>
+   <div style="position:absolute;top:12px;left:0;right:0;text-align:center;color:#fff;font:14px system-ui;padding:0 16px">Toca el DNI en la pantalla para enfocar. Si de cerca sale borroso, aléjalo un poco y usa el zoom.</div>
+   <div class="ctl" style="position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px"></div></div>
    <div style="display:flex;gap:10px;padding:14px;background:#000"><button class="btn sec cx" style="flex:1">Cancelar</button><button class="btn sec cg" style="flex:1">🖼️ Galería</button><button class="btn cc" style="flex:1.4;font-size:17px">📸 Capturar</button></div>`;
   document.body.appendChild(ov);
-  const vid=ov.querySelector("video"),fr=ov.querySelector(".cfr");
+  const vid=ov.querySelector("video"),fr=ov.querySelector(".cfr"),va=ov.querySelector(".va"),ring=ov.querySelector(".fring"),ctl=ov.querySelector(".ctl");
   const cerrar=()=>{try{st&&st.getTracks().forEach(t=>t.stop());}catch(e){}ov.remove();};
   ov.querySelector(".cx").onclick=cerrar;
   ov.querySelector(".cg").onclick=()=>{cerrar();(galeria||fallback)();};
-  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false})
-   .then(s=>{st=s;vid.srcObject=s;try{const tr=s.getVideoTracks()[0],cap=tr.getCapabilities?tr.getCapabilities():{};if(cap.focusMode&&cap.focusMode.includes("continuous"))tr.applyConstraints({advanced:[{focusMode:"continuous"}]}).catch(()=>{});}catch(e){}})
+  const ap=c=>tr&&tr.applyConstraints({advanced:[c]}).catch(()=>{});
+  const controles=()=>{ctl.innerHTML="";const b=(t,fn,on)=>{const x=document.createElement("button");x.className="btn "+(on?"":"sec");x.style.cssText="min-width:56px;padding:8px 10px";x.textContent=t;x.onclick=e=>{e.stopPropagation();fn();};ctl.appendChild(x);};
+    if(cap.zoom&&cap.zoom.max>1){[1,1.5,2,3].filter(z=>z<=cap.zoom.max).forEach(z=>b("×"+z,()=>{zoomV=z;ap({zoom:z});controles();},zoomV===z));}
+    if(cap.torch)b(torchOn?"🔦 Luz sí":"🔦 Luz",()=>{torchOn=!torchOn;ap({torch:torchOn});controles();},torchOn);};
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:3840},height:{ideal:2160}},audio:false})
+   .then(s=>{st=s;vid.srcObject=s;tr=s.getVideoTracks()[0];try{cap=tr.getCapabilities?tr.getCapabilities():{};}catch(e){cap={};}
+     if(cap.focusMode&&cap.focusMode.includes("continuous"))ap({focusMode:"continuous"});controles();})
    .catch(()=>{cerrar();fallback();});
-  ov.querySelector(".cc").onclick=()=>{
+  // tocar para enfocar en ese punto
+  va.addEventListener("click",e=>{if(e.target.closest("button")||!tr)return;const r=va.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    ring.style.left=(e.clientX-r.left)+"px";ring.style.top=(e.clientY-r.top)+"px";ring.style.display="block";setTimeout(()=>ring.style.display="none",900);
+    const c={pointsOfInterest:[{x,y}]};if(cap.focusMode&&cap.focusMode.includes("single-shot"))c.focusMode="single-shot";ap(c);
+    if(cap.focusMode&&cap.focusMode.includes("continuous"))setTimeout(()=>ap({focusMode:"continuous"}),2500);});
+  const recorta=(srcEl,W,H,fx,fy,fw,fh)=>{const sx=Math.max(0,fx*W),sy=Math.max(0,fy*H),sw=Math.min(W-sx,fw*W),sh=Math.min(H-sy,fh*H);
+    const k=Math.max(1,1600/sw);const c=document.createElement("canvas");c.width=Math.round(sw*k);c.height=Math.round(sh*k);
+    const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(srcEl,sx,sy,sw,sh,0,0,c.width,c.height);
+    const id=x.getImageData(0,0,c.width,c.height),p=id.data;for(let i=0;i<p.length;i+=4){const g=Math.min(p[i],p[i+1],p[i+2]);p[i]=p[i+1]=p[i+2]=g;}x.putImageData(id,0,0);return c;};
+  ov.querySelector(".cc").onclick=async()=>{
     const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw){toast("La cámara aún no está lista");return;}
     const box=vid.getBoundingClientRect(),f=fr.getBoundingClientRect();
     const sc=Math.max(box.width/vw,box.height/vh),ox=(box.width-vw*sc)/2,oy=(box.height-vh*sc)/2;
-    // un poco de margen alrededor del marco por si el DNI no está perfectamente encajado
-    const m=0.04*f.width;let sx=(f.left-box.left-ox-m)/sc,sy=(f.top-box.top-oy-m)/sc,sw=(f.width+2*m)/sc,sh=(f.height+2*m)/sc;
-    sx=Math.max(0,sx);sy=Math.max(0,sy);sw=Math.min(vw-sx,sw);sh=Math.min(vh-sy,sh);
-    const k=Math.max(1,1600/sw);const c=document.createElement("canvas");c.width=Math.round(sw*k);c.height=Math.round(sh*k);
-    const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(vid,sx,sy,sw,sh,0,0,c.width,c.height);
-    const id=x.getImageData(0,0,c.width,c.height),p=id.data;for(let i=0;i<p.length;i+=4){const g=Math.min(p[i],p[i+1],p[i+2]);p[i]=p[i+1]=p[i+2]=g;}x.putImageData(id,0,0);
+    // marco en fracciones del fotograma de vídeo, con un poco de margen
+    const m=0.04*f.width;const fx=((f.left-box.left-ox-m)/sc)/vw,fy=((f.top-box.top-oy-m)/sc)/vh,fw=((f.width+2*m)/sc)/vw,fh=((f.height+2*m)/sc)/vh;
+    const bt=ov.querySelector(".cc");bt.disabled=true;bt.textContent="Quieto…";
+    let c=null;
+    // foto a resolución completa de la cámara (mucho más nítida que el vídeo), si el móvil lo permite
+    try{if(window.ImageCapture&&tr){const ic=new ImageCapture(tr);const bl=await Promise.race([ic.takePhoto(),new Promise((_,ko)=>setTimeout(()=>ko(new Error("t")),6000))]);
+      const bm=await createImageBitmap(bl);const PW=bm.width,PH=bm.height;
+      if((PW<PH)===(vw<vh)&&PW>vw){const av=vw/vh,apx=PW/PH;let ex=0,ey=0,EW=PW,EH=PH;if(apx>av){EW=PH*av;ex=(PW-EW)/2;}else{EH=PW/av;ey=(PH-EH)/2;}
+        const t=document.createElement("canvas");t.width=Math.round(EW);t.height=Math.round(EH);t.getContext("2d").drawImage(bm,ex,ey,EW,EH,0,0,t.width,t.height);
+        c=recorta(t,t.width,t.height,fx,fy,fw,fh);}}}catch(e){c=null;}
+    if(!c)c=recorta(vid,vw,vh,fx,fy,fw,fh);
     cerrar();onCanvas(c);
   };
 }
@@ -5554,6 +5575,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v88",["Cámara del DNI: toca la pantalla para enfocar, botones de zoom (×1,5, ×2…) y linterna si el móvil los tiene","Al capturar se hace una foto a resolución completa de la cámara (más nítida que la imagen en movimiento)"]],
  ["v87",["🖼️ Galería: la foto se abre dentro del mismo marco; la mueves, la amplías o la giras hasta encajar el DNI y pulsas «Leer este DNI»","Desde la cámara con marco también hay botón de Galería"]],
  ["v86",["📷 Foto del DNI: se abre la cámara con un marco del tamaño del DNI; la app recorta solo la tarjeta y la lee (si prefieres, «Cámara normal»)","Lectura más limpia: se borran las rayas rojas y amarillas del fondo del DNI antes de leer","Reverso: lugar de nacimiento, padres y domicilio por su posición aunque los rótulos no se lean; el nombre de delante y el de detrás se combinan para corregirse entre sí"]],
  ["v85",["DNI: si haces foto también de la cara de delante, el nombre completo de delante sustituye al del reverso (que va recortado)","DNI: quita la letra basura que a veces se cuela delante del primer apellido","DNI: domicilio más tolerante y opción «🔍 Ver lo que ha leído el lector» para revisar fallos"]],

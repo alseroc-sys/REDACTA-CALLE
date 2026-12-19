@@ -170,7 +170,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v80</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v81</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -2871,6 +2871,14 @@ function formalFrase(x){
   x=x.replace(/(los agentes[^.]*?) (y|e) los agentes /gi,"$1 $2 ");
   return x.replace(/\s{2,}/g," ").trim();
 }
+function phActa(){
+  const t=d.acTipo,art=String(d.lo4Art||"");
+  if(t==="lo4"&&art==="36.16")return "Ej.: Sobre las 22:30, patrullando por el parque del Pla de l'Arc, vemos a un joven sentado en un banco liándose un porro. Al vernos se pone nervioso e intenta guardarlo en el bolsillo. Le pedimos que nos lo entregue y nos da el porro a medio liar y una bolsita con unos 2 gramos de una sustancia verde que parece marihuana. Dice que es para consumirla él. Se le interviene la sustancia y se le informa de que se le va a proponer para sanción.";
+  if(t==="lo4"&&art==="36.10")return "Ej.: Sobre las 19:00, en la calle Mayor, vemos a un varón que lleva una navaja enganchada en el cinturón, a la vista. Le damos el alto y nos la entrega: navaja de unos 9 cm de hoja. No da ninguna justificación para llevarla. Se le interviene y se le informa de que se le va a proponer para sanción.";
+  if(t==="lo4")return "Ej.: Sobre las 23:00, en la plaza Mayor, requerimos a un grupo para que bajen la música. Uno de ellos se niega, se dirige a los agentes alzando la voz y les falta al respeto delante de los vecinos. Se le identifica y se le informa de que se le va a proponer para sanción.";
+  if(t==="ocupacion")return "Ej.: Sobre las 18:00, en un control en la avenida, encontramos en la guantera del coche un bate de béisbol y un puño americano. El conductor no justifica por qué los lleva. Se le intervienen y se le entrega copia del acta.";
+  return "";
+}
 function formalizar(txt){
   const fr=String(txt).replace(/\r/g,"").split(/(?<!(?:^|[\s.(])[A-ZÁÉÍÓÚÑ]\.)(?<!\b(?:Sr|Sra|Sres|Dña|Dª|núm|Núm|aprox|Avda|avda|Excmo|Ilmo|art|Art|pág)\.)(?<=[.!?])\s+|\n+/).map(t=>t.trim()).filter(t=>t.length>1);
   const S=fr.map(t=>{
@@ -5218,6 +5226,7 @@ function prevUI(){
   if(isJidl())$("#relato").placeholder="Opcional. Ej.: Sobre las 20:45 nos llaman de la central porque el vigilante del Mercadona de la calle Duc de Llíria ha cogido a un chico que se llevaba unas colonias en la mochila. Vamos y el vigilante nos cuenta que lo ha visto guardarse las colonias y pasar por caja sin pagar. (Si no escribes nada, la exposición se redacta sola con los datos.)";
   else if(isFD()||isReq())$("#relato").placeholder=isFD()?"Ej.: Sobre las 16:00 vemos un Kia Picanto negro 1234 BCD que para en mitad del carril en la avenida Blasco Ibáñez. Le damos el alto. Nos enseña una licencia de conducir de Colombia. Comprobamos en la DGT que no tiene permiso en España. (Lo de la falsedad lo rellenas en «Documento y falsedad»)":"Ej.: Sobre las 11:35 identificamos en la calle Duque de Llíria con Colón a Luis Pérez García, DNI 12345678Z. Consultamos en el COS y le consta una requisitoria del Juzgado de Instrucción 46 de Madrid. Pide que avisen a su hermano, que le espera en un BMW en la calle Abriat Canto.";
   else $("#relato").placeholder=p?"Ej.: Sobre las 17:00 nos llaman de la central porque un chaval va por la calle del Remei con una pistola. Vamos con la patrulla y vemos a dos chavales en el parque del Pare Antoni. Uno se levanta y nos apunta con la pistola. Le decimos que la tire al suelo y dice que es de juguete. La intervenimos y contactamos con la madre, que se hace cargo de él.":relatoGuia();
+  if(isActa()){const ph=phActa();if(ph)$("#relato").placeholder=ph;}
   $$('#cardOut .tabs [data-t=calle]').forEach(b=>b.classList.toggle("hidden",p&&!jiSi()));
   ["#lblCont","#expCont"].forEach(q=>{const e=$(q);if(e)e.classList.toggle("hidden",p);});
   const td=$('#cardOut .tabs [data-t=doc]');if(td)td.textContent=isActa()?"Acta":isInf()?"Informe":p?"Diligencias":"Atestado";
@@ -5380,6 +5389,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v81",["El ejemplo de «Cuenta lo ocurrido» cambia según el acta: drogas, armas, LO 4/2015 genérica u ocupación"]],
  ["v80",["Acceso solo con enlace personal: la app ya no se puede abrir con el enlace general"]],
  ["v79",["Redacción más cuidada: «informando de que», «funciones propias de su cargo», «al poder tratarse de un presunto delito», iniciales como «P.P.» sin romper la frase y el mismo término (requirente o reclamante) en todo el texto","Nuevo «➕ Para completar» tras redactar: botones que añaden párrafos típicos (daños y su valoración, reportaje fotográfico, testigos, cámaras, manifestaciones del implicado…) con huecos ______ que rellenas tú. No se inventa ningún hecho"]],
  ["v77",["Nueva «Acta de declaración» en Actas: para testigos, perjudicados o denunciantes. Se puede imprimir en blanco para rellenarla a mano (en una o dos caras, con líneas para escribir) o rellenada con los datos del caso. Si dictas lo que cuenta, se copia con sus propias palabras, sin pasarlo a lenguaje policial."]],

@@ -170,7 +170,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v83</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v84</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -4997,8 +4997,8 @@ async function imagenACanvas(file){
   x.putImageData(id,0,0);return c;
 }
 function mrzCk(s){const w=[7,3,1];let t=0;for(let i=0;i<s.length;i++){const c=s[i];const v=c==="<"?0:/\d/.test(c)?+c:c.charCodeAt(0)-55;t+=v*w[i%3];}return t%10;}
-const CONF={"3":"8","8":"3","5":"6","6":"5","0":"8","1":"7","7":"1","9":"8"};
-function corrigeMrz(s,ck){for(let i=0;i<s.length;i++){const a=CONF[s[i]];if(!a)continue;const t=s.slice(0,i)+a+s.slice(i+1);if(mrzCk(t)===ck)return t;}return null;}
+const CONF={"3":"8","8":"3","5":"6","6":"5","0":"8","1":"7","7":"1","9":"8","2":"7","4":"1"};const CONF2={"7":"2","1":"4","8":"0","6":"8","0":"6","9":"0"};
+function corrigeMrz(s,ck){for(const T of [CONF,CONF2])for(let i=0;i<s.length;i++){const a=T[s[i]];if(!a)continue;const t=s.slice(0,i)+a+s.slice(i+1);if(mrzCk(t)===ck)return t;}return null;}
 const LETRA_DNI="TRWAGMYFPDXBNJZSQVHLCKE";
 function dniValido(n){const m=n.match(/^([XYZ]?)(\d{7,8})([A-Z])$/);if(!m)return false;const num=parseInt(({X:"0",Y:"1",Z:"2"}[m[1]]||"")+m[2],10);return LETRA_DNI[num%23]===m[3];}
 const DIG=s=>s.replace(/[OQD]/g,"0").replace(/[IL|]/g,"1").replace(/Z/g,"2").replace(/S/g,"5").replace(/B/g,"8").replace(/G/g,"6");
@@ -5028,6 +5028,13 @@ async function textoDni(w,c,onRot){
   ocrUltimo=(ocrUltimo?ocrUltimo+"\n----\n":"")+best;
   return best;
 }
+function nombreOk(n){
+  const w=String(n).trim().split(/\s+/).filter(Boolean);if(w.length<2||w.length>7)return false;
+  const cortas=w.filter(p=>p.length<3&&!/^(de|del|la|las|los|y|i)$/i.test(p)).length;if(cortas>0)return false;
+  if(w.some(p=>!/[aeiouáéíóú]/i.test(p)||/(.)\1{2,}/i.test(p)))return false;
+  if(new Set(w.map(p=>p.toLowerCase())).size<w.length-1)return false;
+  return true;
+}
 function leerDniTexto(txt){
   const r={_mrz:new Set()};const lines=txt.split(/\n/).map(l=>l.trim()).filter(Boolean);
   const U=lines.map(l=>l.toUpperCase());
@@ -5035,7 +5042,7 @@ function leerDniTexto(txt){
   const mrz=U.map(l=>l.replace(/\s+/g,"").replace(/[«‹(\[{]/g,"<")).filter(l=>/[A-Z0-9<]{20,}/.test(l)&&(l.match(/</g)||[]).length>=2);
   let l2=null;
   for(const l of mrz){const m=l.match(/([0-9OIZSBGQD]{6})[0-9OIZSBGQD]([MF<])([0-9OIZSBGQD]{6})[0-9OIZSBGQD]([A-Z]{3})/);if(m){l2=m;break;}}
-  if(l2){let b=DIG(l2[1]);const ck=DIG(l2[0].charAt(6));if(mrzCk(b)!==+ck){const alt=corrigeMrz(b,+ck);if(alt)b=alt;}let yy=+b.slice(0,2);const cy=new Date().getFullYear()%100;r.fnac=(yy>cy?"19":"20")+b.slice(0,2)+"-"+b.slice(2,4)+"-"+b.slice(4,6);r._mrz.add("fnac");if(!parseFecha(b.slice(4,6)+"/"+b.slice(2,4)+"/"+(yy>cy?"19":"20")+b.slice(0,2)))delete r.fnac;}
+  if(l2){let b=DIG(l2[1]);const ck=DIG(l2[0].charAt(6));let fOk=mrzCk(b)===+ck;if(!fOk){const alt=corrigeMrz(b,+ck);if(alt){b=alt;fOk=true;}}let yy=+b.slice(0,2);const cy=new Date().getFullYear()%100;r.fnac=(yy>cy?"19":"20")+b.slice(0,2)+"-"+b.slice(2,4)+"-"+b.slice(4,6);r._mrz.add("fnac");if(!parseFecha(b.slice(4,6)+"/"+b.slice(2,4)+"/"+(yy>cy?"19":"20")+b.slice(0,2))||!fOk){delete r.fnac;r._mrz.delete("fnac");}}
   const nl=mrz.map(l=>l.replace(/[0-9]/g,c=>({"0":"O","1":"I","5":"S","8":"B"}[c]||c))).find(l=>/^[A-Z]+(<[A-Z]+)*<<[A-Z]+(<[A-Z]+)*<*$/.test(l.replace(/K{2,}$/,m=>"<".repeat(m.length))));
   if(nl){const [ap,no]=nl.replace(/<+$/,"").split("<<");r.nombre=cap(((no||"").replace(/</g," ")+" "+ap.replace(/</g," ")).trim());r._mrz.add("nombre");}
   else{
@@ -5084,7 +5091,7 @@ function leerDniTexto(txt){
   const dm=tras(/D[O]MICI?LI?O?/,3);if(dm.length){r.domicilio=dm[0].toUpperCase()+(dm[1]?", "+dm[1].toUpperCase():"")+(dm[2]?" ("+dm[2].toUpperCase()+")":"");}
   const esReverso=mrz.length>0||/IDESP/.test(all.replace(/\s/g,""));
   if(esReverso){
-    const pal=l=>l.split(/\s+/).filter(w=>/^[A-ZÑÇÁÉÍÓÚÀÈÒ0-9.ºª\/'-]+$/.test(w)&&w.replace(/[^A-Z0-9ÑÇ]/g,"").length>=1).join(" ").trim();
+    const pal=l=>l.split(/\s+/).map(w=>w.toUpperCase().replace(/[|_~*"“”]/g,"")).filter(w=>/^[A-ZÑÇÁÉÍÓÚÀÈÒÜ0-9.,ºª\/'-]+$/.test(w)&&w.replace(/[^A-Z0-9ÑÇ]/g,"").length>=1).join(" ").replace(/[.,]+$/,"").trim();
     if(!r.domicilio){const i=U.findIndex(l=>/^(?:[A-Z]{1,3}\s+)?(C\/|C\.|CL\.?|CALLE|AV\.?|AVDA\.?|AVENIDA|PZ\.?|PL\.?|PLAZA|PS\.?|PASEO|CAMINO|CMNO\.?|CTRA\.?|CARRETERA|URB\.?|URBANIZACI[OÓ]N|PDA\.?|PARTIDA|TRAV\.?|TRAVES[IÍ]A|RONDA|GLORIETA|POL\.?)\s+\S/.test(l));
       if(i>=0){const O=lines.map(l=>l.replace(/^\s*(?:\S*[a-z]\S*\s+)+/,""));const out=[pal(O[i].replace(/^[A-Z]{1,3}\s+(?=(C\/|C\.|CL|CALLE|AV|PZ|PL|PS|CAMINO|CTRA|URB|PDA|TRAV))/,""))];
         for(let k=i+1;k<Math.min(U.length,i+3);k++){if(/LUGAR|LLOC|NACIM|NAIXEM|HIJ|FILL|IDESP|<</.test(UL[k]))break;const v=pal(O[k]);if(v.length>=3&&!/\d{5,}/.test(v))out.push(v);}
@@ -5093,6 +5100,7 @@ function leerDniTexto(txt){
       if(l){const ps=l.replace(/\/{2,}.*$/,"").split("/").map(x=>x.trim()).filter(Boolean);if(ps.length===2)r.padres=ps.map(x=>cap(x.toLowerCase())).join(" y ");}}
   }
   if(!r.nombre){let ap=tras(/AP[EF]LLID[O]?S?/,2);if(!ap.length)ap=tras(/C[O0]GN[O0]MS?/,2);let no=tras(/N[O0]MBRE/,1);if(!no.length)no=tras(/^\s*N[O0]M\b/,1);if(ap.length&&no.length)r.nombre=cap((no[0]+" "+ap.join(" ")).toLowerCase());}
+  if(r.nombre&&!nombreOk(r.nombre)){delete r.nombre;r._mrz.delete("nombre");}
   if(!r.fnac){const m=all.match(/NACIMIENTO[^0-9]{0,40}(\d{2})\s?[\/.\s]\s?(\d{2})\s?[\/.\s]\s?(\d{4})/);if(m)r.fnac=m[3]+"-"+m[2]+"-"+m[1];}
   return r;
 }
@@ -5447,6 +5455,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v84",["DNI: ya no rellena nombres con letras sueltas (tipo «Nn N Nana»): si no se lee bien, lo deja en blanco","DNI: la fecha de nacimiento del reverso solo se usa si cuadra su dígito de control (evita años como 1929 en vez de 1979)","DNI: domicilio completo aunque alguna palabra salga en minúsculas"]],
  ["v83",["Lectura del DNI: si la foto sale girada, la app la gira sola y vuelve a leerla","Reverso del DNI: saca domicilio y padres aunque los rótulos pequeños no se lean bien","Se evita rellenar el nombre con letras sueltas mal leídas"]],
  ["v82",["Dictado de datos: ahora coge el nombre aunque lo digas al principio sin decir «nombre» (p. ej. «Juan Pérez García, DNI…»)","Lectura del DNI: segunda pasada ampliada sobre la franja de abajo del reverso para sacar mejor nombre, DNI y fecha"]],
  ["v81",["El ejemplo de «Cuenta lo ocurrido» cambia según el acta: drogas, armas, LO 4/2015 genérica u ocupación"]],

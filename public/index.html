@@ -170,8 +170,8 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v89</small></h1>
-  <button class="hbtn hidden" id="bHome">Inicio</button>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v90</small></h1>
+  <button class="hbtn hidden" id="bHome">← Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
 <div class="franja"></div>
@@ -5318,6 +5318,7 @@ function frasesActas(){return actasDe().filter(a=>a.mencion!==false&&ACTAS[a.tip
 function show(view){
   $("#vHome").classList.toggle("hidden",view!=="home");$("#vAtes").classList.toggle("hidden",view!=="ates");
   $("#bHome").classList.toggle("hidden",view==="home");$("#bar").classList.toggle("hidden",view!=="ates");
+  try{if(view==="ates"&&!(history.state&&history.state.rp))history.pushState({rp:1},"");}catch(e){}
   window.scrollTo(0,0);
 }
 const OBLIG=new Set(["hechosPrev","horaDet","folios","expte","fechaHechos","horaHechos","lugar","fechaInstr","horaInstr","juzgado","jrFecha","jrHora","detalle","avisoDe","matricula","marca","modelo","color","propietario","entregadoA","entregadoDni","lugarEst","nombre","dni","fnac","domicilio","permisoClase","claseNec","horaOrient","tasaOrient","hora1","tasa1","hora2","tasa2","horaDet","horaLib","manifiesta","dgtTxt"]);
@@ -5432,7 +5433,8 @@ $$(".mop[data-ates]").forEach(b=>b.addEventListener("click",()=>{histGuardar(tru
   const u=b.dataset.ates==="inf"||b.dataset.ates==="acta"?null:ultimoDe(b.dataset.ates);
   if(u&&Date.now()-u.mod<48*3600e3&&confirm("Tienes "+tipoTxt(b.dataset.ates).toLowerCase()+" a medias ("+(histTitulo(u)||"sin datos")+", "+hace(u.mod)+").\n\nAceptar: continuar con ellas.\nCancelar: empezar unas nuevas (las anteriores quedan guardadas en Inicio).")){cargarCaso(u);return;}
   casoNuevo();st.delito=b.dataset.ates;if(b.dataset.inft){d.infTipo=b.dataset.inft;d.infAtt=INF_T[b.dataset.inft].att;}if(b.dataset.actat){d.acTipo=b.dataset.actat;d.lo4Art=b.dataset.lo4||"";d.acFecha=todayIso();d.acHora=nowHm();}syncChips();renderForm();renderOut();show("ates");}));
-$("#bHome").addEventListener("click",()=>{const irInicio=()=>{renderHist();show("home");};
+window.addEventListener("popstate",()=>{if(!$("#vAtes").classList.contains("hidden")){try{history.pushState({rp:1},"");}catch(e){}$("#bHome").click();}});
+$("#bHome").addEventListener("click",()=>{const irInicio=()=>{renderHist();show("home");try{if(history.state&&history.state.rp)history.back();}catch(e){}};
   if(cambiosPendientes())siCambios(irInicio);else{histGuardar(true);irInicio();}});
 $("#bAnal").addEventListener("click",()=>{
   const txt=$("#relato").value.trim(); if(!txt){toast("Escribe o dicta primero el relato");return;}
@@ -5575,6 +5577,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v90",["Botón «← Inicio» con flecha de volver","El gesto o botón «atrás» del móvil vuelve al inicio en vez de cerrar la app (y avisa si hay cambios sin guardar)"]],
  ["v89",["DNI: ya no se completa la letra del DNI por su cuenta si el número se lee mal (solo vale el número con su letra correcta)","Fecha de nacimiento: solo se corrige si hay una única corrección posible","Captura: se vuelve a la imagen directa de la cámara, que daba mejores resultados"]],
  ["v88",["Cámara del DNI: toca la pantalla para enfocar, botones de zoom (×1,5, ×2…) y linterna si el móvil los tiene","Al capturar se hace una foto a resolución completa de la cámara (más nítida que la imagen en movimiento)"]],
  ["v87",["🖼️ Galería: la foto se abre dentro del mismo marco; la mueves, la amplías o la giras hasta encajar el DNI y pulsas «Leer este DNI»","Desde la cámara con marco también hay botón de Galería"]],

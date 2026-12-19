@@ -170,7 +170,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v81</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v82</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -2118,6 +2118,13 @@ const DICT_HINT=[
  "Detenido a las 12:50, libertad a las 14:10",
  "Telefonema 25/131, antecedentes no le constan"
 ];
+function nombreInicio(t){
+  let x=String(t).trim().replace(/^\s*(?:el |la )?(?:investigad[oa]|denunciad[oa]|conductor[a]?|v[ií]ctima|perjudicad[oa]|testigo|identificad[oa]|requirente|reclamante|persona denunciada)\s*[,:.-]?\s*/i,"").replace(/^\s*(?:se llama|nombre(?: y apellidos)?|llamad[oa])\s*[,:]?\s*/i,"");
+  const m=x.match(/^([A-Za-zÁÉÍÓÚÑÜáéíóúñü]+(?:\s+(?:de la |del |de |y )?[A-Za-zÁÉÍÓÚÑÜáéíóúñü]+){1,4}?)(?=\s*(?:,|\.|;|$|\s+(?:con|dni|d\.n\.i|nie|pasaporte|documento|provist|nacid|natural|hij[oa]|de nacionalidad|domicili|vecin|tel[eé]fono|mayor de edad)\b|\s+\d))/i);
+  if(!m)return "";const w=m[1].trim().split(/\s+/);if(w.length<2||w.length>6)return "";
+  if(w.some(p=>/^(sobre|siendo|las|los|el|la|en|que|nos|vamos|vemos|calle|avenida)$/i.test(p)))return "";
+  return w.map(p=>/^(de|del|la|y)$/i.test(p)?p.toLowerCase():p.charAt(0).toUpperCase()+p.slice(1).toLowerCase()).join(" ");
+}
 function aplicarDictado(gi,text){
   if(GROUPS[gi].f[0][2]==="signos")return sgDictar(text);
   const ids=GROUPS[gi].f.map(f=>f[0]);
@@ -2131,6 +2138,7 @@ function aplicarDictado(gi,text){
     if(v1!==undefined&&v1!==null&&v1!=="")res[k]=v1;
   });
   if(ids.includes("sintomas")&&an.sintomas)res.sintomas=an.sintomas;
+  if(ids.includes("nombre")&&!res.nombre){const nm=nombreInicio(text);if(nm)res.nombre=nm;}
   Object.entries(res).forEach(([k,x])=>{d[k]=x;autoSet.add(k);edited.delete(k);});
   return Object.keys(res).length;
 }
@@ -2993,6 +3001,7 @@ function dictarPersona(p,txt){
   txt=txt.replace(/^\s*(investigad[oa]|denunciad[oa]|v[ií]ctima|perjudicad[oa]|testigo|identificad[oa]|madre|padre|familiar|tutor[a]?)(\s+del?\s+menor)?\s*[,:.-]?\s*/i,"");
   const r=parseLabeled(txt,ids);
   if(!r.dni){const m=txt.toUpperCase().replace(/[\s.-]/g,"").match(/[XYZ]?\d{7,8}[A-Z]/);if(m)r.dni=m[0];}
+  if(!r.nombre){const nm=nombreInicio(txt);if(nm)r.nombre=nm;}
   if(!r.nombre){const m=txt.match(/^\s*(?:[a-záéíóúñ ]+?\s+)?([A-ZÁÉÍÓÚÑ][a-záéíóúñü]+(?:\s+(?:de\s+|del\s+)?[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+){1,4})/);if(m)r.nombre=m[1];}
   if(c0&&!has(p.nombre))p.cond=c0[0];
   let n=0;Object.entries(r).forEach(([k,x])=>{if(has(x)&&ids.concat(["docTipo"]).includes(k)){p[k]=x;n++;}});
@@ -3007,7 +3016,7 @@ async function leerDniPersona(files,i){
     const w=await getOCR(m=>{if(m.status==="recognizing text")say("Leyendo… "+Math.round((m.progress||0)*100)+"%");});
     let leidos=0;p._src=p._src||{};
     for(const file of files){
-      const r=leerDniTexto((await w.recognize(await imagenACanvas(file))).data.text||"");const mz=r._mrz;delete r._mrz;
+      const r=leerDniTexto(await textoDni(w,await imagenACanvas(file)));const mz=r._mrz;delete r._mrz;
       if(Object.keys(r).length)leidos++;
       Object.entries(r).forEach(([k,x])=>{const src=mz.has(k)?"mrz":"txt";if(has(p[k])&&p._src[k]==="mrz"&&src!=="mrz")return;p[k]=x;p._src[k]=src;});
     }
@@ -4993,6 +5002,24 @@ function corrigeMrz(s,ck){for(let i=0;i<s.length;i++){const a=CONF[s[i]];if(!a)c
 const LETRA_DNI="TRWAGMYFPDXBNJZSQVHLCKE";
 function dniValido(n){const m=n.match(/^([XYZ]?)(\d{7,8})([A-Z])$/);if(!m)return false;const num=parseInt(({X:"0",Y:"1",Z:"2"}[m[1]]||"")+m[2],10);return LETRA_DNI[num%23]===m[3];}
 const DIG=s=>s.replace(/[OQD]/g,"0").replace(/[IL|]/g,"1").replace(/Z/g,"2").replace(/S/g,"5").replace(/B/g,"8").replace(/G/g,"6");
+// segunda lectura de la franja de abajo (zona MRZ del reverso) ampliada y en blanco y negro: ahí van nombre, DNI y fecha
+let ocrUltimo="";
+async function textoDni(w,c){
+  let t=(await w.recognize(c)).data.text||"";
+  const r0=leerDniTexto(t);
+  if(!r0.nombre||!r0.dni||!r0.fnac){
+    try{
+      const h0=Math.round(c.height*0.42),y0=c.height-h0,k=Math.min(2,2400/c.width);
+      const z=document.createElement("canvas");z.width=Math.round(c.width*k);z.height=Math.round(h0*k);
+      const x=z.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(c,0,y0,c.width,h0,0,0,z.width,z.height);
+      const id=x.getImageData(0,0,z.width,z.height),p=id.data;let sum=0;for(let i=0;i<p.length;i+=4)sum+=p[i];const thr=Math.max(70,Math.min(170,sum/(p.length/4)-25));
+      for(let i=0;i<p.length;i+=4){const v=p[i]<thr?0:255;p[i]=p[i+1]=p[i+2]=v;}x.putImageData(id,0,0);
+      t+="\n"+((await w.recognize(z)).data.text||"");
+    }catch(e){}
+  }
+  ocrUltimo=(ocrUltimo?ocrUltimo+"\n----\n":"")+t;
+  return t;
+}
 function leerDniTexto(txt){
   const r={_mrz:new Set()};const lines=txt.split(/\n/).map(l=>l.trim()).filter(Boolean);
   const U=lines.map(l=>l.toUpperCase());
@@ -5003,6 +5030,17 @@ function leerDniTexto(txt){
   if(l2){let b=DIG(l2[1]);const ck=DIG(l2[0].charAt(6));if(mrzCk(b)!==+ck){const alt=corrigeMrz(b,+ck);if(alt)b=alt;}let yy=+b.slice(0,2);const cy=new Date().getFullYear()%100;r.fnac=(yy>cy?"19":"20")+b.slice(0,2)+"-"+b.slice(2,4)+"-"+b.slice(4,6);r._mrz.add("fnac");if(!parseFecha(b.slice(4,6)+"/"+b.slice(2,4)+"/"+(yy>cy?"19":"20")+b.slice(0,2)))delete r.fnac;}
   const nl=mrz.map(l=>l.replace(/[0-9]/g,c=>({"0":"O","1":"I","5":"S","8":"B"}[c]||c))).find(l=>/^[A-Z]+(<[A-Z]+)*<<[A-Z]+(<[A-Z]+)*<*$/.test(l.replace(/K{2,}$/,m=>"<".repeat(m.length))));
   if(nl){const [ap,no]=nl.replace(/<+$/,"").split("<<");r.nombre=cap(((no||"").replace(/</g," ")+" "+ap.replace(/</g," ")).trim());r._mrz.add("nombre");}
+  else{
+    // línea del nombre leída con ruido: «SERRA<ROCH<<ALEJANDRO<<K<<«<<» , espacios en vez de «<», etc.
+    const cands=U.map(l=>l.replace(/[«‹(\[{]/g,"<").replace(/\s*<\s*/g,"<").replace(/[0-9]/g,c=>({"0":"O","1":"I","5":"S","8":"B"}[c]||c)))
+      .filter(l=>/[A-ZÑ]{2,}<{1,3}[A-ZÑ]{2,}/.test(l)&&/<{2}/.test(l)&&!/\d/.test(l)&&!/^I[A-Z<]ESP|^IDESP/.test(l.replace(/\s/g,"")));
+    for(const c of cands){
+      const t=c.replace(/\s+/g,"<").replace(/[^A-ZÑ<]/g,"");const k=t.indexOf("<<");if(k<2)continue;
+      const ap=t.slice(0,k).split("<").filter(w=>w.length>=2);
+      const no=t.slice(k+2).split("<").filter(w=>w.length>=2&&!/^[KLCE]+$/.test(w)&&!/(.)\1{2,}/.test(w));
+      if(ap.length&&no.length&&ap.length<=3&&no.length<=3){r.nombre=cap((no.join(" ")+" "+ap.join(" ")).toLowerCase());r._mrz.add("nombre");break;}
+    }
+  }
   // --- número de DNI/NIE (cualquier cara) ---
   const all=U.join(" ").replace(/\s+/g," ");let mm;const cand=[];
   const reD=/\b([XYZ]?)\s?(\d{7,8})\s?-?\s?([A-Z])\b/g;while((mm=reD.exec(all)))cand.push(mm[1]+mm[2]+mm[3]);
@@ -5048,7 +5086,7 @@ async function leerDni(files){
     let leidos=0;
     for(const file of files){
       const c=await imagenACanvas(file);
-      const r=leerDniTexto((await w.recognize(c)).data.text||"");
+      const r=leerDniTexto(await textoDni(w,c));
       const mz=r._mrz;delete r._mrz;
       if(Object.keys(r).length)leidos++;
       Object.entries(r).forEach(([k,x])=>{
@@ -5389,6 +5427,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v82",["Dictado de datos: ahora coge el nombre aunque lo digas al principio sin decir «nombre» (p. ej. «Juan Pérez García, DNI…»)","Lectura del DNI: segunda pasada ampliada sobre la franja de abajo del reverso para sacar mejor nombre, DNI y fecha"]],
  ["v81",["El ejemplo de «Cuenta lo ocurrido» cambia según el acta: drogas, armas, LO 4/2015 genérica u ocupación"]],
  ["v80",["Acceso solo con enlace personal: la app ya no se puede abrir con el enlace general"]],
  ["v79",["Redacción más cuidada: «informando de que», «funciones propias de su cargo», «al poder tratarse de un presunto delito», iniciales como «P.P.» sin romper la frase y el mismo término (requirente o reclamante) en todo el texto","Nuevo «➕ Para completar» tras redactar: botones que añaden párrafos típicos (daños y su valoración, reportaje fotográfico, testigos, cámaras, manifestaciones del implicado…) con huecos ______ que rellenas tú. No se inventa ningún hecho"]],

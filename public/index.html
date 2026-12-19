@@ -170,7 +170,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v85</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v86</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -1766,7 +1766,7 @@ function bindForm(){
   $$("#form input[data-multi]").forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.multi;const S=new Set(d[k]||[]);c.checked?S.add(c.dataset.mk):S.delete(c.dataset.mk);d[k]=[...S];c.parentElement.classList.toggle("on",c.checked);changed(k==="drSigG"||k==="drSigE");}));
   $$("#form input[data-fdi]").forEach(c=>c.addEventListener("change",()=>{const S=new Set(d.fdIndicios||[]);c.checked?S.add(c.dataset.fdi):S.delete(c.dataset.fdi);d.fdIndicios=[...S];c.parentElement.classList.toggle("on",c.checked);changed(false);}));
   $$("#form input[data-ic]").forEach(c=>c.addEventListener("change",()=>{const S=circKeys();c.checked?S.add(c.dataset.ic):S.delete(c.dataset.ic);d.instrCirc=[...S];c.parentElement.classList.toggle("on",c.checked);edited.add("instrCirc");changed(false);}));
-  const bdc=document.getElementById("bDniCam");if(bdc){bdc.addEventListener("click",e=>{e.preventDefault();$("#fDniCam").click();});$("#bDniGal").addEventListener("click",e=>{e.preventDefault();$("#fDniGal").click();});["#fDniCam","#fDniGal"].forEach(id=>$(id).addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)leerDni(fs);}));}
+  const bdc=document.getElementById("bDniCam");if(bdc){bdc.addEventListener("click",e=>{e.preventDefault();camaraDni(c=>leerDni([c]),()=>$("#fDniCam").click());});$("#bDniGal").addEventListener("click",e=>{e.preventDefault();$("#fDniGal").click();});["#fDniCam","#fDniGal"].forEach(id=>$(id).addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)leerDni(fs);}));}
   $$("#form [data-anx]").forEach(cb=>cb.addEventListener("change",()=>{const cur=new Set(anexosSel());cb.checked?cur.add(cb.dataset.anx):cur.delete(cb.dataset.anx);d.anexosSel=ANEXOS.map(x=>x[0]).filter(k=>cur.has(k));cb.parentElement.classList.toggle("on",cb.checked);changed(false);}));
   $$("#form .mic:not(.dnib)").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const box=b.nextElementSibling;if(!box)return;box.classList.remove("hidden");b.classList.add("hidden");const ta=box.querySelector("textarea");ta.focus();}));
   $$("#form [data-cn]").forEach(b=>b.addEventListener("click",()=>{const box=b.closest(".dictbox");box.classList.add("hidden");box.previousElementSibling.classList.remove("hidden");}));
@@ -2991,7 +2991,7 @@ function bindPersonas(){
     const txt=document.querySelector(`#persList [data-pdict="${i}"]`).value.trim();if(!txt){toast("Dicta primero sus datos");return;}
     const n=dictarPersona(personas()[i],txt);pr();toast(n?n+" datos rellenados":"No he reconocido datos: di «DNI…», «domicilio…», «teléfono…»");}));
   let objetivo=null;
-  $$("#persList [data-pcam]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();objetivo=+b.dataset.pcam;$("#fPCam").click();}));
+  $$("#persList [data-pcam]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();objetivo=+b.dataset.pcam;const ob=objetivo;camaraDni(c=>leerDniPersona([c],ob),()=>$("#fPCam").click());}));
   $$("#persList [data-pgal]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();objetivo=+b.dataset.pgal;$("#fPGal").click();}));
   ["#fPCam","#fPGal"].forEach(id=>$(id).addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length&&objetivo!==null)leerDniPersona(fs,objetivo);}));
 }
@@ -3018,7 +3018,7 @@ async function leerDniPersona(files,i){
     for(const file of files){
       const r=leerDniTexto(await textoDni(w,await imagenACanvas(file)));const mz=r._mrz;delete r._mrz;
       if(Object.keys(r).length)leidos++;
-      Object.entries(r).forEach(([k,x])=>{const src=mz.has(k)?"mrz":"txt";if(has(p[k])&&p._src[k]==="mrz"&&src!=="mrz"&&k!=="nombre")return;p[k]=x;p._src[k]=src;});
+      Object.entries(r).forEach(([k,x])=>{const src=mz.has(k)?"mrz":"txt";if(has(p[k])&&p._src[k]==="mrz"&&src!=="mrz"&&k!=="nombre")return;if(k==="nombre"&&has(p[k])&&p._src[k]&&p._src[k]!==src){x=src==="mrz"?mezclaNombre(x,p[k]):mezclaNombre(p[k],x);}p[k]=x;p._src[k]=src;});
     }
     const falta=Object.keys(nombres).filter(k=>!has(p[k]));
     p._caras=leidos&&falta.length?1:0;
@@ -4987,13 +4987,15 @@ async function getOCR(onProg){
   return ocrWorker;
 }
 async function imagenACanvas(file){
+  if(file instanceof HTMLCanvasElement)return file;
   const url=URL.createObjectURL(file);
   const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error("no se puede abrir la foto"));i.src=url;});
   const maxW=1800;const sc=Math.min(1,maxW/Math.max(img.width,img.height))*(Math.max(img.width,img.height)<1000?1.6:1);
   const c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
   const x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
   const id=x.getImageData(0,0,c.width,c.height),p=id.data;
-  for(let i=0;i<p.length;i+=4){let g=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];g=(g-128)*1.35+128;g=g<0?0:g>255?255:g;p[i]=p[i+1]=p[i+2]=g;}
+  // canal mínimo (R,G,B): borra las rayas rojas y amarillas del fondo del DNI y deja el texto negro
+  for(let i=0;i<p.length;i+=4){let g=Math.min(p[i],p[i+1],p[i+2]);p[i]=p[i+1]=p[i+2]=g;}
   x.putImageData(id,0,0);return c;
 }
 function mrzCk(s){const w=[7,3,1];let t=0;for(let i=0;i<s.length;i++){const c=s[i];const v=c==="<"?0:/\d/.test(c)?+c:c.charCodeAt(0)-55;t+=v*w[i%3];}return t%10;}
@@ -5004,6 +5006,36 @@ function dniValido(n){const m=n.match(/^([XYZ]?)(\d{7,8})([A-Z])$/);if(!m)return
 const DIG=s=>s.replace(/[OQD]/g,"0").replace(/[IL|]/g,"1").replace(/Z/g,"2").replace(/S/g,"5").replace(/B/g,"8").replace(/G/g,"6");
 // segunda lectura de la franja de abajo (zona MRZ del reverso) ampliada y en blanco y negro: ahí van nombre, DNI y fecha
 let ocrUltimo="";
+/* cámara con recuadro guía para el DNI: recorta solo la tarjeta */
+function camaraDni(onCanvas,fallback){
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){fallback();return;}
+  let st=null;const ov=document.createElement("div");
+  ov.style.cssText="position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column";
+  ov.innerHTML=`<div style="position:relative;flex:1;overflow:hidden"><video playsinline autoplay muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+   <div class="cfr" style="position:absolute;left:5%;width:90%;top:50%;transform:translateY(-50%);aspect-ratio:1.586;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.55)"><div style="position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:#fff;font:600 15px system-ui">Encaja el DNI dentro del marco</div></div>
+   <div style="position:absolute;top:14px;left:0;right:0;text-align:center;color:#fff;font:14px system-ui;padding:0 16px">Con luz, sin reflejos y el DNI bien plano. Sirve igual la cara de delante que la de detrás.</div></div>
+   <div style="display:flex;gap:10px;padding:14px;background:#000"><button class="btn sec cx" style="flex:1">Cancelar</button><button class="btn sec cn" style="flex:1">Cámara normal</button><button class="btn cc" style="flex:1.4;font-size:17px">📸 Capturar</button></div>`;
+  document.body.appendChild(ov);
+  const vid=ov.querySelector("video"),fr=ov.querySelector(".cfr");
+  const cerrar=()=>{try{st&&st.getTracks().forEach(t=>t.stop());}catch(e){}ov.remove();};
+  ov.querySelector(".cx").onclick=cerrar;
+  ov.querySelector(".cn").onclick=()=>{cerrar();fallback();};
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false})
+   .then(s=>{st=s;vid.srcObject=s;try{const tr=s.getVideoTracks()[0],cap=tr.getCapabilities?tr.getCapabilities():{};if(cap.focusMode&&cap.focusMode.includes("continuous"))tr.applyConstraints({advanced:[{focusMode:"continuous"}]}).catch(()=>{});}catch(e){}})
+   .catch(()=>{cerrar();fallback();});
+  ov.querySelector(".cc").onclick=()=>{
+    const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw){toast("La cámara aún no está lista");return;}
+    const box=vid.getBoundingClientRect(),f=fr.getBoundingClientRect();
+    const sc=Math.max(box.width/vw,box.height/vh),ox=(box.width-vw*sc)/2,oy=(box.height-vh*sc)/2;
+    // un poco de margen alrededor del marco por si el DNI no está perfectamente encajado
+    const m=0.04*f.width;let sx=(f.left-box.left-ox-m)/sc,sy=(f.top-box.top-oy-m)/sc,sw=(f.width+2*m)/sc,sh=(f.height+2*m)/sc;
+    sx=Math.max(0,sx);sy=Math.max(0,sy);sw=Math.min(vw-sx,sw);sh=Math.min(vh-sy,sh);
+    const k=Math.max(1,1600/sw);const c=document.createElement("canvas");c.width=Math.round(sw*k);c.height=Math.round(sh*k);
+    const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(vid,sx,sy,sw,sh,0,0,c.width,c.height);
+    const id=x.getImageData(0,0,c.width,c.height),p=id.data;for(let i=0;i<p.length;i+=4){const g=Math.min(p[i],p[i+1],p[i+2]);p[i]=p[i+1]=p[i+2]=g;}x.putImageData(id,0,0);
+    cerrar();onCanvas(c);
+  };
+}
 function rotaCanvas(c,g){const z=document.createElement("canvas");const v=g%180!==0;z.width=v?c.height:c.width;z.height=v?c.width:c.height;const x=z.getContext("2d");x.translate(z.width/2,z.height/2);x.rotate(g*Math.PI/180);x.drawImage(c,-c.width/2,-c.height/2);return z;}
 function puntosDni(r){return ["nombre","dni","fnac","lugarNac","padres","domicilio"].filter(k=>r[k]).length+(r._mrz&&r._mrz.size?2:0);}
 async function pasadaDni(w,c){
@@ -5019,6 +5051,14 @@ async function pasadaDni(w,c){
       t+="\n"+((await w.recognize(z)).data.text||"");
     }catch(e){}
   }
+  // reverso: segunda lectura ampliada de la parte de arriba (domicilio, lugar de nacimiento, padres)
+  const r1=leerDniTexto(t);
+  if((r1._mrz&&r1._mrz.size)&&(!r1.domicilio||!r1.padres||!r1.lugarNac)){
+    try{const h0=Math.round(c.height*0.62),k=Math.min(2,2400/c.width);
+      const z=document.createElement("canvas");z.width=Math.round(c.width*k);z.height=Math.round(h0*k);
+      const x=z.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(c,0,0,c.width,h0,0,0,z.width,z.height);
+      t=((await w.recognize(z)).data.text||"")+"\n"+t;}catch(e){}
+  }
   return t;
 }
 // lee la foto; si sale girada (el móvil la guarda de lado), la prueba girada 90°, 270° y 180° y se queda con la mejor
@@ -5030,6 +5070,15 @@ async function textoDni(w,c,onRot){
 }
 function limpiaApMrz(w){const ok=/^(BL|BR|CL|CR|CH|DR|FL|FR|GL|GR|GU|LL|PL|PR|QU|RR|TR|TX|TZ|TS|TH|PH|SH|KR|KL|CZ|SZ|ST|SC|SP|SM|SN|SK|SL|SW|WR|MC)/;
   return w.length>4&&/^[^AEIOU][^AEIOUY]/.test(w)&&!ok.test(w)?w.slice(1):w;}
+function levG(a,b){if(Math.abs(a.length-b.length)>2)return 9;const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}}return m[b.length];}
+// junta el nombre del reverso (MRZ: fiable pero recortado) con el del anverso (completo pero con erratas)
+function mezclaNombre(mrz,txt){
+  const A=String(mrz).split(/\s+/).filter(Boolean),B=String(txt).split(/\s+/).filter(Boolean);if(!A.length)return txt;if(!B.length)return mrz;
+  const U=w=>w.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");let usados=0;
+  const out=B.map(w=>{const u=U(w);let best=null,bd=9;A.forEach(a=>{const ua=U(a);const dd=u.startsWith(ua)&&ua.length>=3?0:levG(u,ua);if(dd<bd){bd=dd;best=a;}});
+    if(best&&bd<=1){usados++;const ub=U(best);return u.startsWith(ub)&&u.length>ub.length?w:best;}return w;});
+  return usados>=2?out.join(" "):mrz;
+}
 function nombreOk(n){
   const w=String(n).trim().split(/\s+/).filter(Boolean);if(w.length<2||w.length>7)return false;
   const cortas=w.filter(p=>p.length<3&&!/^(de|del|la|las|los|y|i)$/i.test(p)).length;if(cortas>0)return false;
@@ -5094,17 +5143,26 @@ function leerDniTexto(txt){
   const esReverso=mrz.length>0||/IDESP/.test(all.replace(/\s/g,""));
   if(esReverso){
     const pal=l=>l.split(/\s+/).map(w=>w.toUpperCase().replace(/[|_~*"“”]/g,"")).filter(w=>/^[A-ZÑÇÁÉÍÓÚÀÈÒÜ0-9.,ºª\/'-]+$/.test(w)&&w.replace(/[^A-Z0-9ÑÇ]/g,"").length>=1).join(" ").replace(/[.,]+$/,"").trim();
-    if(!r.domicilio){const i=U.findIndex(l=>/^(?:[^A-Z0-9]{0,3}|[A-Z]{1,3}\s+)?(C\/|C\.|C,|C\s(?=[A-ZÑ]{3})|CL\.?|CALLE|AV\.?|AVDA\.?|AVENIDA|PZ\.?|PL\.?|PLAZA|PS\.?|PASEO|CAMINO|CMNO\.?|CTRA\.?|CARRETERA|URB\.?|URBANIZACI[OÓ]N|PDA\.?|PARTIDA|TRAV\.?|TRAVES[IÍ]A|RONDA|GLORIETA|POL\.?)\s+\S/.test(l));
-      if(i>=0){const O=lines.map(l=>l.replace(/^\s*(?:\S*[a-z]\S*\s+)+/,""));const out=[pal(O[i].replace(/^[A-Z]{1,3}\s+(?=(C\/|C\.|CL|CALLE|AV|PZ|PL|PS|CAMINO|CTRA|URB|PDA|TRAV))/,""))];
-        for(let k=i+1;k<Math.min(U.length,i+3);k++){if(/LUGAR|LLOC|NACIM|NAIXEM|HIJ|FILL|IDESP|<</.test(UL[k]))break;const v=pal(O[k]);if(v.length>=3&&!/\d{5,}/.test(v))out.push(v);}
-        r.domicilio=out[0]+(out[1]?", "+out[1]:"")+(out[2]?" ("+out[2]+")":"");}}
-    if(!r.padres){const l=U.find(l=>/^[A-ZÑÇ]{3,}(?:\s+[A-ZÑÇ]{2,})*\s*\/\s*[A-ZÑÇ]{3,}(?:\s+[A-ZÑÇ]{2,})*\s*\/*\s*$/.test(l.replace(/\/{2,}.*$/,"").trim()));
-      if(l){const ps=l.replace(/\/{2,}.*$/,"").split("/").map(x=>x.trim()).filter(Boolean);if(ps.length===2&&!ps.some(x=>x.split(/\s+/).some(esRot)))r.padres=ps.map(x=>cap(x.toLowerCase())).join(" y ");}}
+    {const reC=/^(?:[^A-Z0-9]{0,3}|[A-Z]{1,3}\s+)?(C\/|C\.|C,|C\s(?=[A-ZÑ]{3})|CL\.?|CALLE|AV\.?|AVDA\.?|AVENIDA|PZ\.?|PL\.?|PLAZA|PS\.?|PASEO|CAMINO|CMNO\.?|CTRA\.?|CARRETERA|URB\.?|URBANIZACI[OÓ]N|PDA\.?|PARTIDA|TRAV\.?|TRAVES[IÍ]A|RONDA|GLORIETA|POL\.?)\s+\S/;let bestSc=-1,bestDom="";const O=lines.map(l=>l.replace(/^\s*(?:\S*[a-z]\S*\s+)+/,""));
+      U.forEach((l,i)=>{if(!reC.test(l))return;const out=[pal(O[i].replace(/^[A-Z]{1,3}\s+(?=(C\/|C\.|CL|CALLE|AV|PZ|PL|PS|CAMINO|CTRA|URB|PDA|TRAV))/,""))];
+        for(let k=i+1;k<Math.min(U.length,i+3);k++){if(/LUGAR|LLOC|NACIM|NAIXEM|HIJ|FILL|IDESP|<</.test(UL[k]))break;const v=pal(O[k]);if(v.length>=3&&!/\d{5,}/.test(v)&&/[A-ZÑ]{3,}/.test(v)&&/[AEIOU]/.test(v))out.push(v);}
+        const sc=out.join(" ").split(/\s+/).filter(w=>/^[A-ZÑÇÁÉÍÓÚ]{4,}$/.test(w)&&/[AEIOUÁÉÍÓÚ]/.test(w)).length+(/\d/.test(out[0])?1:0);
+        if(sc>bestSc){bestSc=sc;bestDom=out[0]+(out[1]?", "+out[1]:"")+(out[2]?" ("+out[2]+")":"");}});
+      if(bestDom)r.domicilio=bestDom;}
+    const limP=l=>l.replace(/^[^A-ZÑÇÁÉÍÓÚ]+/,"").replace(/[\s\d\/|)(;:.,'"¡!¿?«»-]+$/,"").replace(/\s+\d+\s*\/\s*\d+.*$/,"").trim();
+    const reP=/^[A-ZÑÇÁÉÍÓÚ]{3,}(?:\s+[A-ZÑÇÁÉÍÓÚ]{2,})*\s*\/\s*[A-ZÑÇÁÉÍÓÚ]{3,}(?:\s+[A-ZÑÇÁÉÍÓÚ]{2,})*$/;
+    const iP=U.findIndex(l=>!l.split(/[\s\/]+/).some(esRot)&&reP.test(limP(l)));
+    if(!r.lugarNac&&iP>0){const L=[];for(let k=iP-1;k>=Math.max(0,iP-4)&&L.length<2;k--){if(/<</.test(U[k]))break;const ws=U[k].split(/\s+/).map(w=>w.replace(/[^A-ZÑÇÁÉÍÓÚ]/g,"")).filter(w=>w.length>=4&&!esRot(w)&&!/(.)\1{2,}/.test(w)&&/[AEIOU]/.test(w));if(ws.length===1||ws.length===2&&U[k].replace(/[^A-Z ]/g,"").trim().split(/\s+/).length<=3)L.unshift(ws.join(" "));else if(L.length)break;}
+      if(L.length)r.lugarNac=cap(L[0].toLowerCase())+(L[1]&&L[1]!==L[0]?" ("+cap(L[1].toLowerCase())+")":"");}
+    if(!r.padres){const l=iP>=0?limP(U[iP]):"";
+      if(l){const ps=l.split("/").map(x=>x.trim()).filter(Boolean);if(ps.length===2&&!ps.some(x=>x.split(/\s+/).some(esRot)))r.padres=ps.map(x=>cap(x.toLowerCase())).join(" y ");}}
   }
   {let ap=tras(/AP[EF]LLID[O]?S?/,2);if(!ap.length)ap=tras(/C[O0]GN[O0]MS?/,2);let no=tras(/N[O0]MBRE/,1);if(!no.length)no=tras(/^\s*N[O0]M\b/,1);
+   const ls=x=>x.replace(/^(?:\S\s+)+|(?:\s+\S)+$/g,"").replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñÇç' -]/g,"").trim();ap=ap.map(ls).filter(x=>x.length>=2);no=no.map(ls).filter(x=>x.length>=2);
    if(r.nombre&&ap.length&&no.length){const n2=cap((no[0]+" "+ap.join(" ")).toLowerCase());if(nombreOk(n2)){r.nombre=n2;r._mrz.delete("nombre");}}}
-  if(!r.nombre){let ap=tras(/AP[EF]LLID[O]?S?/,2);if(!ap.length)ap=tras(/C[O0]GN[O0]MS?/,2);let no=tras(/N[O0]MBRE/,1);if(!no.length)no=tras(/^\s*N[O0]M\b/,1);if(ap.length&&no.length)r.nombre=cap((no[0]+" "+ap.join(" ")).toLowerCase());}
+  if(!r.nombre){const ls=x=>x.replace(/^(?:\S\s+)+|(?:\s+\S)+$/g,"").replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñÇç' -]/g,"").trim();let ap=tras(/AP[EF]LLID[O]?S?/,2);if(!ap.length)ap=tras(/C[O0]GN[O0]MS?/,2);let no=tras(/N[O0]MBRE/,1);if(!no.length)no=tras(/^\s*N[O0]M\b/,1);ap=ap.map(ls).filter(x=>x.length>=2);no=no.map(ls).filter(x=>x.length>=2);if(ap.length&&no.length)r.nombre=cap((no[0]+" "+ap.join(" ")).toLowerCase());}
   if(r.nombre&&!nombreOk(r.nombre)){delete r.nombre;r._mrz.delete("nombre");}
+  if(!r.fnac){const yNow=new Date().getFullYear();let m2;const reF=/\b(\d{2})\s?[\/.\s]\s?(\d{2})\s?[\/.\s]\s?((?:19|20)\d{2})\b/g;while((m2=reF.exec(all))){const dd=+m2[1],mm=+m2[2],yy=+m2[3];if(dd>=1&&dd<=31&&mm>=1&&mm<=12&&yy<=yNow-14&&yy>=yNow-110){r.fnac=m2[3]+"-"+m2[2]+"-"+m2[1];break;}}}
   if(!r.fnac){const m=all.match(/NACIMIENTO[^0-9]{0,40}(\d{2})\s?[\/.\s]\s?(\d{2})\s?[\/.\s]\s?(\d{4})/);if(m)r.fnac=m[3]+"-"+m[2]+"-"+m[1];}
   return r;
 }
@@ -5126,6 +5184,7 @@ async function leerDni(files){
         // no se pisa lo que el agente ha escrito a mano, ni un dato de la zona MRZ (la más fiable) con uno leído del texto
         if(edited.has(k)&&has(d[k]))return;
         if(has(d[k])&&dniSrc[k]==="mrz"&&src!=="mrz"&&k!=="nombre")return;
+        if(k==="nombre"&&has(d[k])&&dniSrc[k]&&dniSrc[k]!==src){x=src==="mrz"?mezclaNombre(x,d[k]):mezclaNombre(d[k],x);}
         d[k]=x;dniSrc[k]=src;autoSet.add(k);
       });
     }
@@ -5459,6 +5518,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v86",["📷 Foto del DNI: se abre la cámara con un marco del tamaño del DNI; la app recorta solo la tarjeta y la lee (si prefieres, «Cámara normal»)","Lectura más limpia: se borran las rayas rojas y amarillas del fondo del DNI antes de leer","Reverso: lugar de nacimiento, padres y domicilio por su posición aunque los rótulos no se lean; el nombre de delante y el de detrás se combinan para corregirse entre sí"]],
  ["v85",["DNI: si haces foto también de la cara de delante, el nombre completo de delante sustituye al del reverso (que va recortado)","DNI: quita la letra basura que a veces se cuela delante del primer apellido","DNI: domicilio más tolerante y opción «🔍 Ver lo que ha leído el lector» para revisar fallos"]],
  ["v84",["DNI: ya no rellena nombres con letras sueltas (tipo «Nn N Nana»): si no se lee bien, lo deja en blanco","DNI: la fecha de nacimiento del reverso solo se usa si cuadra su dígito de control (evita años como 1929 en vez de 1979)","DNI: domicilio completo aunque alguna palabra salga en minúsculas"]],
  ["v83",["Lectura del DNI: si la foto sale girada, la app la gira sola y vuelve a leerla","Reverso del DNI: saca domicilio y padres aunque los rótulos pequeños no se lean bien","Se evita rellenar el nombre con letras sueltas mal leídas"]],

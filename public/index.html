@@ -170,7 +170,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v88</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v89</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -5000,7 +5000,7 @@ async function imagenACanvas(file){
 }
 function mrzCk(s){const w=[7,3,1];let t=0;for(let i=0;i<s.length;i++){const c=s[i];const v=c==="<"?0:/\d/.test(c)?+c:c.charCodeAt(0)-55;t+=v*w[i%3];}return t%10;}
 const CONF={"3":"8","8":"3","5":"6","6":"5","0":"8","1":"7","7":"1","9":"8","2":"7","4":"1"};const CONF2={"7":"2","1":"4","8":"0","6":"8","0":"6","9":"0"};
-function corrigeMrz(s,ck){for(const T of [CONF,CONF2])for(let i=0;i<s.length;i++){const a=T[s[i]];if(!a)continue;const t=s.slice(0,i)+a+s.slice(i+1);if(mrzCk(t)===ck)return t;}return null;}
+function corrigeMrz(s,ck){const ok=new Set();for(const T of [CONF,CONF2])for(let i=0;i<s.length;i++){const a=T[s[i]];if(!a)continue;const t=s.slice(0,i)+a+s.slice(i+1);if(mrzCk(t)===ck)ok.add(t);}return ok.size===1?[...ok][0]:null;}
 const LETRA_DNI="TRWAGMYFPDXBNJZSQVHLCKE";
 function dniValido(n){const m=n.match(/^([XYZ]?)(\d{7,8})([A-Z])$/);if(!m)return false;const num=parseInt(({X:"0",Y:"1",Z:"2"}[m[1]]||"")+m[2],10);return LETRA_DNI[num%23]===m[3];}
 const DIG=s=>s.replace(/[OQD]/g,"0").replace(/[IL|]/g,"1").replace(/Z/g,"2").replace(/S/g,"5").replace(/B/g,"8").replace(/G/g,"6");
@@ -5048,7 +5048,7 @@ function camaraDni(onCanvas,fallback,galeria){
     const bt=ov.querySelector(".cc");bt.disabled=true;bt.textContent="Quieto…";
     let c=null;
     // foto a resolución completa de la cámara (mucho más nítida que el vídeo), si el móvil lo permite
-    try{if(window.ImageCapture&&tr){const ic=new ImageCapture(tr);const bl=await Promise.race([ic.takePhoto(),new Promise((_,ko)=>setTimeout(()=>ko(new Error("t")),6000))]);
+    try{if(false&&window.ImageCapture&&tr){const ic=new ImageCapture(tr);const bl=await Promise.race([ic.takePhoto(),new Promise((_,ko)=>setTimeout(()=>ko(new Error("t")),6000))]);
       const bm=await createImageBitmap(bl);const PW=bm.width,PH=bm.height;
       if((PW<PH)===(vw<vh)&&PW>vw){const av=vw/vh,apx=PW/PH;let ex=0,ey=0,EW=PW,EH=PH;if(apx>av){EW=PH*av;ex=(PW-EW)/2;}else{EH=PW/av;ey=(PH-EH)/2;}
         const t=document.createElement("canvas");t.width=Math.round(EW);t.height=Math.round(EH);t.getContext("2d").drawImage(bm,ex,ey,EW,EH,0,0,t.width,t.height);
@@ -5171,8 +5171,8 @@ function leerDniTexto(txt){
   const reD=/\b([XYZ]?)\s?(\d{7,8})\s?-?\s?([A-Z])\b/g;while((mm=reD.exec(all)))cand.push(mm[1]+mm[2]+mm[3]);
   mrz.forEach(l=>{
     if(/^I[A-Z<][A-Z<]{3}/.test(l)&&l.length>=24){const opt=l.slice(15,24);
-      let m=opt.match(/^([0-9OIZSBGQD]{8})/);if(m){const n=DIG(m[1]);cand.unshift(n+LETRA_DNI[parseInt(n,10)%23]);}
-      m=opt.match(/^([XYZ])([0-9OIZSBGQD]{7})/);if(m){const n=DIG(m[2]);cand.unshift(m[1]+n+LETRA_DNI[parseInt(({X:"0",Y:"1",Z:"2"})[m[1]]+n,10)%23]);}}
+      let m=opt.match(/^([0-9OIZSBGQD]{8})([A-Z])/);if(m){const n=DIG(m[1])+m[2];if(dniValido(n))cand.unshift(n);}
+      m=opt.match(/^([XYZ])([0-9OIZSBGQD]{7})([A-Z])/);if(m){const n=m[1]+DIG(m[2])+m[3];if(dniValido(n))cand.unshift(n);}}
     const m=l.match(/(\d{8}[A-Z])</)||l.match(/([XYZ]\d{7}[A-Z])</);if(m)cand.push(m[1]);});
   const okd=cand.find(dniValido)||cand.find(c=>/^\d{8}[A-Z]$/.test(c));
   if(okd){r.dni=okd;r.docTipo=/^[XYZ]/.test(okd)?"NIE":"DNI";if(mrz.length&&dniValido(okd))r._mrz.add("dni");}
@@ -5575,6 +5575,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v89",["DNI: ya no se completa la letra del DNI por su cuenta si el número se lee mal (solo vale el número con su letra correcta)","Fecha de nacimiento: solo se corrige si hay una única corrección posible","Captura: se vuelve a la imagen directa de la cámara, que daba mejores resultados"]],
  ["v88",["Cámara del DNI: toca la pantalla para enfocar, botones de zoom (×1,5, ×2…) y linterna si el móvil los tiene","Al capturar se hace una foto a resolución completa de la cámara (más nítida que la imagen en movimiento)"]],
  ["v87",["🖼️ Galería: la foto se abre dentro del mismo marco; la mueves, la amplías o la giras hasta encajar el DNI y pulsas «Leer este DNI»","Desde la cámara con marco también hay botón de Galería"]],
  ["v86",["📷 Foto del DNI: se abre la cámara con un marco del tamaño del DNI; la app recorta solo la tarjeta y la lee (si prefieres, «Cámara normal»)","Lectura más limpia: se borran las rayas rojas y amarillas del fondo del DNI antes de leer","Reverso: lugar de nacimiento, padres y domicilio por su posición aunque los rótulos no se lean; el nombre de delante y el de detrás se combinan para corregirse entre sí"]],

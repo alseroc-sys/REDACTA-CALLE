@@ -170,7 +170,7 @@ details.grp .cnt.falta{color:var(--warn)}
 <body>
 <header>
   <img class="esc" alt="RedacPol" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgMTMwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImsiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjaykiPjxyZWN0IHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjgiIGZpbGw9IiMxZjQ1ZDYiLz48cmVjdCB4PSIwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iOTIiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI5MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMjAiIHk9IjkyIiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNTAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjcwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI5MCIgeT0iOTkiIHdpZHRoPSIxMCIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTEwIiB5PSI5OSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxMzAiIHk9Ijk5IiB3aWR0aD0iMTAiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNzgsMTIgNDAsNjAgNjIsNjAgNDYsMTEyIDk4LDQ2IDc0LDQ2IDkwLDEyIiBmaWxsPSIjZmZjNzJjIiBzdHJva2U9IiMxZjQ1ZDYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
-  <h1>RedacPol <span class="rayo">⚡</span><small>v82</small></h1>
+  <h1>RedacPol <span class="rayo">⚡</span><small>v83</small></h1>
   <button class="hbtn hidden" id="bHome">Inicio</button>
   <button class="hbtn" id="bCfg">Ajustes</button>
 </header>
@@ -5004,7 +5004,9 @@ function dniValido(n){const m=n.match(/^([XYZ]?)(\d{7,8})([A-Z])$/);if(!m)return
 const DIG=s=>s.replace(/[OQD]/g,"0").replace(/[IL|]/g,"1").replace(/Z/g,"2").replace(/S/g,"5").replace(/B/g,"8").replace(/G/g,"6");
 // segunda lectura de la franja de abajo (zona MRZ del reverso) ampliada y en blanco y negro: ahí van nombre, DNI y fecha
 let ocrUltimo="";
-async function textoDni(w,c){
+function rotaCanvas(c,g){const z=document.createElement("canvas");const v=g%180!==0;z.width=v?c.height:c.width;z.height=v?c.width:c.height;const x=z.getContext("2d");x.translate(z.width/2,z.height/2);x.rotate(g*Math.PI/180);x.drawImage(c,-c.width/2,-c.height/2);return z;}
+function puntosDni(r){return ["nombre","dni","fnac","lugarNac","padres","domicilio"].filter(k=>r[k]).length+(r._mrz&&r._mrz.size?2:0);}
+async function pasadaDni(w,c){
   let t=(await w.recognize(c)).data.text||"";
   const r0=leerDniTexto(t);
   if(!r0.nombre||!r0.dni||!r0.fnac){
@@ -5017,8 +5019,14 @@ async function textoDni(w,c){
       t+="\n"+((await w.recognize(z)).data.text||"");
     }catch(e){}
   }
-  ocrUltimo=(ocrUltimo?ocrUltimo+"\n----\n":"")+t;
   return t;
+}
+// lee la foto; si sale girada (el móvil la guarda de lado), la prueba girada 90°, 270° y 180° y se queda con la mejor
+async function textoDni(w,c,onRot){
+  let best=await pasadaDni(w,c),bp=puntosDni(leerDniTexto(best));
+  if(bp<3){for(const g of [90,270,180]){if(onRot)onRot(g);const t=await pasadaDni(w,rotaCanvas(c,g)),p=puntosDni(leerDniTexto(t));if(p>bp){best=t;bp=p;}if(bp>=4)break;}}
+  ocrUltimo=(ocrUltimo?ocrUltimo+"\n----\n":"")+best;
+  return best;
 }
 function leerDniTexto(txt){
   const r={_mrz:new Set()};const lines=txt.split(/\n/).map(l=>l.trim()).filter(Boolean);
@@ -5036,9 +5044,11 @@ function leerDniTexto(txt){
       .filter(l=>/[A-ZÑ]{2,}<{1,3}[A-ZÑ]{2,}/.test(l)&&/<{2}/.test(l)&&!/\d/.test(l)&&!/^I[A-Z<]ESP|^IDESP/.test(l.replace(/\s/g,"")));
     for(const c of cands){
       const t=c.replace(/\s+/g,"<").replace(/[^A-ZÑ<]/g,"");const k=t.indexOf("<<");if(k<2)continue;
-      const ap=t.slice(0,k).split("<").filter(w=>w.length>=2);
-      const no=t.slice(k+2).split("<").filter(w=>w.length>=2&&!/^[KLCE]+$/.test(w)&&!/(.)\1{2,}/.test(w));
-      if(ap.length&&no.length&&ap.length<=3&&no.length<=3){r.nombre=cap((no.join(" ")+" "+ap.join(" ")).toLowerCase());r._mrz.add("nombre");break;}
+      const ok=w=>w.length>=3&&!/^[KLCE]+$/.test(w)&&!/(.)\1{2,}/.test(w)&&/[AEIOU]/.test(w);
+      const A=t.slice(0,k).split("<").filter(Boolean),N=t.slice(k+2).split("<").filter(Boolean);
+      const ap=A.filter(ok),no=N.filter(ok);
+      if((A.length-ap.length)+(N.slice(0,no.length+1).length-no.length)>1)continue;
+      if(ap.length&&no.length&&ap.length<=3&&no.length<=3&&(c.match(/[A-ZÑ<]/g)||[]).length/c.replace(/\s/g,"").length>0.9){r.nombre=cap((no.join(" ")+" "+ap.join(" ")).toLowerCase());r._mrz.add("nombre");break;}
     }
   }
   // --- número de DNI/NIE (cualquier cara) ---
@@ -5072,6 +5082,16 @@ function leerDniTexto(txt){
   const ln=tras(/LUGAR\s+DE\s+NAC\w*/,2);if(ln.length)r.lugarNac=cap(ln[0].toLowerCase())+(ln[1]&&ln[1].toUpperCase()!==ln[0].toUpperCase()?" ("+cap(ln[1].toLowerCase())+")":"");
   const hp=tras(/HIJ[OA](\s*\/\s*[OA])?(\s+DE)?\b/,1);if(hp.length){const ps=hp[0].split(/\s*\/\s*/).filter(Boolean);if(ps.length)r.padres=ps.map(x=>cap(x.toLowerCase())).join(" y ");}
   const dm=tras(/D[O]MICI?LI?O?/,3);if(dm.length){r.domicilio=dm[0].toUpperCase()+(dm[1]?", "+dm[1].toUpperCase():"")+(dm[2]?" ("+dm[2].toUpperCase()+")":"");}
+  const esReverso=mrz.length>0||/IDESP/.test(all.replace(/\s/g,""));
+  if(esReverso){
+    const pal=l=>l.split(/\s+/).filter(w=>/^[A-ZÑÇÁÉÍÓÚÀÈÒ0-9.ºª\/'-]+$/.test(w)&&w.replace(/[^A-Z0-9ÑÇ]/g,"").length>=1).join(" ").trim();
+    if(!r.domicilio){const i=U.findIndex(l=>/^(?:[A-Z]{1,3}\s+)?(C\/|C\.|CL\.?|CALLE|AV\.?|AVDA\.?|AVENIDA|PZ\.?|PL\.?|PLAZA|PS\.?|PASEO|CAMINO|CMNO\.?|CTRA\.?|CARRETERA|URB\.?|URBANIZACI[OÓ]N|PDA\.?|PARTIDA|TRAV\.?|TRAVES[IÍ]A|RONDA|GLORIETA|POL\.?)\s+\S/.test(l));
+      if(i>=0){const O=lines.map(l=>l.replace(/^\s*(?:\S*[a-z]\S*\s+)+/,""));const out=[pal(O[i].replace(/^[A-Z]{1,3}\s+(?=(C\/|C\.|CL|CALLE|AV|PZ|PL|PS|CAMINO|CTRA|URB|PDA|TRAV))/,""))];
+        for(let k=i+1;k<Math.min(U.length,i+3);k++){if(/LUGAR|LLOC|NACIM|NAIXEM|HIJ|FILL|IDESP|<</.test(UL[k]))break;const v=pal(O[k]);if(v.length>=3&&!/\d{5,}/.test(v))out.push(v);}
+        r.domicilio=out[0]+(out[1]?", "+out[1]:"")+(out[2]?" ("+out[2]+")":"");}}
+    if(!r.padres){const l=U.find(l=>/^[A-ZÑÇ]{3,}(?:\s+[A-ZÑÇ]{2,})*\s*\/\s*[A-ZÑÇ]{3,}(?:\s+[A-ZÑÇ]{2,})*\s*\/*\s*$/.test(l.replace(/\/{2,}.*$/,"").trim()));
+      if(l){const ps=l.replace(/\/{2,}.*$/,"").split("/").map(x=>x.trim()).filter(Boolean);if(ps.length===2)r.padres=ps.map(x=>cap(x.toLowerCase())).join(" y ");}}
+  }
   if(!r.nombre){let ap=tras(/AP[EF]LLID[O]?S?/,2);if(!ap.length)ap=tras(/C[O0]GN[O0]MS?/,2);let no=tras(/N[O0]MBRE/,1);if(!no.length)no=tras(/^\s*N[O0]M\b/,1);if(ap.length&&no.length)r.nombre=cap((no[0]+" "+ap.join(" ")).toLowerCase());}
   if(!r.fnac){const m=all.match(/NACIMIENTO[^0-9]{0,40}(\d{2})\s?[\/.\s]\s?(\d{2})\s?[\/.\s]\s?(\d{4})/);if(m)r.fnac=m[3]+"-"+m[2]+"-"+m[1];}
   return r;
@@ -5427,6 +5447,7 @@ $("#bFalloEnviar").addEventListener("click",async()=>{if(!$("#falloTxt").value.t
 $("#bAcerca").addEventListener("click",()=>{$("#acVer").textContent=VER_APP;$("#mAcerca").classList.add("on");});
 /* ===== Novedades: se muestran solas una vez tras cada actualización ===== */
 const CAMBIOS=[
+ ["v83",["Lectura del DNI: si la foto sale girada, la app la gira sola y vuelve a leerla","Reverso del DNI: saca domicilio y padres aunque los rótulos pequeños no se lean bien","Se evita rellenar el nombre con letras sueltas mal leídas"]],
  ["v82",["Dictado de datos: ahora coge el nombre aunque lo digas al principio sin decir «nombre» (p. ej. «Juan Pérez García, DNI…»)","Lectura del DNI: segunda pasada ampliada sobre la franja de abajo del reverso para sacar mejor nombre, DNI y fecha"]],
  ["v81",["El ejemplo de «Cuenta lo ocurrido» cambia según el acta: drogas, armas, LO 4/2015 genérica u ocupación"]],
  ["v80",["Acceso solo con enlace personal: la app ya no se puede abrir con el enlace general"]],
